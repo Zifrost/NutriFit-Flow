@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "io.github.zifrost.twa",
+        "sha256_cert_fingerprints": ["16:49:D6:46:60:D4:9C:DD:B8:E9:12:25:5A:69:F8:0F:9B:D1:59:97:9D:10:82:BE:5F:A1:B6:7D:AA:1B:AA:E2"]
+      }
+    }]
