@@ -1,0 +1,27 @@
+<!-- ... existing code ... -->
+            cloud.auth = window.firebase.auth();
+            cloud.db = window.firebase.firestore();
+
+            try {
+              cloud.db.settings({
+                experimentalForceLongPolling: true,
+                useFetchStreams: false,
+                merge: true
+              });
+            } catch (e) {}
+
+            try {
+              cloud.db.enablePersistence({ synchronizeTabs: true }).catch(function () {});
+            } catch (e) {}
+
+            try {
+              cloud.auth.getRedirectResult().catch(function () {});
+            } catch (e) {}
+
+            cloud.auth.onAuthStateChanged(function (firebaseUser) {
+              handleAuthStateChanged(firebaseUser);
+            });
+
+            cloud.initialized = true;
+          }
+// ... existing code ... -->
