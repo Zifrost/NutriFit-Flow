@@ -462,6 +462,12 @@
       color: var(--primary-contrast);
       box-shadow: 0 4px 12px var(--primary-soft);
     }
+    .day-pill.active-accent {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-contrast);
+      box-shadow: 0 4px 12px var(--accent-soft);
+    }
 
     .summary-banner {
       display: flex;
@@ -703,6 +709,13 @@
       border: 1px solid var(--border);
       margin-bottom: 12px;
     }
+    .workout-active-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
     .workout-active-name {
       font-size: 14.5px;
       font-weight: 800;
@@ -712,7 +725,7 @@
     .workout-active-sub {
       font-size: 12px;
       color: var(--muted);
-      margin-top: 2px;
+      margin-top: 3px;
     }
 
     .exercise-card {
@@ -740,6 +753,16 @@
       font-size: 12.5px;
       color: var(--muted);
       line-height: 1.45;
+    }
+
+    .rest-day-box {
+      padding: 20px 14px;
+      text-align: center;
+      border-radius: var(--radius-md);
+      background: var(--bg-item);
+      border: 1px dashed var(--border-strong);
+      color: var(--muted);
+      font-size: 13.5px;
     }
 
     /* ================= STATS & CHARTS ================= */
@@ -805,7 +828,7 @@
       cursor: pointer;
     }
 
-    /* ================= SETTINGS & THEME ================= */
+    /* ================= SETTINGS & AI GUIDE ================= */
     .theme-presets-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -894,6 +917,45 @@
       border-radius: 8px;
     }
 
+    .guide-step-card {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+    .guide-step-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .guide-step-list {
+      margin: 0 0 10px;
+      padding-left: 18px;
+      font-size: 12.5px;
+      color: var(--text-soft);
+      line-height: 1.5;
+    }
+    .guide-prompt-preview {
+      background: var(--bg-item);
+      border: 1px solid var(--border-strong);
+      border-radius: 9px;
+      padding: 9px 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11.5px;
+      color: var(--muted);
+      max-height: 110px;
+      overflow-y: auto;
+      margin-bottom: 8px;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
     /* ================= BOTTOM NAVIGATION ================= */
     .bottom-nav {
       position: fixed;
@@ -958,12 +1020,12 @@
 
     .modal-box {
       width: 100%;
-      max-width: 490px;
+      max-width: 510px;
       background: var(--card);
       border: 1px solid var(--border-strong);
       border-radius: 20px;
       padding: 16px;
-      max-height: 85dvh;
+      max-height: 86dvh;
       overflow-y: auto;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
     }
@@ -1110,6 +1172,9 @@
           </div>
         </div>
 
+        <!-- Giorni della Settimana Workout -->
+        <div class="day-strip" id="workoutDayStrip"></div>
+
         <div id="workoutDetailsContainer"></div>
       </div>
     </section>
@@ -1165,11 +1230,14 @@
 
     <!-- TAB 5: SETTINGS -->
     <section id="view-settings" class="view">
-      <!-- Switch, Import JSON & Cancellazione Piani Alimentari e Schede Workout -->
+      <!-- Switch, Import JSON, Guida AI & Cancellazione Piani Alimentari e Schede Workout -->
       <div class="card">
         <div class="card-header">
           <h2 class="card-title">📚 Piani &amp; Schede Workout</h2>
-          <button type="button" class="btn btn-sm btn-primary" onclick="openPasteJsonModal()">📥 Importa JSON</button>
+          <div class="header-actions">
+            <button type="button" class="btn btn-sm btn-accent" onclick="openAiJsonGuideModal()">🤖 Guida JSON AI</button>
+            <button type="button" class="btn btn-sm btn-primary" onclick="openPasteJsonModal()">📥 Importa JSON</button>
+          </div>
         </div>
 
         <div class="settings-field-group">
@@ -1179,7 +1247,7 @@
           </div>
           <div class="plan-selector-bar">
             <select id="settingsDietPlanSelect" onchange="selectDietPlan(this.value)"></select>
-            <button type="button" class="btn btn-sm btn-danger" id="btnDeleteSettingsDiet" onclick="deleteCurrentDietPlan()" title="Elimina piano selezionato" style="display:none;">🗑️</button>
+            <button type="button" class="btn btn-sm btn-danger" id="btnDeleteSettingsDiet" onclick="deleteCurrentDietPlan()" title="Elimina piano selezionato">🗑️</button>
           </div>
         </div>
 
@@ -1190,7 +1258,7 @@
           </div>
           <div class="plan-selector-bar">
             <select id="settingsWorkoutSelect" onchange="selectWorkout(this.value)"></select>
-            <button type="button" class="btn btn-sm btn-danger" id="btnDeleteSettingsWorkout" onclick="deleteCurrentWorkout()" title="Elimina scheda selezionata" style="display:none;">🗑️</button>
+            <button type="button" class="btn btn-sm btn-danger" id="btnDeleteSettingsWorkout" onclick="deleteCurrentWorkout()" title="Elimina scheda selezionata">🗑️</button>
           </div>
         </div>
       </div>
@@ -1302,6 +1370,54 @@
 
   </main>
 
+  <!-- MODAL: GUIDA AI & PROMPT PRONTI PER CREARE JSON -->
+  <div class="modal-backdrop" id="aiJsonGuideModal" onclick="if(event.target===this) closeAiJsonGuideModal()">
+    <div class="modal-box">
+      <div class="card-header">
+        <h3 class="card-title">🤖 Come creare il JSON con l'AI</h3>
+        <button type="button" class="btn btn-sm" onclick="closeAiJsonGuideModal()">✕</button>
+      </div>
+
+      <p style="font-size:12.5px; color:var(--muted); margin-top:0;">
+        Puoi usare qualsiasi AI (Gemini, ChatGPT, Claude) per generare una <strong>Dieta</strong> o una <strong>Scheda Workout settimanale</strong> pronta da incollare in <em>📥 Importa JSON</em>.
+      </p>
+
+      <!-- Percorso 1: Da zero -->
+      <div class="guide-step-card">
+        <div class="guide-step-title">
+          <span>✨ 1. Creare da 0 con un'AI</span>
+          <span class="badge">Prompt pronto</span>
+        </div>
+        <ol class="guide-step-list">
+          <li>Copia il prompt qui sotto e incollalo nella chat AI.</li>
+          <li>Sostituisci la parte tra parentesi quadre con le tue preferenze (es. calorie, allergie, giorni di palestra).</li>
+          <li>Copia il blocco JSON generato dall'AI e incollalo in <strong>📥 Importa JSON</strong>.</li>
+        </ol>
+        <div class="guide-prompt-preview" id="promptFromScratchPreview"></div>
+        <button type="button" class="btn btn-sm btn-primary" style="width:100%;" onclick="copyAiPrompt('scratch')">📋 Copia Prompt "Crea da 0"</button>
+      </div>
+
+      <!-- Percorso 2: Da immagine/foto -->
+      <div class="guide-step-card">
+        <div class="guide-step-title">
+          <span>📸 2. Da Foto / Screenshot a JSON</span>
+          <span class="badge info">OCR + JSON</span>
+        </div>
+        <ol class="guide-step-list">
+          <li>Apri la chat AI, tocca <strong>+ / Allega foto</strong> e carica lo screenshot o la foto della dieta o della scheda palestra.</li>
+          <li>Incolla insieme alla foto il prompt qui sotto e invia.</li>
+          <li>Copia il codice JSON estratto dall'AI e caricalo in <strong>📥 Importa JSON</strong>.</li>
+        </ol>
+        <div class="guide-prompt-preview" id="promptFromImagePreview"></div>
+        <button type="button" class="btn btn-sm btn-accent" style="width:100%;" onclick="copyAiPrompt('image')">📋 Copia Prompt "Da Immagine a JSON"</button>
+      </div>
+
+      <button type="button" class="btn btn-primary" style="width:100%; margin-top:4px;" onclick="closeAiJsonGuideModal(); openPasteJsonModal();">
+        📥 Ho già il JSON — Apri Importa
+      </button>
+    </div>
+  </div>
+
   <!-- MODAL: IMPORTA CODICE JSON (SOLO DA SETTINGS) -->
   <div class="modal-backdrop" id="pasteJsonModal" onclick="if(event.target===this) closePasteJsonModal()">
     <div class="modal-box">
@@ -1346,6 +1462,18 @@
       </div>
       <div style="margin-bottom:8px;">
         <input type="text" id="newWorkoutName" placeholder="Titolo scheda (es. Total Body 35 Min)" />
+      </div>
+      <div style="margin-bottom:8px;">
+        <select id="newWorkoutDayTarget">
+          <option value="ALL">Applica a tutta la settimana (Lun–Dom)</option>
+          <option value="Lunedì">Solo Lunedì</option>
+          <option value="Martedì">Solo Martedì</option>
+          <option value="Mercoledì">Solo Mercoledì</option>
+          <option value="Giovedì">Solo Giovedì</option>
+          <option value="Venerdì">Solo Venerdì</option>
+          <option value="Sabato">Solo Sabato</option>
+          <option value="Domenica">Solo Domenica</option>
+        </select>
       </div>
       <div style="margin-bottom:10px;">
         <textarea id="newWorkoutExercises" rows="5" placeholder="Un esercizio per riga nel formato:&#10;Squat a corpo libero | 4x15 | Schiena dritta, scendi parallelo al pavimento&#10;Plank isometria | 3x45 sec | Addome contratto e glutei attivi"></textarea>
@@ -1431,12 +1559,86 @@
     }
 
     /* ==========================================================================
-       2. COSTANTI & DATI PREDEFINITI
+       2. COSTANTI, PROMPT AI & DATI PREDEFINITI
     ========================================================================== */
     const DAYS_ORDER = ['Lunedì', 'Martedì', 'Mercoledì', 'Giovedì', 'Venerdì', 'Sabato', 'Domenica'];
     const DAYS_SHORT = ['Lun', 'Mar', 'Mer', 'Gio', 'Ven', 'Sab', 'Dom'];
     const TABS_ORDER = ['menu', 'shop', 'workout', 'stats', 'settings'];
-    const STORAGE_KEY = 'nutrifit_flow_state_v10';
+    const STORAGE_KEY = 'nutrifit_flow_state_v11';
+
+    const AI_PROMPT_FROM_SCRATCH = `Genera SOLO un codice JSON valido (senza testo prima o dopo) per l'app NutriFit Flow.
+[Scrivi qui cosa vuoi: es. Dieta settimanale 1700 kcal vegetariana e onnivora OPPURE scheda workout settimanale 4 giorni + 3 giorni riposo].
+
+Usa ESATTAMENTE questa struttura JSON:
+- Per una DIETA:
+{
+  "name": "🥗 Nome Piano",
+  "veg": {
+    "Lunedì": [
+      {
+        "slot": "Colazione",
+        "kcal": 360,
+        "title": "Descrizione pasto",
+        "recipe": "1. Passaggio preparazione...",
+        "items": [
+          { "name": "Nome ingrediente", "qty": 200, "unit": "g", "cat": "Verdura|Frutta|Proteine|Frigo|Forno|Dispensa" }
+        ]
+      }
+    ]
+  },
+  "omn": { "Lunedì": [ ... ] }
+}
+(Ripeti per tutti i giorni: Lunedì, Martedì, Mercoledì, Giovedì, Venerdì, Sabato, Domenica).
+
+- Per un WORKOUT SETTIMANALE:
+{
+  "name": "💪 Nome Scheda",
+  "subtitle": "Obiettivo e tempi recupero",
+  "days": {
+    "Lunedì": [
+      { "name": "Nome esercizio", "reps": "4x12", "desc": "Spiegazione tecnica esecuzione" }
+    ],
+    "Martedì": [],
+    "Mercoledì": [ ... ],
+    "Giovedì": [],
+    "Venerdì": [ ... ],
+    "Sabato": [],
+    "Domenica": []
+  }
+}`;
+
+    const AI_PROMPT_FROM_IMAGE = `Analizza questa immagine (foto/screenshot di una dieta o di una scheda allenamento) e convertila SOLO in un codice JSON valido (senza markdown extra o commenti) per l'app NutriFit Flow.
+
+Regole di conversione:
+1. Se l'immagine è una DIETA, restituisci:
+{
+  "name": "🥗 Piano Estratto da Foto",
+  "veg": {
+    "Lunedì": [
+      {
+        "slot": "Colazione|Spuntino Mattina|Pranzo|Spuntino Pomeriggio|Cena",
+        "kcal": 400,
+        "title": "Testo completo del pasto letto nell'immagine",
+        "recipe": "1. Breve procedimento di preparazione",
+        "items": [
+          { "name": "Ingrediente", "qty": 100, "unit": "g|ml|pz", "cat": "Verdura|Frutta|Proteine|Frigo|Forno|Dispensa" }
+        ]
+      }
+    ]
+  }
+}
+(Se nella foto ci sono sia opzioni vegetariane che onnivore, compilale entrambe in "veg" e "omn"; altrimenti usa "omn" o "veg").
+
+2. Se l'immagine è una SCHEDA WORKOUT, restituisci:
+{
+  "name": "💪 Scheda Estratta da Foto",
+  "subtitle": "Note generali lette dalla scheda",
+  "days": {
+    "Lunedì": [ { "name": "Esercizio", "reps": "Serie x Ripetizioni", "desc": "Note esecuzione" } ],
+    "Martedì": [], "Mercoledì": [], "Giovedì": [], "Venerdì": [], "Sabato": [], "Domenica": []
+  }
+}
+(Se la foto non divide per giorni della settimana, inserisci tutti gli esercizi nel giorno "Lunedì" o usa "exercises": [...]).`;
 
     const THEME_PRESETS = [
       { id: 'emerald-sky', name: 'Smeraldo & Cielo', primary: '#10b981', accent: '#38bdf8' },
@@ -2143,8 +2345,8 @@
     const DEFAULT_WORKOUTS = [
       {
         id: 'hiit-30',
-        name: '🔥 HIIT 30 Minuti Bruciagrassi',
-        subtitle: '5 round • 40 sec lavoro + 20 sec recupero • 60 sec pausa tra round',
+        name: '🔥 HIIT 30 Minuti Bruciagrassi (Casa / Zero Attrezzi)',
+        subtitle: '5 round • 40 sec lavoro + 20 sec recupero per esercizio • 60 sec pausa tra i round',
         exercises: [
           { name: 'Jumping Jacks', reps: '40 sec ON / 20 sec OFF', desc: 'Salta divaricando gambe e portando le braccia sopra la testa. Atterra morbido sugli avampiedi.' },
           { name: 'Squat + Calcio Frontale', reps: '40 sec ON / 20 sec OFF', desc: 'Esegui uno squat profondo mantenendo il peso sui talloni e, risalendo, sferra un calcio frontale alternando le gambe.' },
@@ -2173,6 +2375,7 @@
     let appState = {
       dietMode: 'veg',
       selectedDay: 'Lunedì',
+      selectedWorkoutDay: 'Lunedì',
       selectedDietPlanId: 'autumn-default',
       dietPlans: [JSON.parse(JSON.stringify(DEFAULT_AUTUMN_DIET))],
       dietPlan: JSON.parse(JSON.stringify(DEFAULT_AUTUMN_DIET)),
@@ -2209,8 +2412,8 @@
     function loadLocalState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY)
-          || localStorage.getItem('nutrifit_flow_state_v9')
-          || localStorage.getItem('nutrifit_flow_state_v8');
+          || localStorage.getItem('nutrifit_flow_state_v10')
+          || localStorage.getItem('nutrifit_flow_state_v9');
         if (raw) {
           const parsed = JSON.parse(raw);
           appState = Object.assign({}, appState, parsed);
@@ -2219,6 +2422,9 @@
           }
           if (!Array.isArray(appState.workouts) || !appState.workouts.length) {
             appState.workouts = JSON.parse(JSON.stringify(DEFAULT_WORKOUTS));
+          }
+          if (!DAYS_ORDER.includes(appState.selectedWorkoutDay)) {
+            appState.selectedWorkoutDay = appState.selectedDay || 'Lunedì';
           }
         }
       } catch (e) {}
@@ -2365,8 +2571,45 @@
     }
 
     /* ==========================================================================
-       5. IMPORT JSON (CENTRALIZZATO IN SETTINGS)
+       5. GUIDA AI JSON & IMPORT JSON (CENTRALIZZATI IN SETTINGS)
     ========================================================================== */
+    function openAiJsonGuideModal() {
+      document.getElementById('promptFromScratchPreview').textContent = AI_PROMPT_FROM_SCRATCH;
+      document.getElementById('promptFromImagePreview').textContent = AI_PROMPT_FROM_IMAGE;
+      document.getElementById('aiJsonGuideModal').classList.add('open');
+    }
+
+    function closeAiJsonGuideModal() {
+      document.getElementById('aiJsonGuideModal').classList.remove('open');
+    }
+
+    function copyAiPrompt(type) {
+      const text = type === 'image' ? AI_PROMPT_FROM_IMAGE : AI_PROMPT_FROM_SCRATCH;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text)
+          .then(() => showToast('Prompt copiato! Incollalo nella tua AI'))
+          .catch(() => fallbackCopyText(text));
+      } else {
+        fallbackCopyText(text);
+      }
+    }
+
+    function fallbackCopyText(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Prompt copiato negli appunti!');
+      } catch (e) {
+        showToast('Seleziona e copia il testo nel riquadro');
+      }
+      document.body.removeChild(ta);
+    }
+
     function openPasteJsonModal() {
       document.getElementById('pasteJsonErrorBox').style.display = 'none';
       document.getElementById('pasteJsonTextarea').value = '';
@@ -2416,21 +2659,38 @@
       }
     }
 
+    function normalizeExerciseList(list) {
+      return (Array.isArray(list) ? list : []).map(ex => ({
+        name: ex.name || 'Esercizio',
+        reps: ex.reps || '3 serie',
+        desc: ex.desc || 'Esecuzione controllata.'
+      }));
+    }
+
     function mergeImportedWorkouts(incomingWorkouts) {
       if (!Array.isArray(appState.workouts)) appState.workouts = [];
       let lastId = null;
       incomingWorkouts.forEach((wk, idx) => {
-        if (!wk || typeof wk !== 'object' || !Array.isArray(wk.exercises)) return;
+        if (!wk || typeof wk !== 'object') return;
+        const hasDays = wk.days && typeof wk.days === 'object';
+        const hasFlatExercises = Array.isArray(wk.exercises);
+        if (!hasDays && !hasFlatExercises) return;
+
         const cleanWk = {
           id: wk.id || ('wk_' + Date.now() + '_' + idx),
           name: wk.name || ('💪 Scheda Importata #' + (appState.workouts.length + 1)),
-          subtitle: wk.subtitle || 'Scheda importata da JSON',
-          exercises: wk.exercises.map(ex => ({
-            name: ex.name || 'Esercizio',
-            reps: ex.reps || '3 serie',
-            desc: ex.desc || 'Esecuzione controllata.'
-          }))
+          subtitle: wk.subtitle || 'Scheda importata da JSON'
         };
+
+        if (hasDays) {
+          cleanWk.days = {};
+          DAYS_ORDER.forEach(d => {
+            cleanWk.days[d] = normalizeExerciseList(wk.days[d]);
+          });
+        } else {
+          cleanWk.exercises = normalizeExerciseList(wk.exercises);
+        }
+
         const existingIdx = appState.workouts.findIndex(w => w.id === cleanWk.id);
         if (existingIdx >= 0) appState.workouts[existingIdx] = cleanWk;
         else appState.workouts.push(cleanWk);
@@ -2444,7 +2704,7 @@
       let ok = false;
 
       if (Array.isArray(parsed)) {
-        if (parsed.length && Array.isArray(parsed[0].exercises)) { mergeImportedWorkouts(parsed); ok = true; }
+        if (parsed.length && (Array.isArray(parsed[0].exercises) || parsed[0].days)) { mergeImportedWorkouts(parsed); ok = true; }
         else if (parsed.length && (parsed[0].veg || parsed[0].omn)) { mergeImportedDietPlans(parsed); ok = true; }
       } else {
         if (Array.isArray(parsed.dietPlans) && parsed.dietPlans.length) { mergeImportedDietPlans(parsed.dietPlans); ok = true; }
@@ -2456,7 +2716,7 @@
           ok = true;
         }
         if (Array.isArray(parsed.workouts) && parsed.workouts.length) { mergeImportedWorkouts(parsed.workouts); ok = true; }
-        else if (Array.isArray(parsed.exercises)) { mergeImportedWorkouts([parsed]); ok = true; }
+        else if (Array.isArray(parsed.exercises) || (parsed.days && typeof parsed.days === 'object')) { mergeImportedWorkouts([parsed]); ok = true; }
 
         if (parsed.dietMode && ['veg', 'omn'].includes(parsed.dietMode)) appState.dietMode = parsed.dietMode;
         if (Array.isArray(parsed.weights)) { appState.weights = parsed.weights; ok = true; }
@@ -2556,7 +2816,7 @@
     }
 
     /* ==========================================================================
-       7. MENÙ SETTIMANALE, VARIANTI & GESTIONE IN SETTINGS
+       7. MENÙ SETTIMANALE, VARIANTI & GESTIONE IN SETTINGS (CON CESTINI)
     ========================================================================== */
     function syncDietPlansStructure() {
       if (!Array.isArray(appState.dietPlans) || !appState.dietPlans.length) {
@@ -2599,27 +2859,23 @@
       }
 
       const dietSel = document.getElementById('settingsDietPlanSelect');
-      const dietDelBtn = document.getElementById('btnDeleteSettingsDiet');
       const dietCount = document.getElementById('settingsDietCountBadge');
       if (dietSel) {
         dietSel.innerHTML = appState.dietPlans.map(p =>
           `<option value="${p.id}" ${p.id === appState.selectedDietPlanId ? 'selected' : ''}>${p.name}</option>`
         ).join('');
       }
-      if (dietDelBtn) dietDelBtn.style.display = appState.dietPlans.length > 1 ? 'inline-flex' : 'none';
       if (dietCount) dietCount.textContent = appState.dietPlans.length === 1 ? '1 piano' : `${appState.dietPlans.length} piani`;
 
       let activeWk = appState.workouts.find(w => w.id === appState.selectedWorkoutId) || appState.workouts[0];
       appState.selectedWorkoutId = activeWk.id;
       const wkSel = document.getElementById('settingsWorkoutSelect');
-      const wkDelBtn = document.getElementById('btnDeleteSettingsWorkout');
       const wkCount = document.getElementById('settingsWorkoutCountBadge');
       if (wkSel) {
         wkSel.innerHTML = appState.workouts.map(w =>
           `<option value="${w.id}" ${w.id === activeWk.id ? 'selected' : ''}>${w.name}</option>`
         ).join('');
       }
-      if (wkDelBtn) wkDelBtn.style.display = appState.workouts.length > 1 ? 'inline-flex' : 'none';
       if (wkCount) wkCount.textContent = appState.workouts.length === 1 ? '1 scheda' : `${appState.workouts.length} schede`;
     }
 
@@ -2637,7 +2893,23 @@
     }
 
     function deleteCurrentDietPlan() {
-      if (appState.dietPlans.length <= 1) return;
+      syncDietPlansStructure();
+      if (appState.dietPlans.length <= 1) {
+        if (appState.selectedDietPlanId !== 'autumn-default') {
+          appState.dietPlans = [JSON.parse(JSON.stringify(DEFAULT_AUTUMN_DIET))];
+          appState.selectedDietPlanId = 'autumn-default';
+          appState.dietPlan = appState.dietPlans[0];
+          normalizeActivePlanModes();
+          saveState(true);
+          renderSettingsPlansUI();
+          renderMenuView();
+          renderShoppingView();
+          showToast('Piano eliminato • Ripristinato Autunnale');
+        } else {
+          showToast('Deve restare almeno un piano attivo');
+        }
+        return;
+      }
       appState.dietPlans = appState.dietPlans.filter(p => p.id !== appState.selectedDietPlanId);
       appState.selectedDietPlanId = appState.dietPlans[0].id;
       appState.dietPlan = appState.dietPlans[0];
@@ -2960,7 +3232,7 @@
     }
 
     /* ==========================================================================
-       9. WORKOUT & TIMER HIIT (ORDINE CRESCENTE: 20s, 40s, 60s)
+       9. WORKOUT SETTIMANALE & TIMER HIIT (ORDINE CRESCENTE: 20s, 40s, 60s)
     ========================================================================== */
     let workoutTimerSeconds = 20;
     let workoutTimerPreset = 20;
@@ -2968,7 +3240,7 @@
 
     function updateWorkoutTimerDisplay() {
       const m = String(Math.floor(workoutTimerSeconds / 60)).padStart(2, '0');
-      const s = String(workoutTimerSeconds % 60).padStart(2, '0');
+      const s = String(workoutTimerSeconds % 60)).padStart(2, '0');
       const el = document.getElementById('workoutTimerDisplay');
       if (el) el.textContent = `${m}:${s}`;
     }
@@ -3015,7 +3287,10 @@
     }
 
     function deleteCurrentWorkout() {
-      if (!Array.isArray(appState.workouts) || appState.workouts.length <= 1) return;
+      if (!Array.isArray(appState.workouts) || appState.workouts.length <= 1) {
+        showToast('Deve restare almeno una scheda attiva');
+        return;
+      }
       appState.workouts = appState.workouts.filter(w => w.id !== appState.selectedWorkoutId);
       appState.selectedWorkoutId = appState.workouts[0] ? appState.workouts[0].id : '';
       saveState(true);
@@ -3024,42 +3299,105 @@
       showToast('Scheda allenamento eliminata');
     }
 
+    function selectWorkoutDay(day) {
+      appState.selectedWorkoutDay = day;
+      renderWorkoutView();
+    }
+
+    function getWorkoutExercisesForDay(workout, day) {
+      if (!workout) return [];
+      if (workout.days && typeof workout.days === 'object') {
+        return Array.isArray(workout.days[day]) ? workout.days[day] : [];
+      }
+      return Array.isArray(workout.exercises) ? workout.exercises : [];
+    }
+
     function renderWorkoutView() {
       if (!Array.isArray(appState.workouts) || !appState.workouts.length) {
         appState.workouts = JSON.parse(JSON.stringify(DEFAULT_WORKOUTS));
       }
+      if (!DAYS_ORDER.includes(appState.selectedWorkoutDay)) {
+        appState.selectedWorkoutDay = 'Lunedì';
+      }
+
       let active = appState.workouts.find(w => w.id === appState.selectedWorkoutId) || appState.workouts[0];
       appState.selectedWorkoutId = active.id;
 
-      document.getElementById('workoutDetailsContainer').innerHTML = `
-        <div class="workout-active-banner">
-          <div class="workout-active-name">${active.name}</div>
-          <div class="workout-active-sub">${active.subtitle || 'Scheda personalizzata'}</div>
-        </div>
-      ` + (active.exercises || []).map((ex, i) => `
-        <div class="exercise-card">
-          <div class="exercise-head">
-            <span>${i + 1}. ${ex.name}</span>
-            <span class="badge info">${ex.reps}</span>
-          </div>
-          <div class="exercise-desc">${ex.desc}</div>
-        </div>
+      document.getElementById('workoutDayStrip').innerHTML = DAYS_ORDER.map((d, i) => `
+        <button type="button" class="day-pill ${d === appState.selectedWorkoutDay ? 'active-accent' : ''}" onclick="selectWorkoutDay('${d}')">${DAYS_SHORT[i]}</button>
       `).join('');
+
+      const dayExercises = getWorkoutExercisesForDay(active, appState.selectedWorkoutDay);
+      const isWeeklySplit = !!(active.days && typeof active.days === 'object');
+
+      let bodyHtml = `
+        <div class="workout-active-banner">
+          <div class="workout-active-head">
+            <div class="workout-active-name">${active.name}</div>
+            <span class="badge info">${appState.selectedWorkoutDay}</span>
+          </div>
+          <div class="workout-active-sub">${active.subtitle || (isWeeklySplit ? 'Programma settimanale' : 'Scheda completa')}</div>
+        </div>
+      `;
+
+      if (dayExercises.length) {
+        bodyHtml += dayExercises.map((ex, i) => `
+          <div class="exercise-card">
+            <div class="exercise-head">
+              <span>${i + 1}. ${ex.name}</span>
+              <span class="badge info">${ex.reps}</span>
+            </div>
+            <div class="exercise-desc">${ex.desc}</div>
+          </div>
+        `).join('');
+      } else {
+        bodyHtml += `
+          <div class="rest-day-box">
+            <strong>🧘 Giorno di Riposo / Recupero Attivo (${appState.selectedWorkoutDay})</strong>
+            <div style="margin-top:4px; font-size:12.5px;">Nessun esercizio programmato per questo giorno in questa scheda.</div>
+          </div>
+        `;
+      }
+
+      document.getElementById('workoutDetailsContainer').innerHTML = bodyHtml;
     }
 
-    function openNewWorkoutModal() { document.getElementById('newWorkoutModal').classList.add('open'); }
+    function openNewWorkoutModal() {
+      const targetSel = document.getElementById('newWorkoutDayTarget');
+      if (targetSel) targetSel.value = 'ALL';
+      document.getElementById('newWorkoutModal').classList.add('open');
+    }
     function closeNewWorkoutModal() { document.getElementById('newWorkoutModal').classList.remove('open'); }
 
     function saveNewWorkout() {
       const name = (document.getElementById('newWorkoutName').value || '').trim();
       const raw = (document.getElementById('newWorkoutExercises').value || '').trim();
+      const dayTarget = (document.getElementById('newWorkoutDayTarget') || {}).value || 'ALL';
       if (!name || !raw) { showToast('Inserisci titolo ed esercizi'); return; }
+
       const exercises = raw.split('\n').filter(Boolean).map(line => {
         const p = line.split('|').map(s => s.trim());
         return { name: p[0] || 'Esercizio', reps: p[1] || '3 serie', desc: p[2] || 'Esecuzione controllata.' };
       });
+
       const id = 'wk_' + Date.now();
-      appState.workouts.push({ id, name, subtitle: 'Scheda personalizzata', exercises });
+      const newWk = {
+        id,
+        name,
+        subtitle: dayTarget === 'ALL' ? 'Scheda personalizzata' : `Scheda mirata (${dayTarget})`
+      };
+
+      if (dayTarget === 'ALL') {
+        newWk.exercises = exercises;
+      } else {
+        newWk.days = {};
+        DAYS_ORDER.forEach(d => {
+          newWk.days[d] = d === dayTarget ? JSON.parse(JSON.stringify(exercises)) : [];
+        });
+        appState.selectedWorkoutDay = dayTarget;
+      }
+
+      appState.workouts.push(newWk);
       appState.selectedWorkoutId = id;
       document.getElementById('newWorkoutName').value = '';
       document.getElementById('newWorkoutExercises').value = '';
