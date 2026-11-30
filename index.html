@@ -327,6 +327,11 @@
       background: transparent;
       border-color: var(--border);
     }
+    .btn-logged {
+      background: var(--primary-soft);
+      border-color: var(--primary-border);
+      color: var(--primary);
+    }
     .btn-sm {
       padding: 6px 10px;
       min-height: 34px;
@@ -476,7 +481,7 @@
       font-weight: 600;
       margin-bottom: 10px;
     }
-    .meal-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .meal-actions { display: flex; gap: 7px; flex-wrap: wrap; }
     .recipe-box {
       display: none;
       margin-top: 10px;
@@ -656,6 +661,22 @@
     .kpi-val { font-size: 18px; font-weight: 900; color: var(--primary); }
     .kpi-lbl { font-size: 10.5px; color: var(--muted); margin-top: 2px; }
     .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+    .chart-legend {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 12px;
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .legend-dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      margin-right: 4px;
+    }
     .log-row {
       display: flex;
       align-items: center;
@@ -996,12 +1017,15 @@
       <div class="card">
         <div class="card-header">
           <h2 class="card-title">🔥 Diario Bilancio Calorico</h2>
+          <span class="badge info" id="todayKcalBadge">Oggi: 0 kcal</span>
         </div>
         <div class="form-row">
           <input type="number" id="inputKcalIn" placeholder="Kcal assunte (es. 1750)" />
           <input type="number" id="inputKcalOut" placeholder="Kcal bruciate (es. 320)" />
         </div>
         <button type="button" class="btn btn-accent" style="width:100%; margin-bottom:12px;" onclick="logCalorieEntry()">Registra Giornata</button>
+
+        <div id="calorieChartBox" style="background:var(--bg-input); border:1px solid var(--border); border-radius:12px; padding:12px; margin-bottom:10px;"></div>
         <div id="calorieHistoryList"></div>
       </div>
     </section>
@@ -1298,7 +1322,7 @@
     const DAYS_ORDER = ['Lunedì', 'Martedì', 'Mercoledì', 'Giovedì', 'Venerdì', 'Sabato', 'Domenica'];
     const DAYS_SHORT = ['Lun', 'Mar', 'Mer', 'Gio', 'Ven', 'Sab', 'Dom'];
     const TABS_ORDER = ['menu', 'shop', 'workout', 'stats', 'settings'];
-    const STORAGE_KEY = 'nutrifit_flow_state_v13';
+    const STORAGE_KEY = 'nutrifit_flow_state_v14';
 
     const AI_PROMPT_FROM_SCRATCH = `Genera SOLO un codice JSON valido (senza testo prima o dopo) per l'app NutriFit Flow.
 [Scrivi qui la tua richiesta: es. Dieta settimanale 1700 kcal vegetariana e onnivora OPPURE scheda workout settimanale 4 giorni + 3 giorni riposo].
@@ -1488,6 +1512,7 @@ Usa ESATTAMENTE questa struttura JSON:
       shopPlanScope: 'both',
       shopChecked: {},
       customShopItems: [],
+      loggedMealsByDate: {},
       workouts: [JSON.parse(JSON.stringify(DEMO_WORKOUT_PLAN))],
       selectedWorkoutId: 'demo-facsimile-workout',
       weights: [],
@@ -1506,13 +1531,17 @@ Usa ESATTAMENTE questa struttura JSON:
     let currentTabName = 'menu';
     let swapTarget = null;
 
+    function getTodayDateString() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
     function safeLoadState() {
       try {
-        ['nutrifit_flow_state_v10', 'nutrifit_flow_state_v11', 'nutrifit_flow_state_v12'].forEach(oldKey => {
-          localStorage.removeItem(oldKey);
-        });
-
-        const raw = localStorage.getItem(STORAGE_KEY);
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('nutrifit_flow_state_v13');
         if (raw) {
           const parsed = JSON.parse(raw);
           if (parsed && typeof parsed === 'object') {
@@ -1525,6 +1554,7 @@ Usa ESATTAMENTE questa struttura JSON:
       if (!DAYS_ORDER.includes(appState.selectedWorkoutDay)) appState.selectedWorkoutDay = 'Lunedì';
       if (!Array.isArray(appState.shopSelectedDays)) appState.shopSelectedDays = [...DAYS_ORDER];
       if (!appState.shopChecked || typeof appState.shopChecked !== 'object') appState.shopChecked = {};
+      if (!appState.loggedMealsByDate || typeof appState.loggedMealsByDate !== 'object') appState.loggedMealsByDate = {};
       if (!Array.isArray(appState.customShopItems)) appState.customShopItems = [];
       if (!Array.isArray(appState.weights)) appState.weights = [];
       if (!Array.isArray(appState.calories)) appState.calories = [];
@@ -1882,7 +1912,7 @@ Usa ESATTAMENTE questa struttura JSON:
     }
 
     /* ==========================================================================
-       7. PIANI ALIMENTARI, MENÙ, AVVISO FAC-SIMILE & CESTINO
+       7. PIANI ALIMENTARI, MENÙ & LOG RAPIDO CALORIE PASTO
     ========================================================================== */
     function isDemoDietPlan(plan) {
       return !!(plan && (plan.isDemo || plan.id === DEMO_DIET_PLAN.id));
@@ -2004,6 +2034,62 @@ Usa ESATTAMENTE questa struttura JSON:
       renderMenuView();
     }
 
+    function getMealTodayLogKey(mealIdx) {
+      return `${appState.selectedDietPlanId}_${appState.dietMode}_${appState.selectedDay}_${mealIdx}`;
+    }
+
+    function toggleLogMealCalories(mealIdx) {
+      const plan = getActiveDietPlan();
+      const meals = (plan[appState.dietMode] && plan[appState.dietMode][appState.selectedDay]) || [];
+      const meal = meals[mealIdx];
+      if (!meal) return;
+
+      const kcalVal = Math.round(Number(meal.kcal) || 0);
+      if (kcalVal <= 0) {
+        showToast('Nessuna caloria indicata per questo pasto');
+        return;
+      }
+
+      const today = getTodayDateString();
+      if (!appState.loggedMealsByDate || typeof appState.loggedMealsByDate !== 'object') {
+        appState.loggedMealsByDate = {};
+      }
+      if (!appState.loggedMealsByDate[today]) {
+        appState.loggedMealsByDate[today] = {};
+      }
+
+      const mealKey = getMealTodayLogKey(mealIdx);
+      const alreadyLoggedKcal = Number(appState.loggedMealsByDate[today][mealKey]) || 0;
+      let todayEntry = appState.calories.find(c => c.date === today);
+
+      if (alreadyLoggedKcal > 0) {
+        // Annulla registrazione del pasto se già aggiunto oggi
+        delete appState.loggedMealsByDate[today][mealKey];
+        if (todayEntry) {
+          todayEntry.kcalIn = Math.max(0, (Number(todayEntry.kcalIn) || 0) - alreadyLoggedKcal);
+          if (todayEntry.kcalIn === 0 && (Number(todayEntry.kcalOut) || 0) === 0) {
+            appState.calories = appState.calories.filter(c => c !== todayEntry);
+          }
+        }
+        saveState(true);
+        renderMenuView();
+        renderStatsView();
+        showToast(`↩️ Rimossi ${alreadyLoggedKcal} kcal da oggi`);
+      } else {
+        // Somma le calorie del pasto alla giornata di oggi nel grafico Peso/Kcal
+        appState.loggedMealsByDate[today][mealKey] = kcalVal;
+        if (todayEntry) {
+          todayEntry.kcalIn = (Number(todayEntry.kcalIn) || 0) + kcalVal;
+        } else {
+          appState.calories.unshift({ date: today, kcalIn: kcalVal, kcalOut: 0 });
+        }
+        saveState(true);
+        renderMenuView();
+        renderStatsView();
+        showToast(`✅ +${kcalVal} kcal aggiunti a oggi!`);
+      }
+    }
+
     function renderMenuView() {
       normalizeActivePlanModes();
       const plan = getActiveDietPlan();
@@ -2047,6 +2133,8 @@ Usa ESATTAMENTE questa struttura JSON:
 
       const meals = (plan[appState.dietMode] && plan[appState.dietMode][appState.selectedDay]) || [];
       const totalKcal = meals.reduce((acc, m) => acc + (Number(m.kcal) || 0), 0);
+      const today = getTodayDateString();
+      const todayLoggedMap = (appState.loggedMealsByDate && appState.loggedMealsByDate[today]) || {};
 
       document.getElementById('mealsContainer').innerHTML = `
         <div class="summary-banner">
@@ -2055,20 +2143,28 @@ Usa ESATTAMENTE questa struttura JSON:
           </div>
           <span class="badge info">Totale: ~${totalKcal} kcal</span>
         </div>
-      ` + meals.map((meal, idx) => `
-        <div class="meal-card">
-          <div class="meal-top">
-            <span class="meal-slot">${meal.slot}</span>
-            <span class="meal-kcal">~${meal.kcal} kcal</span>
+      ` + meals.map((meal, idx) => {
+        const mealKey = getMealTodayLogKey(idx);
+        const isLoggedToday = (Number(todayLoggedMap[mealKey]) || 0) > 0;
+        const kcalNum = Math.round(Number(meal.kcal) || 0);
+        return `
+          <div class="meal-card">
+            <div class="meal-top">
+              <span class="meal-slot">${meal.slot}</span>
+              <span class="meal-kcal">~${meal.kcal} kcal</span>
+            </div>
+            <div class="meal-title">${meal.title}</div>
+            <div class="meal-actions">
+              <button type="button" class="btn btn-sm ${isLoggedToday ? 'btn-logged' : 'btn-primary'}" onclick="toggleLogMealCalories(${idx})">
+                ${isLoggedToday ? `✅ +${kcalNum} kcal (Registrato)` : `➕ +${kcalNum} kcal`}
+              </button>
+              <button type="button" class="btn btn-sm btn-ghost" onclick="toggleRecipe(${idx})">👨‍🍳 Procedimento</button>
+              ${(meal.slot === 'Pranzo' || meal.slot === 'Cena') ? `<button type="button" class="btn btn-sm btn-ghost" onclick="openSwapModal(${idx})">🔄 Sostituisci</button>` : ''}
+            </div>
+            <div class="recipe-box" id="recipe-box-${idx}">${(meal.recipe || 'Preparazione semplice al naturale.').replace(/\n/g, '<br>')}</div>
           </div>
-          <div class="meal-title">${meal.title}</div>
-          <div class="meal-actions">
-            <button type="button" class="btn btn-sm btn-ghost" onclick="toggleRecipe(${idx})">👨‍🍳 Procedimento</button>
-            ${(meal.slot === 'Pranzo' || meal.slot === 'Cena') ? `<button type="button" class="btn btn-sm btn-ghost" onclick="openSwapModal(${idx})">🔄 Sostituisci</button>` : ''}
-          </div>
-          <div class="recipe-box" id="recipe-box-${idx}">${(meal.recipe || 'Preparazione semplice al naturale.').replace(/\n/g, '<br>')}</div>
-        </div>
-      `).join('');
+        `;
+      }).join('');
     }
 
     function toggleRecipe(idx) {
@@ -2263,7 +2359,7 @@ Usa ESATTAMENTE questa struttura JSON:
     }
 
     /* ==========================================================================
-       9. WORKOUT SETTIMANALE & TIMER HIIT (SENZA CREAZIONE MANUALE)
+       9. WORKOUT SETTIMANALE & TIMER HIIT
     ========================================================================== */
     let workoutTimerSeconds = 20;
     let workoutTimerPreset = 20;
@@ -2422,12 +2518,12 @@ Usa ESATTAMENTE questa struttura JSON:
     }
 
     /* ==========================================================================
-       10. STATISTICHE PESO & CALORIE
+       10. STATISTICHE PESO & CALORIE (CON GRAFICO BILANCIO CALORICO)
     ========================================================================== */
     function logWeightEntry() {
       const val = parseFloat(document.getElementById('inputWeight').value);
       if (isNaN(val) || val < 30 || val > 250) { showToast('Peso non valido'); return; }
-      appState.weights.push({ date: new Date().toISOString().slice(0, 10), val: Number(val.toFixed(1)) });
+      appState.weights.push({ date: getTodayDateString(), val: Number(val.toFixed(1)) });
       document.getElementById('inputWeight').value = '';
       saveState(true);
       renderStatsView();
@@ -2448,16 +2544,34 @@ Usa ESATTAMENTE questa struttura JSON:
     function logCalorieEntry() {
       const kcalIn = parseInt(document.getElementById('inputKcalIn').value, 10);
       const kcalOut = parseInt(document.getElementById('inputKcalOut').value, 10) || 0;
-      if (isNaN(kcalIn) || kcalIn <= 0) return;
-      appState.calories.unshift({ date: new Date().toISOString().slice(0, 10), kcalIn, kcalOut });
+      if (isNaN(kcalIn) || kcalIn < 0) return;
+      if (kcalIn === 0 && kcalOut === 0) return;
+
+      const today = getTodayDateString();
+      const existing = appState.calories.find(c => c.date === today);
+      if (existing) {
+        existing.kcalIn = (Number(existing.kcalIn) || 0) + kcalIn;
+        existing.kcalOut = (Number(existing.kcalOut) || 0) + kcalOut;
+      } else {
+        appState.calories.unshift({ date: today, kcalIn, kcalOut });
+      }
       document.getElementById('inputKcalIn').value = '';
       document.getElementById('inputKcalOut').value = '';
       saveState(true);
       renderStatsView();
-      showToast('Registrato!');
+      showToast('Registrato nel bilancio!');
     }
 
-    function deleteCalorieEntry(idx) { appState.calories.splice(idx, 1); saveState(true); renderStatsView(); }
+    function deleteCalorieEntry(idx) {
+      const removed = appState.calories[idx];
+      if (removed && removed.date && appState.loggedMealsByDate && appState.loggedMealsByDate[removed.date]) {
+        delete appState.loggedMealsByDate[removed.date];
+      }
+      appState.calories.splice(idx, 1);
+      saveState(true);
+      renderMenuView();
+      renderStatsView();
+    }
 
     function renderStatsView() {
       const latest = appState.weights.length ? appState.weights[appState.weights.length - 1].val : null;
@@ -2473,12 +2587,21 @@ Usa ESATTAMENTE questa struttura JSON:
       }
 
       const avg = appState.calories.length
-        ? Math.round(appState.calories.reduce((a, b) => a + b.kcalIn, 0) / appState.calories.length)
+        ? Math.round(appState.calories.reduce((a, b) => a + (Number(b.kcalIn) || 0), 0) / appState.calories.length)
         : 0;
       document.getElementById('kpiAvgKcal').textContent = avg || '--';
 
+      const today = getTodayDateString();
+      const todayCal = appState.calories.find(c => c.date === today);
+      const todayBadge = document.getElementById('todayKcalBadge');
+      if (todayBadge) {
+        todayBadge.textContent = `Oggi: ${todayCal ? (Number(todayCal.kcalIn) || 0) : 0} kcal`;
+      }
+
       const primary = (appState.themeSettings && appState.themeSettings.primary) || '#10b981';
       const accent = (appState.themeSettings && appState.themeSettings.accent) || '#38bdf8';
+
+      // Grafico Peso
       const chartBox = document.getElementById('weightChartBox');
       const pts = appState.weights.slice(-10);
 
@@ -2514,6 +2637,66 @@ Usa ESATTAMENTE questa struttura JSON:
           </div>
         </div>
       `).join('');
+
+      // Grafico Bilancio Calorico (Assunte vs Bruciate)
+      const calChartBox = document.getElementById('calorieChartBox');
+      const calPts = [...appState.calories].slice(0, 10).reverse();
+      if (calPts.length >= 1) {
+        const allKcalVals = calPts.flatMap(c => [Number(c.kcalIn) || 0, Number(c.kcalOut) || 0]);
+        const maxK = Math.max(...allKcalVals, 500) * 1.1;
+        const W = 320, H = 120;
+
+        if (calPts.length === 1) {
+          const single = calPts[0];
+          const inPct = Math.min(100, Math.round(((Number(single.kcalIn) || 0) / maxK) * 100));
+          const outPct = Math.min(100, Math.round(((Number(single.kcalOut) || 0) / maxK) * 100));
+          calChartBox.innerHTML = `
+            <div class="chart-legend">
+              <span><span class="legend-dot" style="background:${primary};"></span>Assunte</span>
+              <span><span class="legend-dot" style="background:${accent};"></span>Bruciate</span>
+            </div>
+            <div style="font-size:12px; color:var(--muted); margin-bottom:6px;">${single.date}</div>
+            <div style="margin-bottom:6px;">
+              <div style="font-size:11.5px; margin-bottom:3px;">Assunte: <strong>${single.kcalIn} kcal</strong></div>
+              <div style="height:8px; background:var(--bg-soft); border-radius:999px; overflow:hidden;">
+                <div style="width:${inPct}%; height:100%; background:${primary};"></div>
+              </div>
+            </div>
+            <div>
+              <div style="font-size:11.5px; margin-bottom:3px;">Bruciate: <strong>${single.kcalOut} kcal</strong></div>
+              <div style="height:8px; background:var(--bg-soft); border-radius:999px; overflow:hidden;">
+                <div style="width:${outPct}%; height:100%; background:${accent};"></div>
+              </div>
+            </div>
+          `;
+        } else {
+          const inObjs = calPts.map((c, i) => ({
+            x: 18 + (i / (calPts.length - 1)) * (W - 36),
+            y: H - 18 - ((Number(c.kcalIn) || 0) / maxK) * (H - 36)
+          }));
+          const outObjs = calPts.map((c, i) => ({
+            x: 18 + (i / (calPts.length - 1)) * (W - 36),
+            y: H - 18 - ((Number(c.kcalOut) || 0) / maxK) * (H - 36)
+          }));
+          const inLine = inObjs.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+          const outLine = outObjs.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+
+          calChartBox.innerHTML = `
+            <div class="chart-legend">
+              <span><span class="legend-dot" style="background:${primary};"></span>Kcal Assunte</span>
+              <span><span class="legend-dot" style="background:${accent};"></span>Kcal Bruciate</span>
+            </div>
+            <svg viewBox="0 0 ${W} ${H}" style="width:100%; height:120px; display:block;">
+              <polyline fill="none" stroke="${accent}" stroke-dasharray="4 3" stroke-width="2.2" stroke-linecap="round" points="${outLine}" />
+              <polyline fill="none" stroke="${primary}" stroke-width="3" stroke-linecap="round" points="${inLine}" />
+              ${outObjs.map(p => `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="3" fill="${accent}" />`).join('')}
+              ${inObjs.map(p => `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="3.8" fill="${primary}" />`).join('')}
+            </svg>
+          `;
+        }
+      } else {
+        calChartBox.innerHTML = `<div style="font-size:12px; color:var(--muted);">Aggiungi i pasti dal Menù o registra una giornata per vedere il grafico calorico.</div>`;
+      }
 
       document.getElementById('calorieHistoryList').innerHTML = appState.calories.slice(0, 10).map((c, idx) => `
         <div class="log-row">
