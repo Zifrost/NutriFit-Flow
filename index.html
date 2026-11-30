@@ -22,40 +22,42 @@
   <style>
     :root {
       color-scheme: dark;
-      --bg: #0b1120;
-      --bg-header: rgba(11, 17, 32, 0.88);
-      --bg-soft: #1b2640;
-      --bg-input: #080d1a;
-      --bg-item: #131d33;
-      --bg-checked: #0b1222;
-      --card: #131d33;
-      --border: rgba(148, 163, 184, 0.16);
-      --border-strong: rgba(148, 163, 184, 0.28);
+      --bg: #070d19;
+      --bg-glow: radial-gradient(circle at 12% 0%, rgba(16, 185, 129, 0.12), transparent 42%),
+                 radial-gradient(circle at 88% 8%, rgba(56, 189, 248, 0.10), transparent 38%);
+      --bg-header: rgba(9, 15, 28, 0.84);
+      --bg-soft: #1a253d;
+      --bg-input: #0b1324;
+      --bg-item: #131e35;
+      --bg-checked: #0d1628;
+      --card: #10192d;
+      --border: rgba(148, 163, 184, 0.14);
+      --border-strong: rgba(148, 163, 184, 0.26);
       --text: #f8fafc;
       --text-soft: #cbd5e1;
       --muted: #94a3b8;
 
       --primary: #10b981;
       --primary-contrast: #052e22;
-      --primary-soft: rgba(16, 185, 129, 0.15);
+      --primary-soft: rgba(16, 185, 129, 0.14);
       --primary-border: rgba(16, 185, 129, 0.34);
 
       --accent: #38bdf8;
       --accent-contrast: #062136;
-      --accent-soft: rgba(56, 189, 248, 0.15);
+      --accent-soft: rgba(56, 189, 248, 0.14);
       --accent-border: rgba(56, 189, 248, 0.34);
 
-      --warning-bg: rgba(245, 158, 11, 0.14);
-      --warning-border: rgba(245, 158, 11, 0.45);
+      --warning-bg: rgba(245, 158, 11, 0.13);
+      --warning-border: rgba(245, 158, 11, 0.42);
       --warning-text: #fcd34d;
 
       --danger-text: #fca5a5;
       --danger-soft: rgba(239, 68, 68, 0.14);
 
-      --radius: 18px;
-      --radius-md: 13px;
+      --radius: 20px;
+      --radius-md: 14px;
       --radius-sm: 10px;
-      --shadow: 0 12px 32px rgba(0, 0, 0, 0.32);
+      --shadow: 0 14px 34px rgba(0, 0, 0, 0.36);
 
       --safe-top: env(safe-area-inset-top, 0px);
       --safe-bottom: env(safe-area-inset-bottom, 0px);
@@ -65,23 +67,25 @@
 
     [data-mode="light"] {
       color-scheme: light;
-      --bg: #f1f5f9;
-      --bg-header: rgba(255, 255, 255, 0.9);
+      --bg: #eef3f9;
+      --bg-glow: radial-gradient(circle at 12% 0%, rgba(16, 185, 129, 0.09), transparent 45%),
+                 radial-gradient(circle at 88% 8%, rgba(56, 189, 248, 0.08), transparent 40%);
+      --bg-header: rgba(255, 255, 255, 0.88);
       --bg-soft: #e2e8f0;
       --bg-input: #f8fafc;
       --bg-item: #f8fafc;
-      --bg-checked: #e2e8f0;
+      --bg-checked: #e8eef5;
       --card: #ffffff;
-      --border: rgba(15, 23, 42, 0.1);
-      --border-strong: rgba(15, 23, 42, 0.2);
+      --border: rgba(15, 23, 42, 0.09);
+      --border-strong: rgba(15, 23, 42, 0.18);
       --text: #0f172a;
       --text-soft: #334155;
       --muted: #64748b;
-      --warning-bg: rgba(245, 158, 11, 0.16);
-      --warning-border: rgba(217, 119, 6, 0.45);
+      --warning-bg: rgba(245, 158, 11, 0.14);
+      --warning-border: rgba(217, 119, 6, 0.42);
       --warning-text: #92400e;
       --danger-text: #b91c1c;
-      --shadow: 0 10px 26px rgba(15, 23, 42, 0.06);
+      --shadow: 0 10px 28px rgba(15, 23, 42, 0.07);
     }
 
     * {
@@ -94,7 +98,9 @@
       padding: 0;
       width: 100%;
       min-height: 100dvh;
-      background: var(--bg);
+      background-color: var(--bg);
+      background-image: var(--bg-glow);
+      background-attachment: fixed;
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
       font-size: 15px;
@@ -103,7 +109,7 @@
     }
 
     body {
-      padding-bottom: calc(82px + var(--safe-bottom));
+      padding-bottom: calc(86px + var(--safe-bottom));
     }
 
     /* ================= HEADER ================= */
@@ -112,8 +118,8 @@
       top: 0;
       z-index: 40;
       background: var(--bg-header);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
       border-bottom: 1px solid var(--border);
       padding: calc(10px + var(--safe-top)) calc(14px + var(--safe-right)) 10px calc(14px + var(--safe-left));
       display: flex;
@@ -125,22 +131,24 @@
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 11px;
       min-width: 0;
       flex: 1;
     }
 
     .brand-logo {
-      width: 36px;
-      height: 36px;
-      border-radius: 11px;
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
       background: linear-gradient(135deg, var(--primary), var(--accent));
       display: flex;
       align-items: center;
       justify-content: center;
       font-weight: 900;
       font-size: 14px;
+      letter-spacing: -0.4px;
       color: var(--primary-contrast);
+      box-shadow: 0 6px 16px var(--primary-soft);
       flex-shrink: 0;
     }
 
@@ -150,8 +158,9 @@
     }
 
     .brand-title {
-      font-size: 16.5px;
+      font-size: 17px;
       font-weight: 800;
+      letter-spacing: -0.2px;
       line-height: 1.15;
       white-space: nowrap;
       overflow: hidden;
@@ -159,19 +168,19 @@
     }
 
     .brand-sub {
-      font-size: 11px;
+      font-size: 11.5px;
       color: var(--muted);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      margin-top: 1px;
+      margin-top: 2px;
     }
 
     .sync-pill {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 6px 10px;
+      padding: 6px 11px;
       border-radius: 999px;
       background: var(--bg-soft);
       border: 1px solid var(--border);
@@ -180,8 +189,10 @@
       color: var(--text-soft);
       cursor: pointer;
       flex-shrink: 0;
-      max-width: 124px;
+      max-width: 126px;
+      transition: transform 0.15s ease;
     }
+    .sync-pill:active { transform: scale(0.96); }
 
     .sync-dot {
       width: 8px;
@@ -190,23 +201,23 @@
       background: var(--muted);
       flex-shrink: 0;
     }
-    .sync-dot.online { background: var(--primary); }
-    .sync-dot.shared { background: var(--accent); }
+    .sync-dot.online { background: var(--primary); box-shadow: 0 0 8px var(--primary); }
+    .sync-dot.shared { background: var(--accent); box-shadow: 0 0 8px var(--accent); }
 
     /* ================= LAYOUT ================= */
     .container {
       width: 100%;
       max-width: 780px;
       margin: 0 auto;
-      padding: 12px calc(12px + var(--safe-right)) 24px calc(12px + var(--safe-left));
+      padding: 14px calc(13px + var(--safe-right)) 24px calc(13px + var(--safe-left));
       touch-action: pan-y;
     }
 
     .view { display: none; }
-    .view.active { display: block; animation: fadeUp 0.18s ease-out; }
+    .view.active { display: block; animation: fadeUp 0.2s cubic-bezier(0.16, 1, 0.3, 1); }
 
     @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(5px); }
+      from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
@@ -216,8 +227,8 @@
       border: 1px solid var(--warning-border);
       color: var(--warning-text);
       border-radius: var(--radius-md);
-      padding: 11px 13px;
-      margin-bottom: 12px;
+      padding: 12px 14px;
+      margin-bottom: 13px;
       font-size: 12.5px;
       line-height: 1.45;
       display: flex;
@@ -243,8 +254,8 @@
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 15px;
-      margin-bottom: 13px;
+      padding: 16px;
+      margin-bottom: 14px;
       box-shadow: var(--shadow);
     }
 
@@ -253,13 +264,14 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 12px;
+      margin-bottom: 13px;
       flex-wrap: wrap;
     }
 
     .card-title {
-      font-size: 16px;
+      font-size: 16.5px;
       font-weight: 800;
+      letter-spacing: -0.2px;
       margin: 0;
       display: flex;
       align-items: center;
@@ -276,7 +288,7 @@
     .badge {
       display: inline-flex;
       align-items: center;
-      padding: 4px 9px;
+      padding: 4px 10px;
       border-radius: 999px;
       font-size: 11px;
       font-weight: 700;
@@ -296,8 +308,8 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 5px;
-      padding: 9px 13px;
+      gap: 6px;
+      padding: 9px 14px;
       min-height: 40px;
       border-radius: var(--radius-sm);
       border: 1px solid var(--border-strong);
@@ -306,8 +318,9 @@
       font-size: 13px;
       font-weight: 700;
       cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.15s ease;
     }
-    .btn:active { transform: scale(0.97); }
+    .btn:active { transform: scale(0.96); }
     .btn-primary {
       background: var(--primary);
       border-color: var(--primary);
@@ -332,11 +345,16 @@
       border-color: var(--primary-border);
       color: var(--primary);
     }
+    .btn-logged-accent {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
     .btn-sm {
-      padding: 6px 10px;
+      padding: 6px 11px;
       min-height: 34px;
       font-size: 12px;
-      border-radius: 8px;
+      border-radius: 9px;
     }
 
     input[type="text"],
@@ -353,13 +371,17 @@
       font-size: 15px;
       font-family: inherit;
       outline: none;
+      transition: border-color 0.15s ease;
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--primary);
     }
     textarea.code-input {
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       font-size: 12px;
     }
 
-    .settings-field-group { margin-bottom: 12px; }
+    .settings-field-group { margin-bottom: 13px; }
     .settings-field-group:last-child { margin-bottom: 0; }
     .settings-field-label {
       display: flex;
@@ -385,7 +407,7 @@
       gap: 4px;
       background: var(--bg-input);
       padding: 4px;
-      border-radius: 12px;
+      border-radius: 13px;
       border: 1px solid var(--border);
       margin-bottom: 12px;
     }
@@ -400,6 +422,7 @@
       font-weight: 700;
       font-size: 12px;
       cursor: pointer;
+      transition: all 0.15s ease;
     }
     .seg-btn.active { background: var(--primary); color: var(--primary-contrast); }
     .seg-btn.active-accent { background: var(--accent); color: var(--accent-contrast); }
@@ -407,13 +430,13 @@
     .day-strip {
       display: grid;
       grid-template-columns: repeat(7, minmax(0, 1fr));
-      gap: 4px;
-      margin-bottom: 12px;
+      gap: 5px;
+      margin-bottom: 13px;
     }
     .day-pill {
       padding: 9px 1px;
       min-height: 38px;
-      border-radius: 10px;
+      border-radius: 11px;
       border: 1px solid var(--border);
       background: var(--bg-input);
       color: var(--muted);
@@ -421,16 +444,19 @@
       font-weight: 800;
       text-align: center;
       cursor: pointer;
+      transition: all 0.15s ease;
     }
     .day-pill.active {
       background: var(--primary);
       border-color: var(--primary);
       color: var(--primary-contrast);
+      box-shadow: 0 4px 12px var(--primary-soft);
     }
     .day-pill.active-accent {
       background: var(--accent);
       border-color: var(--accent);
       color: var(--accent-contrast);
+      box-shadow: 0 4px 12px var(--accent-soft);
     }
 
     .summary-banner {
@@ -438,7 +464,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      padding: 10px 12px;
+      padding: 11px 13px;
       border-radius: var(--radius-md);
       background: var(--bg-input);
       border: 1px solid var(--border);
@@ -452,7 +478,7 @@
       border: 1px solid var(--border);
       border-left: 4px solid var(--primary);
       border-radius: var(--radius-md);
-      padding: 12px 13px;
+      padding: 13px 14px;
       margin-bottom: 10px;
     }
     .meal-top {
@@ -465,6 +491,7 @@
     .meal-slot {
       font-size: 11px;
       text-transform: uppercase;
+      letter-spacing: 0.4px;
       font-weight: 800;
       color: var(--primary);
     }
@@ -473,7 +500,7 @@
       font-weight: 700;
       color: var(--text-soft);
       background: var(--bg-soft);
-      padding: 2px 9px;
+      padding: 3px 9px;
       border-radius: 999px;
     }
     .meal-title {
@@ -486,7 +513,7 @@
       display: none;
       margin-top: 10px;
       padding: 11px 12px;
-      border-radius: 10px;
+      border-radius: 11px;
       background: var(--primary-soft);
       border: 1px solid var(--primary-border);
       font-size: 13px;
@@ -521,7 +548,7 @@
     .shop-day-chip {
       padding: 8px 2px;
       min-height: 36px;
-      border-radius: 9px;
+      border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--bg-input);
       color: var(--muted);
@@ -535,7 +562,7 @@
       border-color: var(--accent);
       color: var(--accent);
     }
-    .shop-cat { margin-top: 15px; }
+    .shop-cat { margin-top: 16px; }
     .shop-cat-title {
       font-size: 12.5px;
       font-weight: 800;
@@ -543,23 +570,38 @@
       margin-bottom: 8px;
       display: flex;
       justify-content: space-between;
+      align-items: center;
       padding-bottom: 5px;
       border-bottom: 1px solid var(--accent-border);
+    }
+    .shop-cat.in-cart-cat {
+      margin-top: 22px;
+      padding: 12px;
+      border-radius: var(--radius-md);
+      background: var(--bg-input);
+      border: 1px dashed var(--primary-border);
+    }
+    .shop-cat.in-cart-cat .shop-cat-title {
+      color: var(--primary);
+      border-bottom-color: var(--primary-border);
     }
     .shop-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 10px 11px;
-      border-radius: 11px;
+      padding: 10px 12px;
+      border-radius: 12px;
       background: var(--bg-item);
       border: 1px solid var(--border);
       margin-bottom: 6px;
       cursor: pointer;
+      transition: transform 0.1s ease;
     }
-    .shop-row.checked { opacity: 0.46; background: var(--bg-checked); }
-    .shop-row.checked .shop-name { text-decoration: line-through; }
+    .shop-row:last-child { margin-bottom: 0; }
+    .shop-row:active { transform: scale(0.99); }
+    .shop-row.checked { opacity: 0.72; background: var(--bg-checked); }
+    .shop-row.checked .shop-name { text-decoration: line-through; color: var(--muted); }
     .shop-left { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
     .shop-check {
       width: 22px;
@@ -575,7 +617,9 @@
       color: var(--primary-contrast);
     }
     .shop-row.checked .shop-check { background: var(--primary); }
-    .shop-name { font-size: 13.5px; font-weight: 600; }
+    .shop-name-wrap { min-width: 0; flex: 1; }
+    .shop-name { font-size: 13.5px; font-weight: 600; display: block; }
+    .shop-sub-cat { font-size: 11px; color: var(--muted); display: block; margin-top: 1px; }
     .shop-qty-wrap { text-align: right; flex-shrink: 0; }
     .shop-qty { font-size: 13px; font-weight: 800; color: var(--primary); display: block; }
 
@@ -585,23 +629,24 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 12px;
+      padding: 13px 14px;
       border-radius: var(--radius-md);
       background: var(--bg-input);
       border: 1px solid var(--accent-border);
-      margin-bottom: 12px;
+      margin-bottom: 13px;
       flex-wrap: wrap;
     }
     .timer-display {
-      font-size: 24px;
+      font-size: 26px;
       font-weight: 900;
       font-variant-numeric: tabular-nums;
       color: var(--accent);
+      line-height: 1.1;
     }
     .timer-controls { display: flex; gap: 6px; flex-wrap: wrap; }
 
     .workout-active-banner {
-      padding: 11px 13px;
+      padding: 13px 14px;
       border-radius: var(--radius-md);
       background: var(--bg-input);
       border: 1px solid var(--border);
@@ -615,14 +660,25 @@
       flex-wrap: wrap;
     }
     .workout-active-name { font-size: 14.5px; font-weight: 800; }
-    .workout-active-sub { font-size: 12px; color: var(--muted); margin-top: 3px; }
+    .workout-active-sub { font-size: 12px; color: var(--muted); margin-top: 4px; }
+    .workout-day-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
 
     .exercise-card {
       background: var(--bg-item);
       border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
       border-radius: var(--radius-md);
-      padding: 12px 13px;
-      margin-bottom: 8px;
+      padding: 12px 14px;
+      margin-bottom: 9px;
     }
     .exercise-head {
       display: flex;
@@ -635,7 +691,7 @@
     }
     .exercise-desc { margin-top: 6px; font-size: 12.5px; color: var(--muted); }
     .rest-day-box {
-      padding: 20px 14px;
+      padding: 22px 14px;
       text-align: center;
       border-radius: var(--radius-md);
       background: var(--bg-item);
@@ -648,14 +704,14 @@
     .kpi-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 7px;
+      gap: 8px;
       margin-bottom: 12px;
     }
     .kpi-box {
       background: var(--bg-input);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
-      padding: 10px 6px;
+      padding: 11px 6px;
       text-align: center;
     }
     .kpi-val { font-size: 18px; font-weight: 900; color: var(--primary); }
@@ -788,12 +844,12 @@
       right: 0;
       z-index: 50;
       background: var(--bg-header);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
       border-top: 1px solid var(--border);
       display: grid;
       grid-template-columns: repeat(5, minmax(0, 1fr));
-      padding: 6px 4px calc(6px + var(--safe-bottom)) 4px;
+      padding: 6px 5px calc(6px + var(--safe-bottom)) 5px;
     }
     .nav-btn {
       background: transparent;
@@ -809,6 +865,7 @@
       font-size: 11px;
       font-weight: 700;
       cursor: pointer;
+      transition: all 0.15s ease;
     }
     .nav-btn .nav-ico { font-size: 18px; line-height: 1; }
     .nav-btn.active { color: var(--primary); background: var(--primary-soft); }
@@ -849,7 +906,6 @@
       background: var(--bg-input);
     }
     .alert-box.error { background: var(--danger-soft); border-color: rgba(239, 68, 68, 0.4); color: var(--danger-text); }
-    .alert-box.success { background: var(--primary-soft); border-color: var(--primary-border); color: var(--primary); }
 
     .toast {
       position: fixed;
@@ -859,10 +915,11 @@
       z-index: 99;
       background: var(--primary);
       color: var(--primary-contrast);
-      padding: 9px 16px;
+      padding: 9px 17px;
       border-radius: 999px;
       font-size: 13px;
       font-weight: 800;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
       display: none;
       max-width: calc(100vw - 24px);
       text-align: center;
@@ -916,7 +973,7 @@
         <div class="card-header">
           <h2 class="card-title">🛒 Spesa al Supermercato</h2>
           <div class="header-actions">
-            <span class="badge" id="shopProgressBadge">0/0 presi</span>
+            <span class="badge" id="shopProgressBadge">0/0 nel carrello</span>
             <span class="badge info" id="shopActiveModeBadge">Veg + Onnivoro</span>
           </div>
         </div>
@@ -934,7 +991,7 @@
         <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px;">
           <button type="button" class="btn btn-sm btn-primary" onclick="selectAllShopDays(true)">7 Giorni</button>
           <button type="button" class="btn btn-sm" onclick="selectAllShopDays(false)">Azzera giorni</button>
-          <button type="button" class="btn btn-sm btn-danger" onclick="clearCheckedShopping()">Pulisci spuntati</button>
+          <button type="button" class="btn btn-sm btn-danger" onclick="clearCheckedShopping()">Svuota carrello</button>
         </div>
 
         <div class="day-filter-grid" id="shopDayGrid"></div>
@@ -1017,7 +1074,7 @@
       <div class="card">
         <div class="card-header">
           <h2 class="card-title">🔥 Diario Bilancio Calorico</h2>
-          <span class="badge info" id="todayKcalBadge">Oggi: 0 kcal</span>
+          <span class="badge info" id="todayKcalBadge">Oggi: 0 in • 0 out</span>
         </div>
         <div class="form-row">
           <input type="number" id="inputKcalIn" placeholder="Kcal assunte (es. 1750)" />
@@ -1129,8 +1186,6 @@
             </div>
           </div>
         </div>
-
-        <div id="cloudStatusAlert" class="alert-box" style="display:none;"></div>
       </div>
 
       <!-- Spazio Condiviso -->
@@ -1145,7 +1200,7 @@
         </p>
 
         <div id="sharedInactiveBox">
-          <button type="button" class="btn btn-primary" id="btnCreateSpace" style="width:100%; margin-bottom:10px;" onclick="createNewSharedSpace()">
+          <button type="button" class="btn btn-primary" style="width:100%; margin-bottom:10px;" onclick="createNewSharedSpace()">
             ➕ Genera Nuovo Codice Invito
           </button>
 
@@ -1165,8 +1220,6 @@
           </div>
           <button type="button" class="btn btn-sm btn-danger" onclick="leaveSharedSpace()">Disconnetti Spazio Condiviso</button>
         </div>
-
-        <div id="sharedErrorBox" class="alert-box error" style="display:none;"></div>
       </div>
     </section>
 
@@ -1181,7 +1234,7 @@
       </div>
 
       <p style="font-size:12.5px; color:var(--muted); margin-top:0;">
-        Usa Gemini, ChatGPT o Claude per generare una <strong>Dieta</strong> o una <strong>Scheda Workout settimanale</strong> pronta da incollare in <em>📥 Importa JSON</em>.
+        Usa Gemini, ChatGPT o Claude per generare una <strong>Dieta</strong> o una <strong>Scheda Workout settimanale</strong> (con stima kcal bruciate giornaliere) pronta da incollare in <em>📥 Importa JSON</em>.
       </p>
 
       <!-- 1. Da 0 con AI -->
@@ -1278,15 +1331,8 @@
 
   <script>
     /* ==========================================================================
-       1. PULIZIA CACHE & FIREBASE
+       1. FIREBASE INIT
     ========================================================================== */
-    if ('caches' in window) {
-      caches.keys().then(keys => keys.forEach(k => caches.delete(k))).catch(() => {});
-    }
-    if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.getRegistrations().then(regs => regs.forEach(r => r.update())).catch(() => {});
-    }
-
     const DEFAULT_FIREBASE_CONFIG = {
       apiKey: "AIzaSyAzIkKN1AF7cU_9Xf1EHOKdmuwFXGOGRv4",
       authDomain: "nutrifit-flow.firebaseapp.com",
@@ -1322,7 +1368,7 @@
     const DAYS_ORDER = ['Lunedì', 'Martedì', 'Mercoledì', 'Giovedì', 'Venerdì', 'Sabato', 'Domenica'];
     const DAYS_SHORT = ['Lun', 'Mar', 'Mer', 'Gio', 'Ven', 'Sab', 'Dom'];
     const TABS_ORDER = ['menu', 'shop', 'workout', 'stats', 'settings'];
-    const STORAGE_KEY = 'nutrifit_flow_state_v14';
+    const STORAGE_KEY = 'nutrifit_flow_state_v15';
 
     const AI_PROMPT_FROM_SCRATCH = `Genera SOLO un codice JSON valido (senza testo prima o dopo) per l'app NutriFit Flow.
 [Scrivi qui la tua richiesta: es. Dieta settimanale 1700 kcal vegetariana e onnivora OPPURE scheda workout settimanale 4 giorni + 3 giorni riposo].
@@ -1348,10 +1394,19 @@ Usa ESATTAMENTE questa struttura JSON:
 }
 (Compila per tutti i giorni: Lunedì, Martedì, Mercoledì, Giovedì, Venerdì, Sabato, Domenica).
 
-- Per un WORKOUT SETTIMANALE:
+- Per un WORKOUT SETTIMANALE (includi sempre "kcal" con la stima delle calorie bruciate per ciascun giorno di allenamento, 0 nei giorni di riposo):
 {
   "name": "💪 Nome Scheda",
   "subtitle": "Obiettivo e tempi recupero",
+  "kcalByDay": {
+    "Lunedì": 240,
+    "Martedì": 0,
+    "Mercoledì": 260,
+    "Giovedì": 0,
+    "Venerdì": 230,
+    "Sabato": 0,
+    "Domenica": 0
+  },
   "days": {
     "Lunedì": [ { "name": "Esercizio", "reps": "4x12", "desc": "Spiegazione esecuzione" } ],
     "Martedì": [],
@@ -1384,10 +1439,13 @@ Usa ESATTAMENTE questa struttura JSON:
 }
 (Usa "veg", "omn" o entrambi per i giorni da Lunedì a Domenica).
 
-2. Se è una SCHEDA WORKOUT, restituisci:
+2. Se è una SCHEDA WORKOUT, stima anche le calorie bruciate per ogni giorno attivo ("kcalByDay") e restituisci:
 {
   "name": "💪 Scheda da Foto",
   "subtitle": "Note scheda",
+  "kcalByDay": {
+    "Lunedì": 220, "Martedì": 0, "Mercoledì": 220, "Giovedì": 0, "Venerdì": 220, "Sabato": 0, "Domenica": 0
+  },
   "days": {
     "Lunedì": [ { "name": "Esercizio", "reps": "Serie x Ripetizioni", "desc": "Note esecuzione" } ],
     "Martedì": [], "Mercoledì": [], "Giovedì": [], "Venerdì": [], "Sabato": [], "Domenica": []
@@ -1476,6 +1534,15 @@ Usa ESATTAMENTE questa struttura JSON:
       isDemo: true,
       name: '⚠️ Scheda Workout Fac-Simile (Demo)',
       subtitle: 'Scheda dimostrativa basic • Esempio per mostrare le funzioni dell\'app',
+      kcalByDay: {
+        'Lunedì': 140,
+        'Martedì': 0,
+        'Mercoledì': 110,
+        'Giovedì': 0,
+        'Venerdì': 90,
+        'Sabato': 0,
+        'Domenica': 0
+      },
       days: {
         'Lunedì': [
           { name: 'Camminata sul posto / Riscaldamento (Esempio)', reps: '3 min', desc: 'Esercizio dimostrativo di esempio.' },
@@ -1498,7 +1565,7 @@ Usa ESATTAMENTE questa struttura JSON:
     };
 
     /* ==========================================================================
-       3. STATO & SALVATAGGIO SICURO
+       3. STATO & PERSISTENZA
     ========================================================================== */
     let appState = {
       dietMode: 'veg',
@@ -1513,6 +1580,7 @@ Usa ESATTAMENTE questa struttura JSON:
       shopChecked: {},
       customShopItems: [],
       loggedMealsByDate: {},
+      loggedWorkoutsByDate: {},
       workouts: [JSON.parse(JSON.stringify(DEMO_WORKOUT_PLAN))],
       selectedWorkoutId: 'demo-facsimile-workout',
       weights: [],
@@ -1533,15 +1601,12 @@ Usa ESATTAMENTE questa struttura JSON:
 
     function getTodayDateString() {
       const now = new Date();
-      const y = now.getFullYear();
-      const m = String(now.getMonth() + 1).padStart(2, '0');
-      const d = String(now.getDate()).padStart(2, '0');
-      return `${y}-${m}-${d}`;
+      return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
     }
 
     function safeLoadState() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('nutrifit_flow_state_v13');
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('nutrifit_flow_state_v14');
         if (raw) {
           const parsed = JSON.parse(raw);
           if (parsed && typeof parsed === 'object') {
@@ -1555,6 +1620,7 @@ Usa ESATTAMENTE questa struttura JSON:
       if (!Array.isArray(appState.shopSelectedDays)) appState.shopSelectedDays = [...DAYS_ORDER];
       if (!appState.shopChecked || typeof appState.shopChecked !== 'object') appState.shopChecked = {};
       if (!appState.loggedMealsByDate || typeof appState.loggedMealsByDate !== 'object') appState.loggedMealsByDate = {};
+      if (!appState.loggedWorkoutsByDate || typeof appState.loggedWorkoutsByDate !== 'object') appState.loggedWorkoutsByDate = {};
       if (!Array.isArray(appState.customShopItems)) appState.customShopItems = [];
       if (!Array.isArray(appState.weights)) appState.weights = [];
       if (!Array.isArray(appState.calories)) appState.calories = [];
@@ -1622,12 +1688,12 @@ Usa ESATTAMENTE questa struttura JSON:
 
       root.style.setProperty('--primary', primary);
       root.style.setProperty('--primary-contrast', getContrastColorForHex(primary));
-      root.style.setProperty('--primary-soft', `rgba(${pRgb.r}, ${pRgb.g}, ${pRgb.b}, 0.15)`);
+      root.style.setProperty('--primary-soft', `rgba(${pRgb.r}, ${pRgb.g}, ${pRgb.b}, 0.14)`);
       root.style.setProperty('--primary-border', `rgba(${pRgb.r}, ${pRgb.g}, ${pRgb.b}, 0.34)`);
 
       root.style.setProperty('--accent', accent);
       root.style.setProperty('--accent-contrast', getContrastColorForHex(accent));
-      root.style.setProperty('--accent-soft', `rgba(${aRgb.r}, ${aRgb.g}, ${aRgb.b}, 0.15)`);
+      root.style.setProperty('--accent-soft', `rgba(${aRgb.r}, ${aRgb.g}, ${aRgb.b}, 0.14)`);
       root.style.setProperty('--accent-border', `rgba(${aRgb.r}, ${aRgb.g}, ${aRgb.b}, 0.34)`);
 
       renderThemeSettingsUI();
@@ -1782,11 +1848,21 @@ Usa ESATTAMENTE questa struttura JSON:
           id: wk.id || ('wk_' + Date.now() + '_' + idx),
           name: wk.name || ('💪 Scheda Importata #' + (appState.workouts.length + 1)),
           subtitle: wk.subtitle || 'Scheda importata',
-          isDemo: wk.id === DEMO_WORKOUT_PLAN.id
+          isDemo: wk.id === DEMO_WORKOUT_PLAN.id,
+          kcalByDay: (wk.kcalByDay && typeof wk.kcalByDay === 'object') ? wk.kcalByDay : {}
         };
         if (wk.days && typeof wk.days === 'object') {
           cleanWk.days = {};
-          DAYS_ORDER.forEach(d => { cleanWk.days[d] = normalizeExerciseList(wk.days[d]); });
+          DAYS_ORDER.forEach(d => {
+            if (Array.isArray(wk.days[d])) {
+              cleanWk.days[d] = normalizeExerciseList(wk.days[d]);
+            } else if (wk.days[d] && typeof wk.days[d] === 'object') {
+              cleanWk.days[d] = normalizeExerciseList(wk.days[d].exercises);
+              if (wk.days[d].kcal != null) cleanWk.kcalByDay[d] = Number(wk.days[d].kcal) || 0;
+            } else {
+              cleanWk.days[d] = [];
+            }
+          });
         } else {
           cleanWk.exercises = normalizeExerciseList(wk.exercises);
         }
@@ -1912,7 +1988,7 @@ Usa ESATTAMENTE questa struttura JSON:
     }
 
     /* ==========================================================================
-       7. PIANI ALIMENTARI, MENÙ & LOG RAPIDO CALORIE PASTO
+       7. PIANI ALIMENTARI, MENÙ & LOG CALORIE PASTO
     ========================================================================== */
     function isDemoDietPlan(plan) {
       return !!(plan && (plan.isDemo || plan.id === DEMO_DIET_PLAN.id));
@@ -2051,19 +2127,13 @@ Usa ESATTAMENTE questa struttura JSON:
       }
 
       const today = getTodayDateString();
-      if (!appState.loggedMealsByDate || typeof appState.loggedMealsByDate !== 'object') {
-        appState.loggedMealsByDate = {};
-      }
-      if (!appState.loggedMealsByDate[today]) {
-        appState.loggedMealsByDate[today] = {};
-      }
+      if (!appState.loggedMealsByDate[today]) appState.loggedMealsByDate[today] = {};
 
       const mealKey = getMealTodayLogKey(mealIdx);
       const alreadyLoggedKcal = Number(appState.loggedMealsByDate[today][mealKey]) || 0;
       let todayEntry = appState.calories.find(c => c.date === today);
 
       if (alreadyLoggedKcal > 0) {
-        // Annulla registrazione del pasto se già aggiunto oggi
         delete appState.loggedMealsByDate[today][mealKey];
         if (todayEntry) {
           todayEntry.kcalIn = Math.max(0, (Number(todayEntry.kcalIn) || 0) - alreadyLoggedKcal);
@@ -2076,7 +2146,6 @@ Usa ESATTAMENTE questa struttura JSON:
         renderStatsView();
         showToast(`↩️ Rimossi ${alreadyLoggedKcal} kcal da oggi`);
       } else {
-        // Somma le calorie del pasto alla giornata di oggi nel grafico Peso/Kcal
         appState.loggedMealsByDate[today][mealKey] = kcalVal;
         if (todayEntry) {
           todayEntry.kcalIn = (Number(todayEntry.kcalIn) || 0) + kcalVal;
@@ -2097,19 +2166,15 @@ Usa ESATTAMENTE questa struttura JSON:
 
       const warningBox = document.getElementById('menuDemoWarningBox');
       if (warningBox) {
-        if (isDemoDietPlan(plan)) {
-          warningBox.innerHTML = `
-            <div class="demo-warning-banner">
-              <div class="demo-warning-title">⚠️ AVVISO: Piano Alimentare Fac-Simile (Non Sicuro)</div>
-              <div>Questo menù è solo un <strong>esempio dimostrativo</strong> inserito per mostrare le funzioni dell'app. Non è bilanciato né sicuro come piano nutrizionale reale: importa il tuo piano personalizzato da <strong>Settings</strong>.</div>
-              <div class="demo-warning-actions">
-                <button type="button" class="btn btn-sm btn-primary" onclick="openPasteJsonModal()">📥 Importa il tuo Piano JSON</button>
-              </div>
+        warningBox.innerHTML = isDemoDietPlan(plan) ? `
+          <div class="demo-warning-banner">
+            <div class="demo-warning-title">⚠️ AVVISO: Piano Alimentare Fac-Simile (Non Sicuro)</div>
+            <div>Questo menù è solo un <strong>esempio dimostrativo</strong> per mostrare le funzioni dell'app. Non è bilanciato né sicuro come piano nutrizionale reale: importa il tuo piano personalizzato da <strong>Settings</strong>.</div>
+            <div class="demo-warning-actions">
+              <button type="button" class="btn btn-sm btn-primary" onclick="openPasteJsonModal()">📥 Importa il tuo Piano JSON</button>
             </div>
-          `;
-        } else {
-          warningBox.innerHTML = '';
-        }
+          </div>
+        ` : '';
       }
 
       const avail = getAvailablePlanModes();
@@ -2208,7 +2273,7 @@ Usa ESATTAMENTE questa struttura JSON:
     }
 
     /* ==========================================================================
-       8. LISTA DELLA SPESA
+       8. LISTA DELLA SPESA CON SEZIONE SEPARATA "NEL CARRELLO"
     ========================================================================== */
     function setShopPlanScope(scope) {
       const avail = getAvailablePlanModes();
@@ -2238,8 +2303,19 @@ Usa ESATTAMENTE questa struttura JSON:
       renderShoppingView();
     }
 
-    function toggleShopCheck(key) { appState.shopChecked[key] = !appState.shopChecked[key]; saveState(true); renderShoppingView(); }
-    function clearCheckedShopping() { appState.shopChecked = {}; appState.customShopItems = []; saveState(true); renderShoppingView(); showToast('Lista pulita'); }
+    function toggleShopCheck(key) {
+      appState.shopChecked[key] = !appState.shopChecked[key];
+      saveState(true);
+      renderShoppingView();
+    }
+
+    function clearCheckedShopping() {
+      appState.shopChecked = {};
+      appState.customShopItems = [];
+      saveState(true);
+      renderShoppingView();
+      showToast('Carrello svuotato');
+    }
 
     function mapToSupermarketAisle(item) {
       const n = (item.name || '').toLowerCase();
@@ -2292,11 +2368,24 @@ Usa ESATTAMENTE questa struttura JSON:
 
       const allItems = Object.values(aggregated);
       const totalCount = allItems.length + appState.customShopItems.length;
-      let checkedCount = 0;
-      allItems.forEach(it => { if (appState.shopChecked['item_' + appState.selectedDietPlanId + '_' + appState.shopPlanScope + '_' + it.name]) checkedCount++; });
-      appState.customShopItems.forEach(c => { if (appState.shopChecked[c.id]) checkedCount++; });
+      const inCartEntries = [];
 
-      document.getElementById('shopProgressBadge').textContent = `${checkedCount}/${totalCount} presi`;
+      allItems.forEach(it => {
+        const key = 'item_' + appState.selectedDietPlanId + '_' + appState.shopPlanScope + '_' + it.name;
+        if (appState.shopChecked[key]) {
+          const { mainQty } = formatSupermarketPurchase(it);
+          inCartEntries.push({ key, name: it.name, qtyLabel: mainQty, subLabel: it.cat });
+        }
+      });
+
+      appState.customShopItems.forEach(c => {
+        if (appState.shopChecked[c.id]) {
+          inCartEntries.push({ key: c.id, name: c.name, qtyLabel: 'Extra', subLabel: 'Aggiunto a mano' });
+        }
+      });
+
+      const checkedCount = inCartEntries.length;
+      document.getElementById('shopProgressBadge').textContent = `${checkedCount}/${totalCount} nel carrello`;
       document.getElementById('shopProgressFill').style.width = (totalCount > 0 ? Math.round((checkedCount / totalCount) * 100) : 0) + '%';
 
       const container = document.getElementById('shoppingListContainer');
@@ -2317,19 +2406,22 @@ Usa ESATTAMENTE questa struttura JSON:
 
       let html = '';
       cats.forEach(cat => {
-        const list = allItems.filter(x => x.cat === cat).sort((a, b) => a.name.localeCompare(b.name, 'it'));
+        // Mostra nella corsia solo i pezzi NON ancora spuntati
+        const list = allItems
+          .filter(x => x.cat === cat && !appState.shopChecked['item_' + appState.selectedDietPlanId + '_' + appState.shopPlanScope + '_' + x.name])
+          .sort((a, b) => a.name.localeCompare(b.name, 'it'));
         if (!list.length) return;
+
         html += `<div class="shop-cat">
           <div class="shop-cat-title"><span>${labels[cat]}</span><span>${list.length}</span></div>
           ${list.map(item => {
             const key = 'item_' + appState.selectedDietPlanId + '_' + appState.shopPlanScope + '_' + item.name;
-            const checked = !!appState.shopChecked[key];
             const { mainQty } = formatSupermarketPurchase(item);
             return `
-              <div class="shop-row ${checked ? 'checked' : ''}" onclick="toggleShopCheck('${key.replace(/'/g, "\\'")}')">
+              <div class="shop-row" onclick="toggleShopCheck('${key.replace(/'/g, "\\'")}')">
                 <div class="shop-left">
-                  <span class="shop-check">${checked ? '✓' : ''}</span>
-                  <span class="shop-name">${item.name}</span>
+                  <span class="shop-check"></span>
+                  <div class="shop-name-wrap"><span class="shop-name">${item.name}</span></div>
                 </div>
                 <div class="shop-qty-wrap"><span class="shop-qty">${mainQty}</span></div>
               </div>
@@ -2338,28 +2430,46 @@ Usa ESATTAMENTE questa struttura JSON:
         </div>`;
       });
 
-      if (appState.customShopItems.length) {
+      const uncheckedCustom = appState.customShopItems.filter(c => !appState.shopChecked[c.id]);
+      if (uncheckedCustom.length) {
         html += `<div class="shop-cat">
-          <div class="shop-cat-title"><span>📝 Extra</span><span>${appState.customShopItems.length}</span></div>
-          ${appState.customShopItems.map(c => {
-            const checked = !!appState.shopChecked[c.id];
-            return `
-              <div class="shop-row ${checked ? 'checked' : ''}" onclick="toggleShopCheck('${c.id}')">
-                <div class="shop-left">
-                  <span class="shop-check">${checked ? '✓' : ''}</span>
-                  <span class="shop-name">${c.name}</span>
-                </div>
-                <span class="shop-qty">Extra</span>
+          <div class="shop-cat-title"><span>📝 Extra da Prendere</span><span>${uncheckedCustom.length}</span></div>
+          ${uncheckedCustom.map(c => `
+            <div class="shop-row" onclick="toggleShopCheck('${c.id}')">
+              <div class="shop-left">
+                <span class="shop-check"></span>
+                <div class="shop-name-wrap"><span class="shop-name">${c.name}</span></div>
               </div>
-            `;
-          }).join('')}
+              <span class="shop-qty">Extra</span>
+            </div>
+          `).join('')}
         </div>`;
       }
+
+      // Categoria separata "Nel Carrello" per i pezzi spuntati
+      if (inCartEntries.length) {
+        html += `<div class="shop-cat in-cart-cat">
+          <div class="shop-cat-title"><span>🛒 Nel Carrello</span><span>${inCartEntries.length}</span></div>
+          ${inCartEntries.map(entry => `
+            <div class="shop-row checked" onclick="toggleShopCheck('${entry.key.replace(/'/g, "\\'")}')">
+              <div class="shop-left">
+                <span class="shop-check">✓</span>
+                <div class="shop-name-wrap">
+                  <span class="shop-name">${entry.name}</span>
+                  <span class="shop-sub-cat">${entry.subLabel} • tocca per rimettere in lista</span>
+                </div>
+              </div>
+              <div class="shop-qty-wrap"><span class="shop-qty">${entry.qtyLabel}</span></div>
+            </div>
+          `).join('')}
+        </div>`;
+      }
+
       container.innerHTML = html;
     }
 
     /* ==========================================================================
-       9. WORKOUT SETTIMANALE & TIMER HIIT
+       9. WORKOUT SETTIMANALE, TIMER HIIT & CALORIE BRUCIATE GIORNALIERE
     ========================================================================== */
     let workoutTimerSeconds = 20;
     let workoutTimerPreset = 20;
@@ -2448,6 +2558,64 @@ Usa ESATTAMENTE questa struttura JSON:
       return Array.isArray(workout.exercises) ? workout.exercises : [];
     }
 
+    function getEstimatedWorkoutDayKcal(workout, day) {
+      const exercises = getWorkoutExercisesForDay(workout, day);
+      if (!exercises.length) return 0;
+      if (workout && workout.kcalByDay && Number(workout.kcalByDay[day]) > 0) {
+        return Math.round(Number(workout.kcalByDay[day]));
+      }
+      const isHiit = /hiit|bruciagrassi|cardio/i.test(`${workout.name || ''} ${workout.subtitle || ''}`);
+      return exercises.length * (isHiit ? 45 : 35);
+    }
+
+    function getWorkoutTodayLogKey(workoutId, day) {
+      return `${workoutId}_${day}`;
+    }
+
+    function toggleLogWorkoutCalories() {
+      const active = appState.workouts.find(w => w.id === appState.selectedWorkoutId) || appState.workouts[0];
+      if (!active) return;
+
+      const day = appState.selectedWorkoutDay;
+      const kcalVal = getEstimatedWorkoutDayKcal(active, day);
+      if (kcalVal <= 0) {
+        showToast('Nessuna caloria da registrare per il giorno di riposo');
+        return;
+      }
+
+      const today = getTodayDateString();
+      if (!appState.loggedWorkoutsByDate[today]) appState.loggedWorkoutsByDate[today] = {};
+
+      const wkKey = getWorkoutTodayLogKey(active.id, day);
+      const alreadyLoggedOut = Number(appState.loggedWorkoutsByDate[today][wkKey]) || 0;
+      let todayEntry = appState.calories.find(c => c.date === today);
+
+      if (alreadyLoggedOut > 0) {
+        delete appState.loggedWorkoutsByDate[today][wkKey];
+        if (todayEntry) {
+          todayEntry.kcalOut = Math.max(0, (Number(todayEntry.kcalOut) || 0) - alreadyLoggedOut);
+          if ((Number(todayEntry.kcalIn) || 0) === 0 && todayEntry.kcalOut === 0) {
+            appState.calories = appState.calories.filter(c => c !== todayEntry);
+          }
+        }
+        saveState(true);
+        renderWorkoutView();
+        renderStatsView();
+        showToast(`↩️ Rimosse ${alreadyLoggedOut} kcal bruciate`);
+      } else {
+        appState.loggedWorkoutsByDate[today][wkKey] = kcalVal;
+        if (todayEntry) {
+          todayEntry.kcalOut = (Number(todayEntry.kcalOut) || 0) + kcalVal;
+        } else {
+          appState.calories.unshift({ date: today, kcalIn: 0, kcalOut: kcalVal });
+        }
+        saveState(true);
+        renderWorkoutView();
+        renderStatsView();
+        showToast(`🔥 +${kcalVal} kcal bruciate registrate!`);
+      }
+    }
+
     function renderWorkoutView() {
       if (!Array.isArray(appState.workouts) || !appState.workouts.length) {
         appState.workouts = [JSON.parse(JSON.stringify(DEMO_WORKOUT_PLAN))];
@@ -2462,19 +2630,15 @@ Usa ESATTAMENTE questa struttura JSON:
 
       const warningBox = document.getElementById('workoutDemoWarningBox');
       if (warningBox) {
-        if (isDemoWorkoutPlan(active)) {
-          warningBox.innerHTML = `
-            <div class="demo-warning-banner">
-              <div class="demo-warning-title">⚠️ AVVISO: Scheda Workout Fac-Simile (Non Sicura)</div>
-              <div>Questa scheda contiene solo <strong>esercizi dimostrativi basic</strong> per mostrare le funzioni dell'app. Non è calibrata né sicura per le tue condizioni fisiche: carica la tua scheda personalizzata da <strong>Settings</strong>.</div>
-              <div class="demo-warning-actions">
-                <button type="button" class="btn btn-sm btn-primary" onclick="openPasteJsonModal()">📥 Importa la tua Scheda JSON</button>
-              </div>
+        warningBox.innerHTML = isDemoWorkoutPlan(active) ? `
+          <div class="demo-warning-banner">
+            <div class="demo-warning-title">⚠️ AVVISO: Scheda Workout Fac-Simile (Non Sicura)</div>
+            <div>Questa scheda contiene solo <strong>esercizi dimostrativi basic</strong> per mostrare le funzioni dell'app. Non è calibrata né sicura per le tue condizioni fisiche: carica la tua scheda personalizzata da <strong>Settings</strong>.</div>
+            <div class="demo-warning-actions">
+              <button type="button" class="btn btn-sm btn-primary" onclick="openPasteJsonModal()">📥 Importa la tua Scheda JSON</button>
             </div>
-          `;
-        } else {
-          warningBox.innerHTML = '';
-        }
+          </div>
+        ` : '';
       }
 
       const dayStripEl = document.getElementById('workoutDayStrip');
@@ -2485,6 +2649,11 @@ Usa ESATTAMENTE questa struttura JSON:
       }
 
       const dayExercises = getWorkoutExercisesForDay(active, appState.selectedWorkoutDay);
+      const estKcalOut = getEstimatedWorkoutDayKcal(active, appState.selectedWorkoutDay);
+      const today = getTodayDateString();
+      const wkKey = getWorkoutTodayLogKey(active.id, appState.selectedWorkoutDay);
+      const isLoggedToday = ((appState.loggedWorkoutsByDate[today] && Number(appState.loggedWorkoutsByDate[today][wkKey])) || 0) > 0;
+
       let bodyHtml = `
         <div class="workout-active-banner">
           <div class="workout-active-head">
@@ -2492,6 +2661,14 @@ Usa ESATTAMENTE questa struttura JSON:
             <span class="badge info">${appState.selectedWorkoutDay}</span>
           </div>
           <div class="workout-active-sub">${active.subtitle || ''}</div>
+          ${dayExercises.length ? `
+            <div class="workout-day-actions">
+              <span style="font-size:12px; color:var(--text-soft);">Stima sessione: <strong>~${estKcalOut} kcal</strong></span>
+              <button type="button" class="btn btn-sm ${isLoggedToday ? 'btn-logged-accent' : 'btn-accent'}" onclick="toggleLogWorkoutCalories()">
+                ${isLoggedToday ? `✅ -${estKcalOut} kcal (Allenamento completato)` : `🔥 Registra -${estKcalOut} kcal bruciate`}
+              </button>
+            </div>
+          ` : ''}
         </div>
       `;
 
@@ -2518,7 +2695,7 @@ Usa ESATTAMENTE questa struttura JSON:
     }
 
     /* ==========================================================================
-       10. STATISTICHE PESO & CALORIE (CON GRAFICO BILANCIO CALORICO)
+       10. STATISTICHE PESO & BILANCIO CALORICO
     ========================================================================== */
     function logWeightEntry() {
       const val = parseFloat(document.getElementById('inputWeight').value);
@@ -2542,10 +2719,9 @@ Usa ESATTAMENTE questa struttura JSON:
     }
 
     function logCalorieEntry() {
-      const kcalIn = parseInt(document.getElementById('inputKcalIn').value, 10);
+      const kcalIn = parseInt(document.getElementById('inputKcalIn').value, 10) || 0;
       const kcalOut = parseInt(document.getElementById('inputKcalOut').value, 10) || 0;
-      if (isNaN(kcalIn) || kcalIn < 0) return;
-      if (kcalIn === 0 && kcalOut === 0) return;
+      if (kcalIn <= 0 && kcalOut <= 0) return;
 
       const today = getTodayDateString();
       const existing = appState.calories.find(c => c.date === today);
@@ -2564,12 +2740,14 @@ Usa ESATTAMENTE questa struttura JSON:
 
     function deleteCalorieEntry(idx) {
       const removed = appState.calories[idx];
-      if (removed && removed.date && appState.loggedMealsByDate && appState.loggedMealsByDate[removed.date]) {
-        delete appState.loggedMealsByDate[removed.date];
+      if (removed && removed.date) {
+        if (appState.loggedMealsByDate[removed.date]) delete appState.loggedMealsByDate[removed.date];
+        if (appState.loggedWorkoutsByDate[removed.date]) delete appState.loggedWorkoutsByDate[removed.date];
       }
       appState.calories.splice(idx, 1);
       saveState(true);
       renderMenuView();
+      renderWorkoutView();
       renderStatsView();
     }
 
@@ -2595,7 +2773,9 @@ Usa ESATTAMENTE questa struttura JSON:
       const todayCal = appState.calories.find(c => c.date === today);
       const todayBadge = document.getElementById('todayKcalBadge');
       if (todayBadge) {
-        todayBadge.textContent = `Oggi: ${todayCal ? (Number(todayCal.kcalIn) || 0) : 0} kcal`;
+        const inVal = todayCal ? (Number(todayCal.kcalIn) || 0) : 0;
+        const outVal = todayCal ? (Number(todayCal.kcalOut) || 0) : 0;
+        todayBadge.textContent = `Oggi: ${inVal} in • ${outVal} out`;
       }
 
       const primary = (appState.themeSettings && appState.themeSettings.primary) || '#10b981';
@@ -2695,14 +2875,14 @@ Usa ESATTAMENTE questa struttura JSON:
           `;
         }
       } else {
-        calChartBox.innerHTML = `<div style="font-size:12px; color:var(--muted);">Aggiungi i pasti dal Menù o registra una giornata per vedere il grafico calorico.</div>`;
+        calChartBox.innerHTML = `<div style="font-size:12px; color:var(--muted);">Aggiungi i pasti dal Menù o gli allenamenti dal Workout per vedere il grafico calorico.</div>`;
       }
 
       document.getElementById('calorieHistoryList').innerHTML = appState.calories.slice(0, 10).map((c, idx) => `
         <div class="log-row">
           <span style="color:var(--muted);">${c.date}</span>
           <div class="log-row-right">
-            <span>In: <strong>${c.kcalIn}</strong> • Out: <strong style="color:var(--primary);">${c.kcalOut}</strong></span>
+            <span>In: <strong>${c.kcalIn}</strong> • Out: <strong style="color:var(--accent);">${c.kcalOut}</strong></span>
             <button type="button" class="btn-del-entry" onclick="deleteCalorieEntry(${idx})">✕</button>
           </div>
         </div>
@@ -2872,7 +3052,6 @@ Usa ESATTAMENTE questa struttura JSON:
       if (appState.sharedSpaceCode) navigator.clipboard.writeText(appState.sharedSpaceCode).then(() => showToast('Codice copiato!'));
     }
 
-    // Avvio sicuro al caricamento DOM
     window.addEventListener('DOMContentLoaded', () => {
       safeLoadState();
       applyThemeSettings();
