@@ -257,11 +257,6 @@
       color: var(--accent);
       border-color: var(--accent-border);
     }
-    .badge.warn {
-      background: var(--warn-soft);
-      color: var(--warn);
-      border-color: rgba(245, 158, 11, 0.3);
-    }
 
     /* ================= BUTTONS & INPUTS ================= */
     .btn {
@@ -332,14 +327,28 @@
       border-color: var(--primary);
     }
 
-    /* ================= SEGMENTED CONTROLS ================= */
+    .settings-field-group {
+      margin-bottom: 12px;
+    }
+    .settings-field-group:last-child {
+      margin-bottom: 0;
+    }
+    .settings-field-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
     .plan-selector-bar {
       display: flex;
       gap: 8px;
       align-items: center;
-      margin-bottom: 12px;
     }
 
+    /* ================= SEGMENTED CONTROLS ================= */
     .segmented {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -590,34 +599,6 @@
     }
 
     /* ================= WORKOUT & TIMER ================= */
-    .chip-scroll-strip {
-      display: flex;
-      gap: 7px;
-      overflow-x: auto;
-      padding-bottom: 6px;
-      margin-bottom: 10px;
-      scrollbar-width: none;
-    }
-    .chip-scroll-strip::-webkit-scrollbar { display: none; }
-
-    .quick-chip {
-      padding: 7px 13px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--bg-input);
-      color: var(--muted);
-      font-size: 12px;
-      font-weight: 700;
-      white-space: nowrap;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-    .quick-chip.active {
-      background: var(--primary-soft);
-      border-color: var(--primary);
-      color: var(--primary);
-    }
-
     .timer-box {
       display: flex;
       align-items: center;
@@ -636,6 +617,24 @@
       font-variant-numeric: tabular-nums;
       color: var(--accent);
       letter-spacing: 0.02em;
+    }
+
+    .workout-active-banner {
+      padding: 11px 14px;
+      border-radius: var(--radius-md);
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+    .workout-active-name {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .workout-active-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
     }
 
     .exercise-card {
@@ -913,7 +912,7 @@
         <div class="brand-sub" id="headerSubtitle">Piano Autunnale • Veg &amp; Onnivoro</div>
       </div>
     </div>
-    <button type="button" class="sync-pill" onclick="switchTab('settings')" title="Impostazioni, Tema & Cloud">
+    <button type="button" class="sync-pill" onclick="switchTab('settings')" title="Settings, Piani, Tema & Cloud">
       <span class="sync-dot" id="syncDot"></span>
       <span id="syncLabel">Locale</span>
     </button>
@@ -930,11 +929,6 @@
         <div class="card-header">
           <h2 class="card-title" id="menuCardTitle">🍂 Piano Alimentare Autunnale</h2>
           <button type="button" class="btn btn-sm btn-primary" onclick="openPasteJsonModal('diet')">📥 Incolla JSON</button>
-        </div>
-
-        <div class="plan-selector-bar" id="dietPlanSelectorWrap" style="display:none;">
-          <select id="dietPlanSelect" onchange="selectDietPlan(this.value)"></select>
-          <button type="button" class="btn btn-sm btn-danger" onclick="deleteCurrentDietPlan()" title="Elimina questo piano">🗑️</button>
         </div>
 
         <div class="segmented" id="menuModeSwitch">
@@ -961,10 +955,6 @@
 
         <div class="progress-track">
           <div class="progress-fill" id="shopProgressFill"></div>
-        </div>
-
-        <div class="plan-selector-bar" id="shopDietPlanSelectorWrap" style="display:none;">
-          <select id="shopDietPlanSelect" onchange="selectDietPlan(this.value)"></select>
         </div>
 
         <div class="segmented triple" id="shopModeSwitch">
@@ -1014,12 +1004,6 @@
             <button type="button" class="btn btn-sm" onclick="setWorkoutTimerPreset(20)">20s</button>
             <button type="button" class="btn btn-sm" onclick="setWorkoutTimerPreset(60)">60s</button>
           </div>
-        </div>
-
-        <div class="chip-scroll-strip" id="workoutQuickChips"></div>
-
-        <div style="margin-bottom:12px;">
-          <select id="workoutSelect" onchange="selectWorkout(this.value)"></select>
         </div>
 
         <div id="workoutDetailsContainer"></div>
@@ -1075,8 +1059,38 @@
       </div>
     </section>
 
-    <!-- TAB 5: SETTING -->
+    <!-- TAB 5: SETTINGS -->
     <section id="view-settings" class="view">
+      <!-- Switch & Cancellazione Piani Alimentari e Schede Workout -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">📚 Piani Alimentari &amp; Schede Workout</h2>
+          <span class="badge info">Attivi</span>
+        </div>
+
+        <div class="settings-field-group">
+          <div class="settings-field-label">
+            <span>🥗 Piano Alimentare Attivo</span>
+            <span id="settingsDietCountBadge">1 piano</span>
+          </div>
+          <div class="plan-selector-bar">
+            <select id="settingsDietPlanSelect" onchange="selectDietPlan(this.value)"></select>
+            <button type="button" class="btn btn-sm btn-danger" id="btnDeleteSettingsDiet" onclick="deleteCurrentDietPlan()" title="Elimina piano selezionato" style="display:none;">🗑️</button>
+          </div>
+        </div>
+
+        <div class="settings-field-group">
+          <div class="settings-field-label">
+            <span>💪 Scheda Allenamento Attiva</span>
+            <span id="settingsWorkoutCountBadge">2 schede</span>
+          </div>
+          <div class="plan-selector-bar">
+            <select id="settingsWorkoutSelect" onchange="selectWorkout(this.value)"></select>
+            <button type="button" class="btn btn-sm btn-danger" id="btnDeleteSettingsWorkout" onclick="deleteCurrentWorkout()" title="Elimina scheda selezionata" style="display:none;">🗑️</button>
+          </div>
+        </div>
+      </div>
+
       <!-- Tema & Colori -->
       <div class="card">
         <div class="card-header">
@@ -1278,7 +1292,7 @@
     </button>
     <button type="button" class="nav-btn" id="nav-settings" onclick="switchTab('settings')">
       <span class="nav-ico">⚙️</span>
-      <span>Setting</span>
+      <span>Settings</span>
     </button>
   </nav>
 
@@ -2399,6 +2413,7 @@
       renderShoppingView();
       renderWorkoutView();
       renderStatsView();
+      renderSettingsPlansUI();
       updateAuthUI();
     }
 
@@ -2466,7 +2481,11 @@
       if (tabName === 'shop') renderShoppingView();
       if (tabName === 'workout') renderWorkoutView();
       if (tabName === 'stats') renderStatsView();
-      if (tabName === 'settings') { renderThemeSettingsUI(); updateAuthUI(); }
+      if (tabName === 'settings') {
+        renderSettingsPlansUI();
+        renderThemeSettingsUI();
+        updateAuthUI();
+      }
     }
 
     function initTabSwipeGesture() {
@@ -2478,7 +2497,7 @@
         if (e.touches.length !== 1) return;
         const modalOpen = Array.from(document.querySelectorAll('.modal-backdrop')).some(m => m.classList.contains('open'));
         const tag = (e.target && e.target.tagName) ? e.target.tagName.toUpperCase() : '';
-        ignore = modalOpen || Boolean(e.target.closest('.chip-scroll-strip')) || ['INPUT', 'TEXTAREA', 'SELECT'].includes(tag);
+        ignore = modalOpen || ['INPUT', 'TEXTAREA', 'SELECT'].includes(tag);
         startX = e.touches[0].clientX;
         startY = e.touches[0].clientY;
         startTime = Date.now();
@@ -2497,7 +2516,7 @@
     }
 
     /* ==========================================================================
-       7. MENÙ SETTIMANALE & VARIANTI
+       7. MENÙ SETTIMANALE, VARIANTI & GESTIONE IN SETTINGS
     ========================================================================== */
     function syncDietPlansStructure() {
       if (!Array.isArray(appState.dietPlans) || !appState.dietPlans.length) {
@@ -2533,6 +2552,47 @@
       else if (!['veg', 'omn', 'both'].includes(appState.shopPlanScope)) appState.shopPlanScope = 'both';
     }
 
+    function renderSettingsPlansUI() {
+      syncDietPlansStructure();
+      if (!Array.isArray(appState.workouts) || !appState.workouts.length) {
+        appState.workouts = JSON.parse(JSON.stringify(DEFAULT_WORKOUTS));
+      }
+
+      // Piani Alimentari
+      const dietSel = document.getElementById('settingsDietPlanSelect');
+      const dietDelBtn = document.getElementById('btnDeleteSettingsDiet');
+      const dietCount = document.getElementById('settingsDietCountBadge');
+      if (dietSel) {
+        dietSel.innerHTML = appState.dietPlans.map(p =>
+          `<option value="${p.id}" ${p.id === appState.selectedDietPlanId ? 'selected' : ''}>${p.name}</option>`
+        ).join('');
+      }
+      if (dietDelBtn) {
+        dietDelBtn.style.display = appState.dietPlans.length > 1 ? 'inline-flex' : 'none';
+      }
+      if (dietCount) {
+        dietCount.textContent = appState.dietPlans.length === 1 ? '1 piano' : `${appState.dietPlans.length} piani`;
+      }
+
+      // Schede Workout
+      let activeWk = appState.workouts.find(w => w.id === appState.selectedWorkoutId) || appState.workouts[0];
+      appState.selectedWorkoutId = activeWk.id;
+      const wkSel = document.getElementById('settingsWorkoutSelect');
+      const wkDelBtn = document.getElementById('btnDeleteSettingsWorkout');
+      const wkCount = document.getElementById('settingsWorkoutCountBadge');
+      if (wkSel) {
+        wkSel.innerHTML = appState.workouts.map(w =>
+          `<option value="${w.id}" ${w.id === activeWk.id ? 'selected' : ''}>${w.name}</option>`
+        ).join('');
+      }
+      if (wkDelBtn) {
+        wkDelBtn.style.display = appState.workouts.length > 1 ? 'inline-flex' : 'none';
+      }
+      if (wkCount) {
+        wkCount.textContent = appState.workouts.length === 1 ? '1 scheda' : `${appState.workouts.length} schede`;
+      }
+    }
+
     function selectDietPlan(planId) {
       const found = appState.dietPlans.find(p => p.id === planId);
       if (!found) return;
@@ -2540,6 +2600,7 @@
       appState.dietPlan = found;
       normalizeActivePlanModes();
       saveState(true);
+      renderSettingsPlansUI();
       renderMenuView();
       renderShoppingView();
       showToast('Piano: ' + found.name);
@@ -2552,9 +2613,10 @@
       appState.dietPlan = appState.dietPlans[0];
       normalizeActivePlanModes();
       saveState(true);
+      renderSettingsPlansUI();
       renderMenuView();
       renderShoppingView();
-      showToast('Piano eliminato');
+      showToast('Piano alimentare eliminato');
     }
 
     function setDietMode(mode) {
@@ -2570,22 +2632,8 @@
       renderMenuView();
     }
 
-    function renderDietPlanSelectors() {
-      syncDietPlansStructure();
-      const plans = appState.dietPlans;
-      const show = plans.length > 1;
-      document.getElementById('dietPlanSelectorWrap').style.display = show ? 'flex' : 'none';
-      document.getElementById('shopDietPlanSelectorWrap').style.display = show ? 'flex' : 'none';
-      if (show) {
-        const html = plans.map(p => `<option value="${p.id}" ${p.id === appState.selectedDietPlanId ? 'selected' : ''}>${p.name}</option>`).join('');
-        document.getElementById('dietPlanSelect').innerHTML = html;
-        document.getElementById('shopDietPlanSelect').innerHTML = html;
-      }
-    }
-
     function renderMenuView() {
       normalizeActivePlanModes();
-      renderDietPlanSelectors();
 
       const plan = getActiveDietPlan();
       document.getElementById('menuCardTitle').textContent = plan.name || '🍂 Piano Alimentare Autunnale';
@@ -2767,7 +2815,6 @@
 
     function renderShoppingView() {
       normalizeActivePlanModes();
-      renderDietPlanSelectors();
 
       const plan = getActiveDietPlan();
       const avail = getAvailablePlanModes();
@@ -2932,7 +2979,19 @@
       if (!found) return;
       appState.selectedWorkoutId = found.id;
       saveState(true);
+      renderSettingsPlansUI();
       renderWorkoutView();
+      showToast('Scheda: ' + found.name);
+    }
+
+    function deleteCurrentWorkout() {
+      if (!Array.isArray(appState.workouts) || appState.workouts.length <= 1) return;
+      appState.workouts = appState.workouts.filter(w => w.id !== appState.selectedWorkoutId);
+      appState.selectedWorkoutId = appState.workouts[0] ? appState.workouts[0].id : '';
+      saveState(true);
+      renderSettingsPlansUI();
+      renderWorkoutView();
+      showToast('Scheda allenamento eliminata');
     }
 
     function renderWorkoutView() {
@@ -2942,24 +3001,10 @@
       let active = appState.workouts.find(w => w.id === appState.selectedWorkoutId) || appState.workouts[0];
       appState.selectedWorkoutId = active.id;
 
-      const chips = document.getElementById('workoutQuickChips');
-      if (appState.workouts.length > 1) {
-        chips.style.display = 'flex';
-        chips.innerHTML = appState.workouts.map(w => `
-          <button type="button" class="quick-chip ${w.id === active.id ? 'active' : ''}" onclick="selectWorkout('${w.id.replace(/'/g, "\\'")}')">${w.name.split('(')[0].trim()}</button>
-        `).join('');
-      } else {
-        chips.style.display = 'none';
-      }
-
-      const sel = document.getElementById('workoutSelect');
-      sel.innerHTML = appState.workouts.map(w => `<option value="${w.id}">${w.name}</option>`).join('');
-      sel.value = active.id;
-
       document.getElementById('workoutDetailsContainer').innerHTML = `
-        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:12px; flex-wrap:wrap;">
-          <span style="font-size:13px; color:var(--muted);">${active.subtitle || 'Scheda personalizzata'}</span>
-          ${appState.workouts.length > 1 ? `<button type="button" class="btn btn-sm btn-danger" onclick="deleteWorkout('${active.id.replace(/'/g, "\\'")}')">Elimina</button>` : ''}
+        <div class="workout-active-banner">
+          <div class="workout-active-name">${active.name}</div>
+          <div class="workout-active-sub">${active.subtitle || 'Scheda personalizzata'}</div>
         </div>
       ` + (active.exercises || []).map((ex, i) => `
         <div class="exercise-card">
@@ -2990,16 +3035,9 @@
       document.getElementById('newWorkoutExercises').value = '';
       closeNewWorkoutModal();
       saveState(true);
+      renderSettingsPlansUI();
       renderWorkoutView();
       showToast('Scheda salvata!');
-    }
-
-    function deleteWorkout(id) {
-      appState.workouts = appState.workouts.filter(w => w.id !== id);
-      appState.selectedWorkoutId = appState.workouts[0] ? appState.workouts[0].id : '';
-      saveState(true);
-      renderWorkoutView();
-      showToast('Scheda eliminata');
     }
 
     /* ==========================================================================
@@ -3222,6 +3260,7 @@
             normalizeActivePlanModes();
             applyThemeSettings();
             saveState(false);
+            renderSettingsPlansUI();
             renderMenuView();
             renderShoppingView();
             renderWorkoutView();
@@ -3330,6 +3369,7 @@
           appState.updatedAt = data.updatedAt;
           normalizeActivePlanModes();
           saveState(false);
+          renderSettingsPlansUI();
           renderMenuView();
           renderShoppingView();
         }
@@ -3404,6 +3444,7 @@
       appState.shopChecked = {};
       normalizeActivePlanModes();
       saveState(true);
+      renderSettingsPlansUI();
       renderMenuView();
       renderShoppingView();
       showToast('Piano Autunnale ripristinato!');
@@ -3417,6 +3458,7 @@
 
     loadLocalState();
     applyThemeSettings();
+    renderSettingsPlansUI();
     renderMenuView();
     renderShoppingView();
     renderWorkoutView();
