@@ -539,7 +539,7 @@
       margin-bottom: 10px;
     }
 
-    .weight-row {
+    .log-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -548,10 +548,12 @@
       border-bottom: 1px solid var(--border);
       font-size: 13px;
     }
-    .weight-row-right {
+    .log-row-right {
       display: flex;
       align-items: center;
       gap: 10px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
     }
     .btn-del-entry {
       background: var(--danger-soft);
@@ -563,6 +565,7 @@
       font-weight: 800;
       cursor: pointer;
       line-height: 1;
+      flex-shrink: 0;
     }
     .btn-del-entry:active {
       transform: scale(0.94);
@@ -1626,7 +1629,7 @@
       selectedDay: 'Lunedì',
       dietPlan: JSON.parse(JSON.stringify(DEFAULT_AUTUMN_DIET)),
       shopSelectedDays: [...DAYS_ORDER],
-      shopPlanScope: 'both', // 'veg' | 'omn' | 'both'
+      shopPlanScope: 'both',
       shopChecked: {},
       customShopItems: [],
       workouts: JSON.parse(JSON.stringify(DEFAULT_WORKOUTS)),
@@ -1647,7 +1650,6 @@
 
     let swapTarget = null;
 
-    /* Rileva quali piani esistono realmente all'interno di appState.dietPlan */
     function getAvailablePlanModes() {
       const modes = [];
       ['veg', 'omn'].forEach(mode => {
@@ -1679,7 +1681,6 @@
         if (raw) {
           const parsed = JSON.parse(raw);
           appState = Object.assign({}, appState, parsed);
-          // Migrazione vecchio booleano shopShowBothPlans
           if (typeof parsed.shopShowBothPlans === 'boolean' && !parsed.shopPlanScope) {
             appState.shopPlanScope = parsed.shopShowBothPlans ? 'both' : (appState.dietMode || 'veg');
           }
@@ -1764,7 +1765,6 @@
       const hasVeg = avail.includes('veg');
       const hasOmn = avail.includes('omn');
 
-      // Aggiorna sottotitolo header in base ai piani realmente presenti
       const subEl = document.getElementById('headerSubtitle');
       if (hasVeg && hasOmn) {
         subEl.textContent = 'Piano Autunnale • Veg & Onnivoro';
@@ -1778,7 +1778,6 @@
       const btnVeg = document.getElementById('btnModeVeg');
       const btnOmn = document.getElementById('btnModeOmn');
 
-      // Nasconde tutto ciò che riguarda il piano non esistente
       if (hasVeg && hasOmn) {
         modeSwitch.style.display = 'grid';
         btnVeg.style.display = 'block';
@@ -1947,7 +1946,6 @@
         btnOmn.className = 'mode-btn' + (appState.shopPlanScope === 'omn' ? ' active' : '');
         btnBoth.className = 'mode-btn' + (appState.shopPlanScope === 'both' ? ' active-accent' : '');
       } else {
-        // Nasconde lo switch se esiste un solo piano
         shopModeSwitch.style.display = 'none';
       }
 
@@ -2125,7 +2123,7 @@
     }
 
     /* ==========================================================================
-       9. STATISTICHE PESO & BILANCIO CALORICO (CON CANCELLAZIONE PESATE)
+       9. STATISTICHE PESO & BILANCIO CALORICO (CON ELIMINAZIONE PESATE E CALORIE)
     ========================================================================== */
     function logWeightEntry() {
       const val = parseFloat(document.getElementById('inputWeight').value);
@@ -2178,6 +2176,14 @@
       showToast('Giornata calorica registrata');
     }
 
+    function deleteCalorieEntry(index) {
+      if (index < 0 || index >= appState.calories.length) return;
+      appState.calories.splice(index, 1);
+      saveState(true);
+      renderStatsView();
+      showToast('Voce bilancio calorico eliminata');
+    }
+
     function renderStatsView() {
       const latestW = appState.weights.length ? appState.weights[appState.weights.length - 1].val : null;
       document.getElementById('kpiCurrentWeight').textContent = latestW ? latestW.toFixed(1) : '--';
@@ -2193,8 +2199,8 @@
 
       const avgKcal = appState.calories.length
         ? Math.round(appState.calories.reduce((a, b) => a + b.kcalIn, 0) / appState.calories.length)
-        : 1750;
-      document.getElementById('kpiAvgKcal').textContent = avgKcal;
+        : 0;
+      document.getElementById('kpiAvgKcal').textContent = avgKcal || '--';
 
       // Grafico SVG peso
       const chartBox = document.getElementById('weightChartBox');
@@ -2225,7 +2231,7 @@
         chartBox.innerHTML = `<div style="font-size:12px; color:var(--muted);">Registra almeno 2 pesate per visualizzare il grafico.</div>`;
       }
 
-      // Elenco pesate con pulsante di eliminazione (indice reale preservato)
+      // Elenco pesate con pulsante di eliminazione
       const reversedWeights = appState.weights
         .map((item, idx) => ({ item, idx }))
         .reverse()
@@ -2233,9 +2239,9 @@
 
       document.getElementById('weightHistoryList').innerHTML = reversedWeights.length
         ? reversedWeights.map(({ item, idx }) => `
-            <div class="weight-row">
+            <div class="log-row">
               <span style="color:var(--muted);">${item.date}</span>
-              <div class="weight-row-right">
+              <div class="log-row-right">
                 <strong>${Number(item.val).toFixed(1)} kg</strong>
                 <button class="btn-del-entry" onclick="deleteWeightEntry(${idx})" title="Elimina pesata" aria-label="Elimina pesata">✕</button>
               </div>
@@ -2243,12 +2249,19 @@
           `).join('')
         : `<div style="font-size:12px; color:var(--muted); padding:6px 2px;">Nessuna pesata salvata.</div>`;
 
-      document.getElementById('calorieHistoryList').innerHTML = appState.calories.slice(0, 5).map(c => `
-        <div style="display:flex; justify-content:space-between; padding:8px 10px; border-bottom:1px solid var(--border); font-size:13px;">
-          <span style="color:var(--muted);">${c.date}</span>
-          <span>Assunte: <strong>${c.kcalIn}</strong> kcal • Bruciate: <strong style="color:var(--primary);">${c.kcalOut}</strong> kcal</span>
-        </div>
-      `).join('');
+      // Elenco bilancio calorico con pulsante di eliminazione
+      const visibleCalories = appState.calories.slice(0, 12);
+      document.getElementById('calorieHistoryList').innerHTML = visibleCalories.length
+        ? visibleCalories.map((c, idx) => `
+            <div class="log-row">
+              <span style="color:var(--muted);">${c.date}</span>
+              <div class="log-row-right">
+                <span>In: <strong>${c.kcalIn}</strong> • Out: <strong style="color:var(--primary);">${c.kcalOut}</strong> kcal</span>
+                <button class="btn-del-entry" onclick="deleteCalorieEntry(${idx})" title="Elimina voce calorica" aria-label="Elimina voce calorica">✕</button>
+              </div>
+            </div>
+          `).join('')
+        : `<div style="font-size:12px; color:var(--muted); padding:6px 2px;">Nessuna giornata calorica registrata.</div>`;
     }
 
     /* ==========================================================================
