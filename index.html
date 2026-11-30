@@ -2,12 +2,12 @@
 <html lang="it">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" id="metaThemeColor" content="#10b981" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="description" content="NutriFit Flow — Piano Alimentare Stagionale, Lista della Spesa intelligente, Allenamento HIIT e Sincronizzazione Cloud." />
+  <meta name="description" content="NutriFit Flow — Piano Alimentare, Lista della Spesa intelligente, Allenamento HIIT e Sincronizzazione Cloud." />
   <title>NutriFit Flow</title>
 
   <link rel="manifest" href="./manifest.json" />
@@ -23,8 +23,7 @@
     :root {
       color-scheme: dark;
       --bg: #0b1120;
-      --bg-elevated: #111a2e;
-      --bg-header: rgba(11, 17, 32, 0.86);
+      --bg-header: rgba(11, 17, 32, 0.88);
       --bg-soft: #1b2640;
       --bg-input: #080d1a;
       --bg-item: #131d33;
@@ -37,20 +36,15 @@
       --muted: #94a3b8;
 
       --primary: #10b981;
-      --primary-rgb: 16, 185, 129;
       --primary-contrast: #052e22;
       --primary-soft: rgba(16, 185, 129, 0.15);
       --primary-border: rgba(16, 185, 129, 0.34);
 
       --accent: #38bdf8;
-      --accent-rgb: 56, 189, 248;
       --accent-contrast: #062136;
       --accent-soft: rgba(56, 189, 248, 0.15);
       --accent-border: rgba(56, 189, 248, 0.34);
 
-      --warn: #f59e0b;
-      --warn-soft: rgba(245, 158, 11, 0.15);
-      --danger: #ef4444;
       --danger-text: #fca5a5;
       --danger-soft: rgba(239, 68, 68, 0.14);
 
@@ -58,13 +52,17 @@
       --radius-md: 13px;
       --radius-sm: 10px;
       --shadow: 0 12px 32px rgba(0, 0, 0, 0.32);
+
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --safe-left: env(safe-area-inset-left, 0px);
+      --safe-right: env(safe-area-inset-right, 0px);
     }
 
     [data-mode="light"] {
       color-scheme: light;
       --bg: #f1f5f9;
-      --bg-elevated: #ffffff;
-      --bg-header: rgba(255, 255, 255, 0.88);
+      --bg-header: rgba(255, 255, 255, 0.9);
       --bg-soft: #e2e8f0;
       --bg-input: #f8fafc;
       --bg-item: #f8fafc;
@@ -87,17 +85,19 @@
     html, body {
       margin: 0;
       padding: 0;
+      width: 100%;
+      min-height: 100dvh;
       background: var(--bg);
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
       font-size: 15px;
       line-height: 1.45;
       overflow-x: hidden;
-      transition: background-color 0.22s ease, color 0.22s ease;
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
 
     body {
-      padding-bottom: 88px;
+      padding-bottom: calc(80px + var(--safe-bottom));
     }
 
     /* ================= HEADER ================= */
@@ -109,45 +109,54 @@
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--border);
-      padding: 11px 16px;
+      padding: calc(10px + var(--safe-top)) calc(14px + var(--safe-right)) 10px calc(14px + var(--safe-left));
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 11px;
+      gap: 10px;
       min-width: 0;
+      flex: 1;
     }
 
     .brand-logo {
-      width: 38px;
-      height: 38px;
-      border-radius: 12px;
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
       background: linear-gradient(135deg, var(--primary), var(--accent));
       display: flex;
       align-items: center;
       justify-content: center;
       font-weight: 900;
-      font-size: 15px;
+      font-size: 14px;
       letter-spacing: -0.03em;
       color: var(--primary-contrast);
       flex-shrink: 0;
       box-shadow: 0 6px 16px var(--primary-soft);
     }
 
+    .brand-text {
+      min-width: 0;
+      flex: 1;
+    }
+
     .brand-title {
-      font-size: 17px;
+      font-size: clamp(15.5px, 4.2vw, 17px);
       font-weight: 800;
       letter-spacing: -0.02em;
       line-height: 1.15;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .brand-sub {
-      font-size: 11.5px;
+      font-size: 11px;
       color: var(--muted);
       white-space: nowrap;
       overflow: hidden;
@@ -158,16 +167,23 @@
     .sync-pill {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      padding: 6px 11px;
+      gap: 6px;
+      padding: 6px 10px;
       border-radius: 999px;
       background: var(--bg-soft);
       border: 1px solid var(--border);
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
       color: var(--text-soft);
       cursor: pointer;
+      flex-shrink: 0;
+      max-width: 124px;
       transition: 0.15s ease;
+    }
+    .sync-pill span:last-child {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
     .sync-pill:active { transform: scale(0.96); }
 
@@ -176,16 +192,18 @@
       height: 8px;
       border-radius: 50%;
       background: var(--muted);
+      flex-shrink: 0;
     }
     .sync-dot.online { background: var(--primary); box-shadow: 0 0 8px var(--primary); }
     .sync-dot.shared { background: var(--accent); box-shadow: 0 0 8px var(--accent); }
 
     /* ================= LAYOUT & VIEWS ================= */
     .container {
-      max-width: 860px;
+      width: 100%;
+      max-width: 780px;
       margin: 0 auto;
-      padding: 14px 14px 28px;
-      min-height: calc(100vh - 140px);
+      padding: 12px calc(12px + var(--safe-right)) 24px calc(12px + var(--safe-left));
+      min-height: calc(100dvh - 135px);
       touch-action: pan-y;
     }
 
@@ -202,11 +220,11 @@
       to { opacity: 1; transform: translateY(0); }
     }
     @keyframes slideFromRight {
-      from { opacity: 0.35; transform: translateX(24px); }
+      from { opacity: 0.35; transform: translateX(22px); }
       to { opacity: 1; transform: translateX(0); }
     }
     @keyframes slideFromLeft {
-      from { opacity: 0.35; transform: translateX(-24px); }
+      from { opacity: 0.35; transform: translateX(-22px); }
       to { opacity: 1; transform: translateX(0); }
     }
 
@@ -215,42 +233,53 @@
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 16px;
-      margin-bottom: 14px;
+      padding: clamp(13px, 3.6vw, 17px);
+      margin-bottom: 13px;
       box-shadow: var(--shadow);
+      width: 100%;
     }
 
     .card-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 14px;
+      gap: 8px;
+      margin-bottom: 12px;
       flex-wrap: wrap;
     }
 
     .card-title {
-      font-size: 16.5px;
+      font-size: clamp(15px, 4vw, 16.5px);
       font-weight: 800;
       letter-spacing: -0.01em;
       margin: 0;
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
+      min-width: 0;
+      word-break: break-word;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      flex-wrap: wrap;
     }
 
     .badge {
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      padding: 4px 10px;
+      padding: 4px 9px;
       border-radius: 999px;
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 700;
       background: var(--primary-soft);
       color: var(--primary);
       border: 1px solid var(--primary-border);
       white-space: nowrap;
+      flex-shrink: 0;
     }
     .badge.info {
       background: var(--accent-soft);
@@ -263,8 +292,9 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
-      padding: 10px 14px;
+      gap: 5px;
+      padding: 10px 13px;
+      min-height: 40px;
       border-radius: var(--radius-sm);
       border: 1px solid var(--border-strong);
       background: var(--bg-soft);
@@ -272,7 +302,8 @@
       font-size: 13px;
       font-weight: 700;
       cursor: pointer;
-      transition: transform 0.12s ease, filter 0.15s ease, background-color 0.15s ease;
+      touch-action: manipulation;
+      transition: transform 0.12s ease, filter 0.15s ease;
     }
     .btn:active { transform: scale(0.97); }
     .btn:disabled { opacity: 0.5; cursor: not-allowed; }
@@ -299,6 +330,7 @@
     }
     .btn-sm {
       padding: 6px 10px;
+      min-height: 34px;
       font-size: 12px;
       border-radius: 8px;
     }
@@ -308,35 +340,42 @@
     select,
     textarea {
       width: 100%;
+      min-width: 0;
       padding: 10px 12px;
+      min-height: 42px;
       border-radius: var(--radius-sm);
       border: 1px solid var(--border-strong);
       background: var(--bg-input);
       color: var(--text);
-      font-size: 14px;
+      font-size: 16px;
       font-family: inherit;
       outline: none;
       transition: border-color 0.15s ease;
     }
+    @media (min-width: 600px) {
+      input[type="text"],
+      input[type="number"],
+      select,
+      textarea {
+        font-size: 14px;
+      }
+    }
     textarea.code-input {
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 12px;
+      font-size: 12.5px;
       line-height: 1.45;
     }
     input:focus, select:focus, textarea:focus {
       border-color: var(--primary);
     }
 
-    .settings-field-group {
-      margin-bottom: 12px;
-    }
-    .settings-field-group:last-child {
-      margin-bottom: 0;
-    }
+    .settings-field-group { margin-bottom: 12px; }
+    .settings-field-group:last-child { margin-bottom: 0; }
     .settings-field-label {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
       font-size: 12px;
       font-weight: 700;
       color: var(--muted);
@@ -346,33 +385,45 @@
       display: flex;
       gap: 8px;
       align-items: center;
+      width: 100%;
+    }
+    .plan-selector-bar select {
+      flex: 1;
+      min-width: 0;
+      text-overflow: ellipsis;
+    }
+    .plan-selector-bar .btn {
+      flex-shrink: 0;
+      min-height: 42px;
+      padding: 0 12px;
     }
 
     /* ================= SEGMENTED CONTROLS ================= */
     .segmented {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 5px;
+      gap: 4px;
       background: var(--bg-input);
       padding: 4px;
       border-radius: 12px;
       border: 1px solid var(--border);
       margin-bottom: 12px;
     }
-    .segmented.triple {
-      grid-template-columns: repeat(3, 1fr);
-    }
+    .segmented.triple { grid-template-columns: repeat(3, 1fr); }
     .seg-btn {
-      padding: 9px 6px;
+      padding: 8px 4px;
+      min-height: 36px;
       border: none;
       border-radius: 9px;
       background: transparent;
       color: var(--muted);
       font-weight: 700;
-      font-size: 12.5px;
+      font-size: clamp(11px, 3vw, 12.5px);
       cursor: pointer;
       transition: 0.15s ease;
       white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
     .seg-btn.active {
       background: var(--primary);
@@ -388,17 +439,18 @@
     /* ================= DAY PILLS & SUMMARY BAR ================= */
     .day-strip {
       display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      gap: 5px;
-      margin-bottom: 14px;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 4px;
+      margin-bottom: 12px;
     }
     .day-pill {
-      padding: 9px 2px;
-      border-radius: 11px;
+      padding: 9px 1px;
+      min-height: 38px;
+      border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--bg-input);
       color: var(--muted);
-      font-size: 12px;
+      font-size: clamp(11px, 2.9vw, 12.5px);
       font-weight: 800;
       text-align: center;
       cursor: pointer;
@@ -415,12 +467,13 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      padding: 11px 14px;
+      gap: 8px;
+      padding: 10px 12px;
       border-radius: var(--radius-md);
       background: var(--bg-input);
       border: 1px solid var(--border);
       margin-bottom: 12px;
+      flex-wrap: wrap;
     }
 
     /* ================= MEAL CARDS ================= */
@@ -429,9 +482,8 @@
       border: 1px solid var(--border);
       border-left: 4px solid var(--primary);
       border-radius: var(--radius-md);
-      padding: 13px 14px;
+      padding: 12px 13px;
       margin-bottom: 10px;
-      transition: border-color 0.15s ease;
     }
     .meal-top {
       display: flex;
@@ -454,6 +506,7 @@
       background: var(--bg-soft);
       padding: 2px 9px;
       border-radius: 999px;
+      white-space: nowrap;
     }
     .meal-title {
       font-size: 14px;
@@ -461,6 +514,7 @@
       color: var(--text);
       margin-bottom: 10px;
       line-height: 1.42;
+      word-break: break-word;
     }
     .meal-actions {
       display: flex;
@@ -470,7 +524,7 @@
     .recipe-box {
       display: none;
       margin-top: 10px;
-      padding: 11px 13px;
+      padding: 11px 12px;
       border-radius: 10px;
       background: var(--primary-soft);
       border: 1px solid var(--primary-border);
@@ -500,15 +554,16 @@
 
     .day-filter-grid {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 5px;
       margin-bottom: 12px;
     }
-    @media (min-width: 540px) {
-      .day-filter-grid { grid-template-columns: repeat(7, 1fr); }
+    @media (min-width: 480px) {
+      .day-filter-grid { grid-template-columns: repeat(7, minmax(0, 1fr)); }
     }
     .shop-day-chip {
-      padding: 7px 4px;
+      padding: 8px 2px;
+      min-height: 36px;
       border-radius: 9px;
       border: 1px solid var(--border);
       background: var(--bg-input);
@@ -524,15 +579,16 @@
       color: var(--accent);
     }
 
-    .shop-cat { margin-top: 18px; }
+    .shop-cat { margin-top: 16px; }
     .shop-cat-title {
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 800;
       color: var(--accent);
       margin-bottom: 8px;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
       padding-bottom: 5px;
       border-bottom: 1px solid var(--accent-border);
     }
@@ -541,13 +597,13 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 10px 12px;
+      padding: 10px 11px;
       border-radius: 11px;
       background: var(--bg-item);
       border: 1px solid var(--border);
       margin-bottom: 6px;
       cursor: pointer;
-      transition: opacity 0.15s ease, background-color 0.15s ease;
+      transition: opacity 0.15s ease;
     }
     .shop-row.checked {
       opacity: 0.46;
@@ -558,12 +614,13 @@
     .shop-left {
       display: flex;
       align-items: center;
-      gap: 11px;
+      gap: 10px;
       min-width: 0;
+      flex: 1;
     }
     .shop-check {
-      width: 21px;
-      height: 21px;
+      width: 22px;
+      height: 22px;
       border-radius: 7px;
       border: 2px solid var(--primary);
       display: inline-flex;
@@ -573,7 +630,6 @@
       font-size: 12px;
       font-weight: 900;
       color: var(--primary-contrast);
-      transition: 0.12s ease;
     }
     .shop-row.checked .shop-check { background: var(--primary); }
 
@@ -604,7 +660,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 12px 14px;
+      padding: 12px;
       border-radius: var(--radius-md);
       background: var(--bg-input);
       border: 1px solid var(--accent-border);
@@ -612,15 +668,36 @@
       flex-wrap: wrap;
     }
     .timer-display {
-      font-size: 24px;
+      font-size: clamp(22px, 6vw, 26px);
       font-weight: 900;
       font-variant-numeric: tabular-nums;
       color: var(--accent);
       letter-spacing: 0.02em;
     }
+    .timer-controls {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    @media (max-width: 390px) {
+      .timer-box {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .timer-top-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .timer-controls {
+        display: grid;
+        grid-template-columns: 1.4fr 1fr 1fr 1fr;
+      }
+    }
 
     .workout-active-banner {
-      padding: 11px 14px;
+      padding: 11px 13px;
       border-radius: var(--radius-md);
       background: var(--bg-input);
       border: 1px solid var(--border);
@@ -630,6 +707,7 @@
       font-size: 14.5px;
       font-weight: 800;
       color: var(--text);
+      word-break: break-word;
     }
     .workout-active-sub {
       font-size: 12px;
@@ -641,16 +719,21 @@
       background: var(--bg-item);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
-      padding: 12px 14px;
+      padding: 12px 13px;
       margin-bottom: 8px;
     }
     .exercise-head {
       display: flex;
       justify-content: space-between;
-      align-items: center;
+      align-items: flex-start;
       gap: 8px;
       font-weight: 700;
       font-size: 14px;
+      flex-wrap: wrap;
+    }
+    .exercise-head span:first-child {
+      flex: 1;
+      min-width: 160px;
     }
     .exercise-desc {
       margin-top: 6px;
@@ -662,24 +745,24 @@
     /* ================= STATS & CHARTS ================= */
     .kpi-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 7px;
       margin-bottom: 12px;
     }
     .kpi-box {
       background: var(--bg-input);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
-      padding: 11px 8px;
+      padding: 10px 6px;
       text-align: center;
     }
     .kpi-val {
-      font-size: 18px;
+      font-size: clamp(16px, 4.5vw, 19px);
       font-weight: 900;
       color: var(--primary);
     }
     .kpi-lbl {
-      font-size: 11px;
+      font-size: 10.5px;
       color: var(--muted);
       margin-top: 2px;
     }
@@ -690,13 +773,16 @@
       gap: 8px;
       margin-bottom: 10px;
     }
+    @media (max-width: 360px) {
+      .form-row { grid-template-columns: 1fr; }
+    }
 
     .log-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      padding: 9px 10px;
+      gap: 8px;
+      padding: 9px 6px;
       border-bottom: 1px solid var(--border);
       font-size: 13px;
     }
@@ -704,7 +790,7 @@
     .log-row-right {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
       justify-content: flex-end;
     }
@@ -722,18 +808,22 @@
     /* ================= SETTINGS & THEME ================= */
     .theme-presets-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 7px;
       margin-bottom: 12px;
     }
+    @media (max-width: 340px) {
+      .theme-presets-grid { grid-template-columns: 1fr; }
+    }
     @media (min-width: 540px) {
-      .theme-presets-grid { grid-template-columns: repeat(3, 1fr); }
+      .theme-presets-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     }
     .theme-preset-btn {
       display: flex;
       align-items: center;
       gap: 8px;
       padding: 9px 10px;
+      min-height: 40px;
       border-radius: 11px;
       border: 1px solid var(--border);
       background: var(--bg-input);
@@ -742,6 +832,12 @@
       font-weight: 700;
       cursor: pointer;
       text-align: left;
+      min-width: 0;
+    }
+    .theme-preset-btn span:last-child {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
     .theme-preset-btn.active {
       border-color: var(--primary);
@@ -753,8 +849,8 @@
       flex-shrink: 0;
     }
     .theme-swatch-dot {
-      width: 15px;
-      height: 15px;
+      width: 14px;
+      height: 14px;
       border-radius: 50%;
       border: 1px solid rgba(255, 255, 255, 0.25);
     }
@@ -763,19 +859,20 @@
     .color-picker-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 10px;
+      gap: 8px;
       margin-bottom: 10px;
     }
     .color-picker-box {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      padding: 8px 11px;
+      gap: 6px;
+      padding: 8px 10px;
       border-radius: 11px;
       border: 1px solid var(--border);
       background: var(--bg-input);
       cursor: pointer;
+      min-width: 0;
     }
     .color-picker-label { font-size: 12px; font-weight: 700; }
     .color-picker-hex { font-size: 11px; color: var(--muted); font-family: monospace; }
@@ -789,6 +886,7 @@
       background: transparent;
       cursor: pointer;
       padding: 0;
+      flex-shrink: 0;
     }
     input[type="color"]::-webkit-color-swatch-wrapper { padding: 0; }
     input[type="color"]::-webkit-color-swatch {
@@ -808,8 +906,8 @@
       -webkit-backdrop-filter: blur(16px);
       border-top: 1px solid var(--border);
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      padding: 6px calc(4px + var(--safe-right)) calc(6px + var(--safe-bottom)) calc(4px + var(--safe-left));
     }
     .nav-btn {
       background: transparent;
@@ -822,7 +920,7 @@
       gap: 3px;
       padding: 6px 2px;
       border-radius: 12px;
-      font-size: 10.5px;
+      font-size: clamp(10px, 2.7vw, 11px);
       font-weight: 700;
       cursor: pointer;
       transition: 0.15s ease;
@@ -846,9 +944,15 @@
       backdrop-filter: blur(4px);
       z-index: 80;
       display: none;
-      align-items: center;
+      align-items: flex-end;
       justify-content: center;
-      padding: 16px;
+      padding: 12px 12px calc(12px + var(--safe-bottom));
+    }
+    @media (min-width: 540px) {
+      .modal-backdrop {
+        align-items: center;
+        padding: 16px;
+      }
     }
     .modal-backdrop.open { display: flex; animation: fadeUp 0.15s ease; }
 
@@ -858,8 +962,8 @@
       background: var(--card);
       border: 1px solid var(--border-strong);
       border-radius: 20px;
-      padding: 18px;
-      max-height: 86vh;
+      padding: 16px;
+      max-height: 85dvh;
       overflow-y: auto;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
     }
@@ -871,6 +975,7 @@
       margin-top: 10px;
       border: 1px solid var(--border);
       background: var(--bg-input);
+      word-break: break-word;
     }
     .alert-box.error {
       background: var(--danger-soft);
@@ -885,19 +990,23 @@
 
     .toast {
       position: fixed;
-      top: 68px;
+      top: calc(64px + var(--safe-top));
       left: 50%;
       transform: translateX(-50%);
       z-index: 99;
       background: var(--primary);
       color: var(--primary-contrast);
-      padding: 9px 18px;
+      padding: 9px 16px;
       border-radius: 999px;
       font-size: 13px;
       font-weight: 800;
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
       display: none;
+      max-width: calc(100vw - 24px);
+      text-align: center;
       white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
   </style>
 </head>
@@ -907,7 +1016,7 @@
   <header class="app-header">
     <div class="brand">
       <div class="brand-logo">NF</div>
-      <div style="min-width:0;">
+      <div class="brand-text">
         <div class="brand-title">NutriFit Flow</div>
         <div class="brand-sub" id="headerSubtitle">Piano Autunnale • Veg &amp; Onnivoro</div>
       </div>
@@ -928,7 +1037,6 @@
       <div class="card">
         <div class="card-header">
           <h2 class="card-title" id="menuCardTitle">🍂 Piano Alimentare Autunnale</h2>
-          <button type="button" class="btn btn-sm btn-primary" onclick="openPasteJsonModal('diet')">📥 Incolla JSON</button>
         </div>
 
         <div class="segmented" id="menuModeSwitch">
@@ -947,7 +1055,7 @@
       <div class="card">
         <div class="card-header">
           <h2 class="card-title">🛒 Spesa al Supermercato</h2>
-          <div style="display:flex; gap:6px; align-items:center;">
+          <div class="header-actions">
             <span class="badge" id="shopProgressBadge">0/0 presi</span>
             <span class="badge info" id="shopActiveModeBadge">Veg + Onnivoro</span>
           </div>
@@ -972,8 +1080,8 @@
         <div class="day-filter-grid" id="shopDayGrid"></div>
 
         <div style="display:flex; gap:8px; margin-top:8px;">
-          <input type="text" id="customShopItem" placeholder="Aggiungi extra (es. Caffè 250 g, Carta forno)..." onkeydown="if(event.key==='Enter') addCustomShopItem()" />
-          <button type="button" class="btn btn-primary" onclick="addCustomShopItem()">+</button>
+          <input type="text" id="customShopItem" placeholder="Aggiungi extra (es. Caffè 250 g)..." onkeydown="if(event.key==='Enter') addCustomShopItem()" />
+          <button type="button" class="btn btn-primary" style="flex-shrink:0;" onclick="addCustomShopItem()">+</button>
         </div>
 
         <div id="shoppingListContainer"></div>
@@ -985,23 +1093,19 @@
       <div class="card">
         <div class="card-header">
           <h2 class="card-title">💪 Allenamento &amp; HIIT</h2>
-          <div style="display:flex; gap:6px; flex-wrap:wrap;">
-            <button type="button" class="btn btn-sm" onclick="openPasteJsonModal('workout')">📥 Incolla JSON</button>
-            <button type="button" class="btn btn-sm" onclick="copyWorkoutJSON()">📋 Copia JSON</button>
-            <button type="button" class="btn btn-sm btn-primary" onclick="openNewWorkoutModal()">+ Nuova</button>
-          </div>
+          <button type="button" class="btn btn-sm btn-primary" onclick="openNewWorkoutModal()">+ Nuova</button>
         </div>
 
-        <!-- Timer Rapido Integrato -->
+        <!-- Timer Rapido Integrato (Ordine crescente: 20s, 40s, 60s) -->
         <div class="timer-box">
-          <div>
+          <div class="timer-top-row">
             <div style="font-size:11px; font-weight:800; text-transform:uppercase; color:var(--muted);">Timer Serie / HIIT</div>
-            <div class="timer-display" id="workoutTimerDisplay">00:40</div>
+            <div class="timer-display" id="workoutTimerDisplay">00:20</div>
           </div>
-          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <div class="timer-controls">
             <button type="button" class="btn btn-sm btn-accent" id="btnTimerToggle" onclick="toggleWorkoutTimer()">▶ Avvia</button>
-            <button type="button" class="btn btn-sm" onclick="setWorkoutTimerPreset(40)">40s</button>
             <button type="button" class="btn btn-sm" onclick="setWorkoutTimerPreset(20)">20s</button>
+            <button type="button" class="btn btn-sm" onclick="setWorkoutTimerPreset(40)">40s</button>
             <button type="button" class="btn btn-sm" onclick="setWorkoutTimerPreset(60)">60s</button>
           </div>
         </div>
@@ -1039,7 +1143,7 @@
         </div>
         <div style="display:flex; gap:8px; margin-bottom:12px;">
           <button type="button" class="btn btn-primary" style="flex:1;" onclick="logWeightEntry()">Salva Pesata</button>
-          <button type="button" class="btn" onclick="saveGoalWeight()">Imposta Obiettivo</button>
+          <button type="button" class="btn" onclick="saveGoalWeight()">Obiettivo</button>
         </div>
 
         <div id="weightChartBox" style="background:var(--bg-input); border:1px solid var(--border); border-radius:12px; padding:12px;"></div>
@@ -1064,8 +1168,8 @@
       <!-- Switch, Import JSON & Cancellazione Piani Alimentari e Schede Workout -->
       <div class="card">
         <div class="card-header">
-          <h2 class="card-title">📚 Piani Alimentari &amp; Schede Workout</h2>
-          <button type="button" class="btn btn-sm btn-primary" onclick="openPasteJsonModal('auto')">📥 Importa JSON</button>
+          <h2 class="card-title">📚 Piani &amp; Schede Workout</h2>
+          <button type="button" class="btn btn-sm btn-primary" onclick="openPasteJsonModal()">📥 Importa JSON</button>
         </div>
 
         <div class="settings-field-group">
@@ -1145,9 +1249,9 @@
 
         <div id="authSignedInBox" style="display:none;">
           <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
-            <div>
+            <div style="min-width:0; flex:1;">
               <div style="font-weight:800; font-size:14px;" id="userDisplayName">Utente Google</div>
-              <div style="font-size:12px; color:var(--muted);" id="userEmailLabel">—</div>
+              <div style="font-size:12px; color:var(--muted); overflow:hidden; text-overflow:ellipsis;" id="userEmailLabel">—</div>
             </div>
             <div style="display:flex; gap:6px;">
               <button type="button" class="btn btn-sm btn-primary" onclick="pushUserCloudState()">⬆️ Salva ora</button>
@@ -1176,17 +1280,17 @@
           </button>
 
           <div style="display:flex; gap:8px;">
-            <input type="text" id="inputJoinCode" placeholder="Codice invito (es. NF-A8K2)" style="text-transform:uppercase;" />
-            <button type="button" class="btn btn-accent" id="btnJoinSpace" onclick="joinExistingSharedSpace()">Unisciti</button>
+            <input type="text" id="inputJoinCode" placeholder="Codice (es. NF-A8K2)" style="text-transform:uppercase;" />
+            <button type="button" class="btn btn-accent" style="flex-shrink:0;" id="btnJoinSpace" onclick="joinExistingSharedSpace()">Unisciti</button>
           </div>
         </div>
 
         <div id="sharedActiveBox" style="display:none;">
           <div style="background:var(--bg-input); border:1px solid var(--accent); border-radius:12px; padding:12px; margin-bottom:10px;">
             <div style="font-size:11px; color:var(--muted); text-transform:uppercase; font-weight:700;">Codice Spazio Attivo</div>
-            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:4px;">
-              <span style="font-size:20px; font-weight:900; letter-spacing:0.08em; color:var(--accent);" id="activeSpaceCodeText">NF-XXXX</span>
-              <button type="button" class="btn btn-sm btn-accent" onclick="copyInviteCode()">📋 Copia Codice</button>
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:4px; flex-wrap:wrap;">
+              <span style="font-size:19px; font-weight:900; letter-spacing:0.06em; color:var(--accent);" id="activeSpaceCodeText">NF-XXXX</span>
+              <button type="button" class="btn btn-sm btn-accent" onclick="copyInviteCode()">📋 Copia</button>
             </div>
           </div>
           <button type="button" class="btn btn-sm btn-danger" onclick="leaveSharedSpace()">Disconnetti Spazio Condiviso</button>
@@ -1198,22 +1302,22 @@
 
   </main>
 
-  <!-- MODAL: INCOLLA CODICE JSON DIRETTO -->
+  <!-- MODAL: IMPORTA CODICE JSON (SOLO DA SETTINGS) -->
   <div class="modal-backdrop" id="pasteJsonModal" onclick="if(event.target===this) closePasteJsonModal()">
     <div class="modal-box">
       <div class="card-header">
-        <h3 class="card-title" id="pasteJsonModalTitle">📥 Importa Codice JSON</h3>
+        <h3 class="card-title">📥 Importa Codice JSON</h3>
         <button type="button" class="btn btn-sm" onclick="closePasteJsonModal()">✕</button>
       </div>
-      <p style="font-size:12.5px; color:var(--muted); margin-top:0;" id="pasteJsonModalHint">
-        Incolla qui il codice JSON e premi <strong>Applica e Carica</strong>.
+      <p style="font-size:12.5px; color:var(--muted); margin-top:0;">
+        Incolla qui il codice JSON di una <strong>Dieta</strong>, delle <strong>Varianti</strong> o di una <strong>Scheda Workout</strong>: riconoscimento automatico.
       </p>
       <div style="margin-bottom:10px;">
-        <textarea id="pasteJsonTextarea" class="code-input" rows="8" placeholder="Incolla qui il testo JSON..."></textarea>
+        <textarea id="pasteJsonTextarea" class="code-input" rows="7" placeholder="Incolla qui il testo JSON..."></textarea>
       </div>
       <div style="display:flex; gap:8px; flex-wrap:wrap;">
         <button type="button" class="btn btn-primary" style="flex:1;" onclick="applyPastedJSON()">✅ Applica e Carica</button>
-        <button type="button" class="btn" onclick="pasteFromClipboardDirect()">📋 Incolla dagli Appunti</button>
+        <button type="button" class="btn" onclick="pasteFromClipboardDirect()">📋 Incolla</button>
       </div>
       <div id="pasteJsonErrorBox" class="alert-box error" style="display:none;"></div>
     </div>
@@ -1294,12 +1398,12 @@
       measurementId: "G-WTH54H26HK"
     };
 
-    let fbApp = null, fbAuth = null, fbDb = null, currentUser = null, sharedUnsubscribe = null;
+    let fbAuth = null, fbDb = null, currentUser = null, sharedUnsubscribe = null;
 
     function initFirebaseServices() {
       try {
         if (!window.firebase) return;
-        fbApp = firebase.apps.length ? firebase.app() : firebase.initializeApp(DEFAULT_FIREBASE_CONFIG);
+        if (!firebase.apps.length) firebase.initializeApp(DEFAULT_FIREBASE_CONFIG);
         fbAuth = firebase.auth();
         fbDb = firebase.firestore();
         try {
@@ -2101,7 +2205,6 @@
 
     let currentTabName = 'menu';
     let swapTarget = null;
-    let pasteJsonContext = 'auto';
 
     function loadLocalState() {
       try {
@@ -2114,7 +2217,7 @@
           if (!appState.dietPlan || typeof appState.dietPlan !== 'object') {
             appState.dietPlan = JSON.parse(JSON.stringify(DEFAULT_AUTUMN_DIET));
           }
-          if (!Array.isArray(appState.workouts) || appState.workouts.length === 0) {
+          if (!Array.isArray(appState.workouts) || !appState.workouts.length) {
             appState.workouts = JSON.parse(JSON.stringify(DEFAULT_WORKOUTS));
           }
         }
@@ -2177,13 +2280,11 @@
       const aRgb = hexToRgbObj(accent);
 
       root.style.setProperty('--primary', primary);
-      root.style.setProperty('--primary-rgb', `${pRgb.r}, ${pRgb.g}, ${pRgb.b}`);
       root.style.setProperty('--primary-contrast', getContrastColorForHex(primary));
       root.style.setProperty('--primary-soft', `rgba(${pRgb.r}, ${pRgb.g}, ${pRgb.b}, 0.15)`);
       root.style.setProperty('--primary-border', `rgba(${pRgb.r}, ${pRgb.g}, ${pRgb.b}, 0.34)`);
 
       root.style.setProperty('--accent', accent);
-      root.style.setProperty('--accent-rgb', `${aRgb.r}, ${aRgb.g}, ${aRgb.b}`);
       root.style.setProperty('--accent-contrast', getContrastColorForHex(accent));
       root.style.setProperty('--accent-soft', `rgba(${aRgb.r}, ${aRgb.g}, ${aRgb.b}, 0.15)`);
       root.style.setProperty('--accent-border', `rgba(${aRgb.r}, ${aRgb.g}, ${aRgb.b}, 0.34)`);
@@ -2264,29 +2365,11 @@
     }
 
     /* ==========================================================================
-       5. IMPORT / EXPORT JSON DIRETTO
+       5. IMPORT JSON (CENTRALIZZATO IN SETTINGS)
     ========================================================================== */
-    function openPasteJsonModal(context = 'auto') {
-      pasteJsonContext = context;
-      const titleEl = document.getElementById('pasteJsonModalTitle');
-      const hintEl = document.getElementById('pasteJsonModalHint');
-      const areaEl = document.getElementById('pasteJsonTextarea');
-      const errEl = document.getElementById('pasteJsonErrorBox');
-
-      errEl.style.display = 'none';
-      areaEl.value = '';
-
-      if (context === 'workout') {
-        titleEl.textContent = '💪 Importa JSON Scheda Workout';
-        hintEl.innerHTML = 'Incolla qui il JSON della scheda allenamento (<code>{"name":"...","exercises":[...]}</code>) e premi <strong>Applica e Carica</strong>.';
-      } else if (context === 'diet') {
-        titleEl.textContent = '🥗 Importa JSON Piano Alimentare';
-        hintEl.innerHTML = 'Incolla qui il JSON della dieta o delle varianti e premi <strong>Applica e Carica</strong>.';
-      } else {
-        titleEl.textContent = '📥 Importa Codice JSON';
-        hintEl.innerHTML = 'Incolla qui il codice JSON di una <strong>Dieta</strong>, delle <strong>Varianti</strong> o di una <strong>Scheda Workout</strong>: riconoscimento automatico.';
-      }
-
+    function openPasteJsonModal() {
+      document.getElementById('pasteJsonErrorBox').style.display = 'none';
+      document.getElementById('pasteJsonTextarea').value = '';
       document.getElementById('pasteJsonModal').classList.add('open');
     }
 
@@ -2415,14 +2498,6 @@
       }
     }
 
-    function copyWorkoutJSON() {
-      const active = appState.workouts.find(w => w.id === appState.selectedWorkoutId) || appState.workouts[0];
-      if (!active) return;
-      navigator.clipboard.writeText(JSON.stringify(active, null, 2))
-        .then(() => showToast('JSON scheda copiato!'))
-        .catch(() => showToast('Copia non riuscita'));
-    }
-
     /* ==========================================================================
        6. NAVIGAZIONE & SWIPE
     ========================================================================== */
@@ -2523,7 +2598,6 @@
         appState.workouts = JSON.parse(JSON.stringify(DEFAULT_WORKOUTS));
       }
 
-      // Piani Alimentari
       const dietSel = document.getElementById('settingsDietPlanSelect');
       const dietDelBtn = document.getElementById('btnDeleteSettingsDiet');
       const dietCount = document.getElementById('settingsDietCountBadge');
@@ -2532,14 +2606,9 @@
           `<option value="${p.id}" ${p.id === appState.selectedDietPlanId ? 'selected' : ''}>${p.name}</option>`
         ).join('');
       }
-      if (dietDelBtn) {
-        dietDelBtn.style.display = appState.dietPlans.length > 1 ? 'inline-flex' : 'none';
-      }
-      if (dietCount) {
-        dietCount.textContent = appState.dietPlans.length === 1 ? '1 piano' : `${appState.dietPlans.length} piani`;
-      }
+      if (dietDelBtn) dietDelBtn.style.display = appState.dietPlans.length > 1 ? 'inline-flex' : 'none';
+      if (dietCount) dietCount.textContent = appState.dietPlans.length === 1 ? '1 piano' : `${appState.dietPlans.length} piani`;
 
-      // Schede Workout
       let activeWk = appState.workouts.find(w => w.id === appState.selectedWorkoutId) || appState.workouts[0];
       appState.selectedWorkoutId = activeWk.id;
       const wkSel = document.getElementById('settingsWorkoutSelect');
@@ -2550,12 +2619,8 @@
           `<option value="${w.id}" ${w.id === activeWk.id ? 'selected' : ''}>${w.name}</option>`
         ).join('');
       }
-      if (wkDelBtn) {
-        wkDelBtn.style.display = appState.workouts.length > 1 ? 'inline-flex' : 'none';
-      }
-      if (wkCount) {
-        wkCount.textContent = appState.workouts.length === 1 ? '1 scheda' : `${appState.workouts.length} schede`;
-      }
+      if (wkDelBtn) wkDelBtn.style.display = appState.workouts.length > 1 ? 'inline-flex' : 'none';
+      if (wkCount) wkCount.textContent = appState.workouts.length === 1 ? '1 scheda' : `${appState.workouts.length} schede`;
     }
 
     function selectDietPlan(planId) {
@@ -2895,10 +2960,10 @@
     }
 
     /* ==========================================================================
-       9. WORKOUT & TIMER HIIT
+       9. WORKOUT & TIMER HIIT (ORDINE CRESCENTE: 20s, 40s, 60s)
     ========================================================================== */
-    let workoutTimerSeconds = 40;
-    let workoutTimerPreset = 40;
+    let workoutTimerSeconds = 20;
+    let workoutTimerPreset = 20;
     let workoutTimerInterval = null;
 
     function updateWorkoutTimerDisplay() {
@@ -3103,7 +3168,7 @@
             <polyline fill="none" stroke="${primary}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="${linePoints}" />
             ${pointObjs.map(p => `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="3.8" fill="${primary}" />`).join('')}
           </svg>
-          <div style="display:flex; justify-content:space-between; font-size:11px; margin-top:4px;">
+          <div style="display:flex; justify-content:space-between; font-size:11px; margin-top:4px; gap:8px; flex-wrap:wrap;">
             <span style="color:${primary}; font-weight:700;">● Andamento peso</span>
             <span style="color:${accent}; font-weight:700;">● Obiettivo (${appState.goalWeight} kg)</span>
           </div>
