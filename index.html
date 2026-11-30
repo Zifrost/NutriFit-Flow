@@ -440,7 +440,7 @@
     }
 
     .shop-cat {
-      margin-top: 14px;
+      margin-top: 16px;
     }
     .shop-cat-title {
       font-size: 13px;
@@ -450,6 +450,8 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      padding-bottom: 4px;
+      border-bottom: 1px solid rgba(56, 189, 248, 0.18);
     }
     .shop-row {
       display: flex;
@@ -462,9 +464,13 @@
       border: 1px solid var(--border);
       margin-bottom: 6px;
       cursor: pointer;
+      transition: opacity 0.15s ease;
     }
     .shop-row.checked {
-      opacity: 0.52;
+      opacity: 0.45;
+      background: #090f1c;
+    }
+    .shop-row.checked .shop-name {
       text-decoration: line-through;
     }
     .shop-left {
@@ -489,17 +495,35 @@
     .shop-row.checked .shop-check {
       background: var(--primary);
     }
+    .shop-name-wrap {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
     .shop-name {
       font-size: 13.5px;
       font-weight: 600;
       word-break: break-word;
+    }
+    .shop-sub-hint {
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .shop-qty-wrap {
+      text-align: right;
+      flex-shrink: 0;
     }
     .shop-qty {
       font-size: 12.5px;
       font-weight: 700;
       color: var(--primary);
       white-space: nowrap;
-      flex-shrink: 0;
+      display: block;
+    }
+    .shop-pack-hint {
+      font-size: 10.5px;
+      color: var(--muted);
+      display: block;
     }
 
     /* Workout */
@@ -730,8 +754,11 @@
     <section id="view-shop" class="view">
       <div class="card">
         <div class="card-header">
-          <h2 class="card-title">🛒 Spesa Intelligente</h2>
-          <span class="badge info" id="shopActiveModeBadge">Veg + Onnivoro</span>
+          <h2 class="card-title">🛒 Spesa al Supermercato</h2>
+          <div style="display:flex; gap:6px; align-items:center;">
+            <span class="badge" id="shopProgressBadge">0/0 presi</span>
+            <span class="badge info" id="shopActiveModeBadge">Veg + Onnivoro</span>
+          </div>
         </div>
 
         <!-- Switch dedicato nella scheda Spesa tra Vegetariano, Onnivoro ed Entrambi -->
@@ -742,7 +769,7 @@
         </div>
 
         <p style="margin:0 0 10px; font-size:13px; color:var(--muted);">
-          Seleziona i giorni da includere nel calcolo automatico delle quantità della spesa.
+          Articoli raggruppati per <strong>corsia del supermercato</strong> con stima delle confezioni da acquistare.
         </p>
 
         <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px;">
@@ -754,7 +781,7 @@
         <div class="day-filter-grid" id="shopDayGrid"></div>
 
         <div style="display:flex; gap:8px; margin-top:8px;">
-          <input type="text" id="customShopItem" placeholder="Aggiungi articolo extra (es. Caffè 250 g)..." />
+          <input type="text" id="customShopItem" placeholder="Aggiungi articolo extra (es. Caffè 250 g, Carta forno)..." />
           <button class="btn btn-primary" onclick="addCustomShopItem()">+</button>
         </div>
 
@@ -1037,6 +1064,13 @@
 
     /* ==========================================================================
        3. DATI PREDEFINITI: PIANO ALIMENTARE AUTUNNALE (VEG & ONNIVORO)
+          Categorie strutturate per corsia reale del supermercato:
+          - Verdura
+          - Frutta
+          - Proteine
+          - Frigo
+          - Forno
+          - Dispensa
     ========================================================================== */
     const DAYS_ORDER = ['Lunedì', 'Martedì', 'Mercoledì', 'Giovedì', 'Venerdì', 'Sabato', 'Domenica'];
     const DAYS_SHORT = ['Lun', 'Mar', 'Mer', 'Gio', 'Ven', 'Sab', 'Dom'];
@@ -1050,21 +1084,30 @@
             kcal: 360,
             title: '200 ml di Latte (o bevanda vegetale) + 1 Banana + 20 g di Noci',
             recipe: '1. Versa 200 ml di latte o bevanda vegetale in tazza (caldo o freddo).\n2. Affetta 1 banana matura e accompagna con 20 g di gherigli di noce.',
-            items: [{ name: 'Latte / bevanda vegetale', qty: 200, unit: 'ml', cat: 'Latticini' }, { name: 'Banane', qty: 1, unit: 'pz', cat: 'Ortofrutta' }, { name: 'Noci sgusciate', qty: 20, unit: 'g', cat: 'Dispensa' }]
+            items: [
+              { name: 'Latte / bevanda vegetale', qty: 200, unit: 'ml', cat: 'Frigo' },
+              { name: 'Banane', qty: 1, unit: 'pz', cat: 'Frutta' },
+              { name: 'Noci sgusciate', qty: 20, unit: 'g', cat: 'Dispensa' }
+            ]
           },
           {
             slot: 'Spuntino Mattina',
             kcal: 80,
             title: '1 Mela',
             recipe: '1. Lava accuratamente 1 mela di stagione e consumala con la buccia.',
-            items: [{ name: 'Mele', qty: 1, unit: 'pz', cat: 'Ortofrutta' }]
+            items: [{ name: 'Mele', qty: 1, unit: 'pz', cat: 'Frutta' }]
           },
           {
             slot: 'Pranzo',
             kcal: 510,
             title: '75 g di Pane integrale + 80 g di Affettato vegano + 150 g di Zucchine e Carote al forno + 1 tsp Olio EVO',
             recipe: '1. Taglia zucchine e carote (150 g totali) a bastoncini, condisci con 1 cucchiaino di Olio EVO e cuoci in forno o friggitrice ad aria a 190°C per 18 minuti.\n2. Tosta leggermente 75 g di pane integrale e farcisci con 80 g di affettato vegano.',
-            items: [{ name: 'Pane integrale', qty: 75, unit: 'g', cat: 'Forno' }, { name: 'Affettato vegano', qty: 80, unit: 'g', cat: 'Proteine' }, { name: 'Zucchine', qty: 75, unit: 'g', cat: 'Ortofrutta' }, { name: 'Carote', qty: 75, unit: 'g', cat: 'Ortofrutta' }]
+            items: [
+              { name: 'Pane integrale', qty: 75, unit: 'g', cat: 'Forno' },
+              { name: 'Affettato vegano', qty: 80, unit: 'g', cat: 'Proteine' },
+              { name: 'Zucchine', qty: 75, unit: 'g', cat: 'Verdura' },
+              { name: 'Carote', qty: 75, unit: 'g', cat: 'Verdura' }
+            ]
           },
           {
             slot: 'Spuntino Pomeriggio',
@@ -1078,7 +1121,11 @@
             kcal: 495,
             title: '100 g di Primo Sale + 50 g di Pane di segale tostato + 150 g di Broccoli o Cavolfiore al vapore + 1 tsp Olio EVO',
             recipe: '1. Cuoci 150 g di cimette di broccoli o cavolfiore al vapore per 8-10 minuti finché restano croccanti.\n2. Condisci con 1 cucchiaino di Olio EVO a crudo e servi con 100 g di Primo Sale e 50 g di pane di segale tostato.',
-            items: [{ name: 'Primo Sale', qty: 100, unit: 'g', cat: 'Latticini' }, { name: 'Pane di segale', qty: 50, unit: 'g', cat: 'Forno' }, { name: 'Broccoli o Cavolfiore', qty: 150, unit: 'g', cat: 'Ortofrutta' }]
+            items: [
+              { name: 'Primo Sale', qty: 100, unit: 'g', cat: 'Frigo' },
+              { name: 'Pane di segale', qty: 50, unit: 'g', cat: 'Forno' },
+              { name: 'Broccoli o Cavolfiore', qty: 150, unit: 'g', cat: 'Verdura' }
+            ]
           }
         ],
         'Martedì': [
@@ -1087,35 +1134,49 @@
             kcal: 355,
             title: '200 ml di Latte + 4 fette biscottate integrali + 20 g di Crema di mandorle/nocciole 100%',
             recipe: '1. Spalma 20 g di crema 100% mandorle o nocciole sulle 4 fette biscottate integrali.\n2. Accompagna con 200 ml di latte caldo o freddo.',
-            items: [{ name: 'Latte / bevanda vegetale', qty: 200, unit: 'ml', cat: 'Latticini' }, { name: 'Fette biscottate integrali', qty: 4, unit: 'fette', cat: 'Forno' }, { name: 'Crema 100% mandorle/nocciole', qty: 20, unit: 'g', cat: 'Dispensa' }]
+            items: [
+              { name: 'Latte / bevanda vegetale', qty: 200, unit: 'ml', cat: 'Frigo' },
+              { name: 'Fette biscottate integrali', qty: 4, unit: 'fette', cat: 'Forno' },
+              { name: 'Crema 100% mandorle/nocciole', qty: 20, unit: 'g', cat: 'Dispensa' }
+            ]
           },
           {
             slot: 'Spuntino Mattina',
             kcal: 85,
             title: '1 Pera',
             recipe: '1. Lava 1 pera matura e consumala fresca.',
-            items: [{ name: 'Pere', qty: 1, unit: 'pz', cat: 'Ortofrutta' }]
+            items: [{ name: 'Pere', qty: 1, unit: 'pz', cat: 'Frutta' }]
           },
           {
             slot: 'Pranzo',
             kcal: 515,
             title: 'Couscous (70 g) + 80 g di Ricotta fresca + 150 g di Cetrioli e Carote a bastoncino + 1 tsp Olio EVO',
             recipe: '1. Idrata 70 g di couscous con acqua bollente salata (rapporto 1:1) coprendo per 5 minuti, poi sgrana con 1 cucchiaino di Olio EVO.\n2. Unisci 80 g di ricotta fresca e servi con 150 g di cetrioli e carote tagliati a bastoncino.',
-            items: [{ name: 'Couscous', qty: 70, unit: 'g', cat: 'Forno' }, { name: 'Ricotta fresca', qty: 80, unit: 'g', cat: 'Latticini' }, { name: 'Cetrioli', qty: 75, unit: 'g', cat: 'Ortofrutta' }, { name: 'Carote', qty: 75, unit: 'g', cat: 'Ortofrutta' }]
+            items: [
+              { name: 'Couscous', qty: 70, unit: 'g', cat: 'Forno' },
+              { name: 'Ricotta fresca', qty: 80, unit: 'g', cat: 'Frigo' },
+              { name: 'Cetrioli', qty: 75, unit: 'g', cat: 'Verdura' },
+              { name: 'Carote', qty: 75, unit: 'g', cat: 'Verdura' }
+            ]
           },
           {
             slot: 'Spuntino Pomeriggio',
             kcal: 60,
             title: '10 g di Mandorle',
             recipe: '1. Porziona 10 g di mandorle naturali non salate.',
-            items: [{ name: 'Mandorle / Anacardi', qty: 10, unit: 'g', cat: 'Dispensa' }]
+            items: [{ name: 'Mandorle sgusciate', qty: 10, unit: 'g', cat: 'Dispensa' }]
           },
           {
             slot: 'Cena',
             kcal: 505,
             title: '90 g di Scamorza affumicata alla piastra + 50 g di Pane di segale tostato + 150 g di Porri e Carote al vapore + 1 tsp Olio EVO',
             recipe: '1. Taglia porri e carote (150 g totali) a rondelle e cuoci al vapore per 10 minuti.\n2. Scalda una padella antiaderente e piastra 90 g di scamorza affumicata a fette per 1 minuto per lato.\n3. Condisci le verdure con 1 tsp di Olio EVO e accompagna con 50 g di pane di segale tostato.',
-            items: [{ name: 'Scamorza affumicata', qty: 90, unit: 'g', cat: 'Latticini' }, { name: 'Pane di segale', qty: 50, unit: 'g', cat: 'Forno' }, { name: 'Porri', qty: 75, unit: 'g', cat: 'Ortofrutta' }, { name: 'Carote', qty: 75, unit: 'g', cat: 'Ortofrutta' }]
+            items: [
+              { name: 'Scamorza affumicata', qty: 90, unit: 'g', cat: 'Frigo' },
+              { name: 'Pane di segale', qty: 50, unit: 'g', cat: 'Forno' },
+              { name: 'Porri', qty: 75, unit: 'g', cat: 'Verdura' },
+              { name: 'Carote', qty: 75, unit: 'g', cat: 'Verdura' }
+            ]
           }
         ],
         'Mercoledì': [
@@ -1124,21 +1185,30 @@
             kcal: 410,
             title: 'Porridge: 50 g di Fiocchi d\'avena cotti in 200 ml di Latte + 100 g di Frutti di bosco/Cachi + 15 g di Mandorle',
             recipe: '1. Cuoci 50 g di fiocchi d\'avena in 200 ml di latte a fuoco dolce per 4-5 minuti mescolando fino a consistenza cremosa.\n2. Guarnisci con 100 g di frutti di bosco o polpa di cachi e 15 g di mandorle.',
-            items: [{ name: 'Fiocchi d\'avena', qty: 50, unit: 'g', cat: 'Forno' }, { name: 'Latte / bevanda vegetale', qty: 200, unit: 'ml', cat: 'Latticini' }, { name: 'Frutti di bosco / Cachi', qty: 100, unit: 'g', cat: 'Ortofrutta' }, { name: 'Mandorle / Anacardi', qty: 15, unit: 'g', cat: 'Dispensa' }]
+            items: [
+              { name: 'Fiocchi d\'avena', qty: 50, unit: 'g', cat: 'Forno' },
+              { name: 'Latte / bevanda vegetale', qty: 200, unit: 'ml', cat: 'Frigo' },
+              { name: 'Frutti di bosco / Cachi', qty: 100, unit: 'g', cat: 'Frutta' },
+              { name: 'Mandorle sgusciate', qty: 15, unit: 'g', cat: 'Dispensa' }
+            ]
           },
           {
             slot: 'Spuntino Mattina',
             kcal: 80,
             title: '1 Mela',
             recipe: '1. Lava 1 mela e consumala come spuntino.',
-            items: [{ name: 'Mele', qty: 1, unit: 'pz', cat: 'Ortofrutta' }]
+            items: [{ name: 'Mele', qty: 1, unit: 'pz', cat: 'Frutta' }]
           },
           {
             slot: 'Pranzo',
             kcal: 520,
             title: 'Patate (200 g) + 130 g di Tagliata vegana / Straccetti vegetali piastrati + 150 g di Cavolo cappuccio stufato + 1 tsp Olio EVO',
             recipe: '1. Taglia 200 g di patate a cubetti e lessale o cuocile in forno/friggitrice ad aria.\n2. Affetta finemente 150 g di cavolo cappuccio e stufalo in padella con un goccio d\'acqua e 1 tsp di Olio EVO per 12 minuti.\n3. Rosola 130 g di tagliata vegana sulla piastra calda per 3-4 minuti.',
-            items: [{ name: 'Patate', qty: 200, unit: 'g', cat: 'Ortofrutta' }, { name: 'Tagliata vegana / Straccetti', qty: 130, unit: 'g', cat: 'Proteine' }, { name: 'Cavolo cappuccio', qty: 150, unit: 'g', cat: 'Ortofrutta' }]
+            items: [
+              { name: 'Patate', qty: 200, unit: 'g', cat: 'Verdura' },
+              { name: 'Tagliata vegana / Straccetti', qty: 130, unit: 'g', cat: 'Proteine' },
+              { name: 'Cavolo cappuccio', qty: 150, unit: 'g', cat: 'Verdura' }
+            ]
           },
           {
             slot: 'Spuntino Pomeriggio',
@@ -1152,7 +1222,11 @@
             kcal: 440,
             title: 'Vellutata di Fagioli cannellini (150 g) con 25 g di Pane a cubetti tostato + 150 g di Spinaci o Bietole al vapore/padella',
             recipe: '1. Frulla 150 g di fagioli cannellini scolati con un mestolo di brodo vegetale caldo e rosmarino fino a ottenere una crema liscia.\n2. Salta 150 g di spinaci o bietole in padella e servi la vellutata con 25 g di pane tostato a cubetti.',
-            items: [{ name: 'Fagioli cannellini', qty: 150, unit: 'g', cat: 'Dispensa' }, { name: 'Pane integrale', qty: 25, unit: 'g', cat: 'Forno' }, { name: 'Spinaci o Bietole', qty: 150, unit: 'g', cat: 'Ortofrutta' }]
+            items: [
+              { name: 'Fagioli cannellini (scolati)', qty: 150, unit: 'g', cat: 'Dispensa' },
+              { name: 'Pane integrale', qty: 25, unit: 'g', cat: 'Forno' },
+              { name: 'Spinaci o Bietole', qty: 150, unit: 'g', cat: 'Verdura' }
+            ]
           }
         ],
         'Giovedì': [
@@ -1161,21 +1235,30 @@
             kcal: 365,
             title: '200 ml di Latte caldo + 40 g di Muesli integrale + 1 Pera a cubetti scaldata con cannella',
             recipe: '1. Taglia 1 pera a cubetti e scaldala in un pentolino o microonde per 2 minuti con una spolverata di cannella.\n2. Versala in una tazza con 200 ml di latte caldo e 40 g di muesli integrale.',
-            items: [{ name: 'Latte / bevanda vegetale', qty: 200, unit: 'ml', cat: 'Latticini' }, { name: 'Muesli integrale', qty: 40, unit: 'g', cat: 'Forno' }, { name: 'Pere', qty: 1, unit: 'pz', cat: 'Ortofrutta' }]
+            items: [
+              { name: 'Latte / bevanda vegetale', qty: 200, unit: 'ml', cat: 'Frigo' },
+              { name: 'Muesli integrale', qty: 40, unit: 'g', cat: 'Forno' },
+              { name: 'Pere', qty: 1, unit: 'pz', cat: 'Frutta' }
+            ]
           },
           {
             slot: 'Spuntino Mattina',
             kcal: 80,
             title: '1 Mela',
             recipe: '1. Consuma 1 mela fresca.',
-            items: [{ name: 'Mele', qty: 1, unit: 'pz', cat: 'Ortofrutta' }]
+            items: [{ name: 'Mele', qty: 1, unit: 'pz', cat: 'Frutta' }]
           },
           {
             slot: 'Pranzo',
             kcal: 530,
             title: 'Riso basmati (70 g) con 100 g di Straccetti di pollo vegano e 150 g di Porri e Zucchine a cubetti + 1 tsp Olio EVO',
             recipe: '1. Cuoci 70 g di riso basmati per assorbimento (10-12 minuti).\n2. In padella antiaderente rosola 150 g di porri e zucchine a cubetti con 1 tsp di Olio EVO, poi aggiungi 100 g di straccetti vegani e salta insieme al riso.',
-            items: [{ name: 'Riso basmati / integrale', qty: 70, unit: 'g', cat: 'Forno' }, { name: 'Straccetti di pollo vegano', qty: 100, unit: 'g', cat: 'Proteine' }, { name: 'Porri', qty: 75, unit: 'g', cat: 'Ortofrutta' }, { name: 'Zucchine', qty: 75, unit: 'g', cat: 'Ortofrutta' }]
+            items: [
+              { name: 'Riso basmati / integrale', qty: 70, unit: 'g', cat: 'Forno' },
+              { name: 'Straccetti di pollo vegano', qty: 100, unit: 'g', cat: 'Proteine' },
+              { name: 'Porri', qty: 75, unit: 'g', cat: 'Verdura' },
+              { name: 'Zucchine', qty: 75, unit: 'g', cat: 'Verdura' }
+            ]
           },
           {
             slot: 'Spuntino Pomeriggio',
@@ -1189,7 +1272,11 @@
             kcal: 430,
             title: 'Minestrone autunnale caldo (300 g verdure) + 45 g di Crostini integrali + 15 g di Grana/Parmigiano grattugiato',
             recipe: '1. Cuoci 300 g di mix verdure per minestrone (carote, sedano, porri, cavolo) in acqua o brodo vegetale per 20-25 minuti.\n2. Impiatta ben caldo completando con 15 g di Grana/Parmigiano grattugiato e 45 g di crostini integrali.',
-            items: [{ name: 'Mix verdure per minestrone', qty: 300, unit: 'g', cat: 'Ortofrutta' }, { name: 'Crostini integrali', qty: 45, unit: 'g', cat: 'Forno' }, { name: 'Grana / Parmigiano', qty: 15, unit: 'g', cat: 'Latticini' }]
+            items: [
+              { name: 'Mix verdure per minestrone', qty: 300, unit: 'g', cat: 'Verdura' },
+              { name: 'Crostini integrali', qty: 45, unit: 'g', cat: 'Forno' },
+              { name: 'Grana / Parmigiano', qty: 15, unit: 'g', cat: 'Frigo' }
+            ]
           }
         ],
         'Venerdì': [
@@ -1198,21 +1285,29 @@
             kcal: 365,
             title: '200 ml di Latte + 40 g di Biscotti integrali + 1 Pera',
             recipe: '1. Accompagna 40 g di biscotti integrali con 200 ml di latte e 1 pera fresca.',
-            items: [{ name: 'Latte / bevanda vegetale', qty: 200, unit: 'ml', cat: 'Latticini' }, { name: 'Biscotti integrali', qty: 40, unit: 'g', cat: 'Forno' }, { name: 'Pere', qty: 1, unit: 'pz', cat: 'Ortofrutta' }]
+            items: [
+              { name: 'Latte / bevanda vegetale', qty: 200, unit: 'ml', cat: 'Frigo' },
+              { name: 'Biscotti integrali', qty: 40, unit: 'g', cat: 'Forno' },
+              { name: 'Pere', qty: 1, unit: 'pz', cat: 'Frutta' }
+            ]
           },
           {
             slot: 'Spuntino Mattina',
             kcal: 105,
             title: '1 Banana',
             recipe: '1. Consuma 1 banana come spuntino energetico.',
-            items: [{ name: 'Banane', qty: 1, unit: 'pz', cat: 'Ortofrutta' }]
+            items: [{ name: 'Banane', qty: 1, unit: 'pz', cat: 'Frutta' }]
           },
           {
             slot: 'Pranzo',
             kcal: 515,
             title: 'Couscous (70 g) + 130 g di Fagioli neri + 150 g di Spinaci o Bietole stufate + 1 tsp Olio EVO',
             recipe: '1. Reidrata 70 g di couscous con acqua calda per 5 minuti e sgrana con 1 tsp di Olio EVO.\n2. Stufa in padella 150 g di spinaci o bietole con 130 g di fagioli neri ben sciacquati, poi unisci al couscous.',
-            items: [{ name: 'Couscous', qty: 70, unit: 'g', cat: 'Forno' }, { name: 'Fagioli neri', qty: 130, unit: 'g', cat: 'Dispensa' }, { name: 'Spinaci o Bietole', qty: 150, unit: 'g', cat: 'Ortofrutta' }]
+            items: [
+              { name: 'Couscous', qty: 70, unit: 'g', cat: 'Forno' },
+              { name: 'Fagioli neri (scolati)', qty: 130, unit: 'g', cat: 'Dispensa' },
+              { name: 'Spinaci o Bietole', qty: 150, unit: 'g', cat: 'Verdura' }
+            ]
           },
           {
             slot: 'Spuntino Pomeriggio',
@@ -1226,7 +1321,11 @@
             kcal: 495,
             title: '100 g di Mozzarella (vaccina) + 150 g di Broccoli o Cavolfiore al vapore + 50 g di Pane integrale tostato + 1 tsp Olio EVO',
             recipe: '1. Cuoci 150 g di broccoli o cavolfiore al vapore per 8-10 minuti e condisci con 1 tsp di Olio EVO.\n2. Servi con 100 g di mozzarella vaccina sgocciolata e 50 g di pane integrale tostato.',
-            items: [{ name: 'Mozzarella vaccina', qty: 100, unit: 'g', cat: 'Latticini' }, { name: 'Broccoli o Cavolfiore', qty: 150, unit: 'g', cat: 'Ortofrutta' }, { name: 'Pane integrale', qty: 50, unit: 'g', cat: 'Forno' }]
+            items: [
+              { name: 'Mozzarella vaccina', qty: 100, unit: 'g', cat: 'Frigo' },
+              { name: 'Broccoli o Cavolfiore', qty: 150, unit: 'g', cat: 'Verdura' },
+              { name: 'Pane integrale', qty: 50, unit: 'g', cat: 'Forno' }
+            ]
           }
         ],
         'Sabato': [
@@ -1235,21 +1334,31 @@
             kcal: 430,
             title: 'Pancake (100 g albume + 50 g farina d\'avena) con 15 g di Crema di mandorle/nocciole 100% + 1 Banana',
             recipe: '1. Mescola 100 g di albume con 50 g di farina d\'avena fino a ottenere una pastella liscia.\n2. Cuoci i pancake su padella antiaderente calda 2 minuti per lato, guarnisci con 15 g di crema 100% frutta secca e 1 banana a rondelle.',
-            items: [{ name: 'Albume d\'uovo', qty: 100, unit: 'ml', cat: 'Latticini' }, { name: 'Farina d\'avena', qty: 50, unit: 'g', cat: 'Forno' }, { name: 'Crema 100% mandorle/nocciole', qty: 15, unit: 'g', cat: 'Dispensa' }, { name: 'Banane', qty: 1, unit: 'pz', cat: 'Ortofrutta' }]
+            items: [
+              { name: 'Albume d\'uovo', qty: 100, unit: 'ml', cat: 'Frigo' },
+              { name: 'Farina d\'avena', qty: 50, unit: 'g', cat: 'Forno' },
+              { name: 'Crema 100% mandorle/nocciole', qty: 15, unit: 'g', cat: 'Dispensa' },
+              { name: 'Banane', qty: 1, unit: 'pz', cat: 'Frutta' }
+            ]
           },
           {
             slot: 'Spuntino Mattina',
             kcal: 85,
             title: '1 Pera',
             recipe: '1. Consuma 1 pera fresca.',
-            items: [{ name: 'Pere', qty: 1, unit: 'pz', cat: 'Ortofrutta' }]
+            items: [{ name: 'Pere', qty: 1, unit: 'pz', cat: 'Frutta' }]
           },
           {
             slot: 'Pranzo',
             kcal: 515,
             title: '1 Piadina integrale (50 g) con 100 g di Mozzarella (vaccina) + 150 g di Zucchine e Melanzane al forno/piastra + 1 tsp Olio EVO',
             recipe: '1. Griglia o cuoci al forno 150 g di zucchine e melanzane a fette con 1 tsp di Olio EVO.\n2. Scalda la piadina integrale da 50 g, farcisci con 100 g di mozzarella a fette e le verdure grigliate.',
-            items: [{ name: 'Piadine integrali', qty: 1, unit: 'pz', cat: 'Forno' }, { name: 'Mozzarella vaccina', qty: 100, unit: 'g', cat: 'Latticini' }, { name: 'Zucchine', qty: 75, unit: 'g', cat: 'Ortofrutta' }, { name: 'Melanzane', qty: 75, unit: 'g', cat: 'Ortofrutta' }]
+            items: [
+              { name: 'Piadine integrali', qty: 1, unit: 'pz', cat: 'Forno' },
+              { name: 'Mozzarella vaccina', qty: 100, unit: 'g', cat: 'Frigo' },
+              { name: 'Zucchine', qty: 75, unit: 'g', cat: 'Verdura' },
+              { name: 'Melanzane', qty: 75, unit: 'g', cat: 'Verdura' }
+            ]
           },
           {
             slot: 'Spuntino Pomeriggio',
@@ -1263,7 +1372,12 @@
             kcal: 490,
             title: '1 Burger vegano (125 g) alla piastra + 45 g di Pane integrale tostato + 150 g di Finocchi crudi e Carote',
             recipe: '1. Cuoci il burger vegano alla piastra calda per 4 minuti per lato.\n2. Tosta 45 g di pane integrale e servi con un\'insalata croccante di 150 g di finocchi crudi affettati sottili e carote.',
-            items: [{ name: 'Burger vegano', qty: 125, unit: 'g', cat: 'Proteine' }, { name: 'Pane integrale', qty: 45, unit: 'g', cat: 'Forno' }, { name: 'Finocchi freschi', qty: 100, unit: 'g', cat: 'Ortofrutta' }, { name: 'Carote', qty: 50, unit: 'g', cat: 'Ortofrutta' }]
+            items: [
+              { name: 'Burger vegano', qty: 125, unit: 'g', cat: 'Proteine' },
+              { name: 'Pane integrale', qty: 45, unit: 'g', cat: 'Forno' },
+              { name: 'Finocchi freschi', qty: 100, unit: 'g', cat: 'Verdura' },
+              { name: 'Carote', qty: 50, unit: 'g', cat: 'Verdura' }
+            ]
           }
         ],
         'Domenica': [
@@ -1272,35 +1386,49 @@
             kcal: 345,
             title: '200 ml di Latte + 35 g di Muesli integrale + 1 Mela a fettine',
             recipe: '1. Versa 200 ml di latte in una tazza con 35 g di muesli integrale e 1 mela tagliata a fettine sottili.',
-            items: [{ name: 'Latte / bevanda vegetale', qty: 200, unit: 'ml', cat: 'Latticini' }, { name: 'Muesli integrale', qty: 35, unit: 'g', cat: 'Forno' }, { name: 'Mele', qty: 1, unit: 'pz', cat: 'Ortofrutta' }]
+            items: [
+              { name: 'Latte / bevanda vegetale', qty: 200, unit: 'ml', cat: 'Frigo' },
+              { name: 'Muesli integrale', qty: 35, unit: 'g', cat: 'Forno' },
+              { name: 'Mele', qty: 1, unit: 'pz', cat: 'Frutta' }
+            ]
           },
           {
             slot: 'Spuntino Mattina',
             kcal: 85,
             title: '1 Pera',
             recipe: '1. Consuma 1 pera fresca.',
-            items: [{ name: 'Pere', qty: 1, unit: 'pz', cat: 'Ortofrutta' }]
+            items: [{ name: 'Pere', qty: 1, unit: 'pz', cat: 'Frutta' }]
           },
           {
             slot: 'Pranzo',
             kcal: 535,
             title: '70 g di Pasta integrale con Sugo cremoso alle noci/anacardi e salvia + 150 g di Spinaci o Cavolo cappuccio ripassati + 1 tsp Olio EVO',
             recipe: '1. Lessa 70 g di pasta integrale al dente.\n2. Frulla 20 g di noci/anacardi con un mestolo d\'acqua di cottura, salvia e 1 tsp di Olio EVO per creare una crema vellutata.\n3. Ripassa 150 g di spinaci o cavolo cappuccio in padella e servi insieme.',
-            items: [{ name: 'Pasta integrale', qty: 70, unit: 'g', cat: 'Forno' }, { name: 'Noci sgusciate', qty: 20, unit: 'g', cat: 'Dispensa' }, { name: 'Spinaci o Bietole', qty: 75, unit: 'g', cat: 'Ortofrutta' }, { name: 'Cavolo cappuccio', qty: 75, unit: 'g', cat: 'Ortofrutta' }]
+            items: [
+              { name: 'Pasta integrale', qty: 70, unit: 'g', cat: 'Forno' },
+              { name: 'Anacardi al naturale', qty: 20, unit: 'g', cat: 'Dispensa' },
+              { name: 'Spinaci o Bietole', qty: 75, unit: 'g', cat: 'Verdura' },
+              { name: 'Cavolo cappuccio', qty: 75, unit: 'g', cat: 'Verdura' }
+            ]
           },
           {
             slot: 'Spuntino Pomeriggio',
             kcal: 95,
-            title: '15 g di Noci/Mandorle',
-            recipe: '1. Porziona 15 g tra noci e mandorle.',
-            items: [{ name: 'Mandorle / Anacardi', qty: 15, unit: 'g', cat: 'Dispensa' }]
+            title: '15 g di Mandorle',
+            recipe: '1. Porziona 15 g di mandorle.',
+            items: [{ name: 'Mandorle sgusciate', qty: 15, unit: 'g', cat: 'Dispensa' }]
           },
           {
             slot: 'Cena',
             kcal: 500,
             title: '50 g di Crostini integrali in tazza di brodo vegetale + 90 g di Scamorza affumicata alla piastra + 150 g di Carote e Porri al vapore',
             recipe: '1. Scalda una tazza di brodo vegetale e servi con 50 g di crostini integrali.\n2. Piastra 90 g di scamorza affumicata e accompagna con 150 g di carote e porri cotti al vapore.',
-            items: [{ name: 'Crostini integrali', qty: 50, unit: 'g', cat: 'Forno' }, { name: 'Scamorza affumicata', qty: 90, unit: 'g', cat: 'Latticini' }, { name: 'Carote', qty: 75, unit: 'g', cat: 'Ortofrutta' }, { name: 'Porri', qty: 75, unit: 'g', cat: 'Ortofrutta' }]
+            items: [
+              { name: 'Crostini integrali', qty: 50, unit: 'g', cat: 'Forno' },
+              { name: 'Scamorza affumicata', qty: 90, unit: 'g', cat: 'Frigo' },
+              { name: 'Carote', qty: 75, unit: 'g', cat: 'Verdura' },
+              { name: 'Porri', qty: 75, unit: 'g', cat: 'Verdura' }
+            ]
           }
         ]
       },
@@ -1312,21 +1440,30 @@
             kcal: 360,
             title: '200 ml di Latte (o bevanda vegetale) + 1 Banana + 20 g di Noci',
             recipe: '1. Versa 200 ml di latte in tazza e accompagna con 1 banana e 20 g di noci sgusciate.',
-            items: [{ name: 'Latte / bevanda vegetale', qty: 200, unit: 'ml', cat: 'Latticini' }, { name: 'Banane', qty: 1, unit: 'pz', cat: 'Ortofrutta' }, { name: 'Noci sgusciate', qty: 20, unit: 'g', cat: 'Dispensa' }]
+            items: [
+              { name: 'Latte / bevanda vegetale', qty: 200, unit: 'ml', cat: 'Frigo' },
+              { name: 'Banane', qty: 1, unit: 'pz', cat: 'Frutta' },
+              { name: 'Noci sgusciate', qty: 20, unit: 'g', cat: 'Dispensa' }
+            ]
           },
           {
             slot: 'Spuntino Mattina',
             kcal: 80,
             title: '1 Mela',
             recipe: '1. Lava 1 mela fresca.',
-            items: [{ name: 'Mele', qty: 1, unit: 'pz', cat: 'Ortofrutta' }]
+            items: [{ name: 'Mele', qty: 1, unit: 'pz', cat: 'Frutta' }]
           },
           {
             slot: 'Pranzo',
             kcal: 495,
             title: '75 g di Pane integrale + 80 g di Fesa di tacchino + 150 g di Zucchine e Carote al forno + 1 tsp Olio EVO',
             recipe: '1. Cuoci 150 g di zucchine e carote a bastoncini in forno a 190°C per 18 minuti con 1 tsp di Olio EVO.\n2. Farcisci 75 g di pane integrale con 80 g di fesa di tacchino.',
-            items: [{ name: 'Pane integrale', qty: 75, unit: 'g', cat: 'Forno' }, { name: 'Fesa di tacchino (affettato)', qty: 80, unit: 'g', cat: 'Proteine' }, { name: 'Zucchine', qty: 75, unit: 'g', cat: 'Ortofrutta' }, { name: 'Carote', qty: 75, unit: 'g', cat: 'Ortofrutta' }]
+            items: [
+              { name: 'Pane integrale', qty: 75, unit: 'g', cat: 'Forno' },
+              { name: 'Fesa di tacchino (affettato)', qty: 80, unit: 'g', cat: 'Proteine' },
+              { name: 'Zucchine', qty: 75, unit: 'g', cat: 'Verdura' },
+              { name: 'Carote', qty: 75, unit: 'g', cat: 'Verdura' }
+            ]
           },
           {
             slot: 'Spuntino Pomeriggio',
@@ -1340,7 +1477,11 @@
             kcal: 515,
             title: '100 g di Mozzarella di Bufala + 50 g di Pane di segale tostato + 150 g di Broccoli o Cavolfiore al vapore + 1 tsp Olio EVO',
             recipe: '1. Cuoci 150 g di broccoli o cavolfiore al vapore per 8-10 minuti e condisci con 1 tsp di Olio EVO.\n2. Servi con 100 g di Mozzarella di Bufala e 50 g di pane di segale tostato.',
-            items: [{ name: 'Mozzarella di Bufala', qty: 100, unit: 'g', cat: 'Latticini' }, { name: 'Pane di segale', qty: 50, unit: 'g', cat: 'Forno' }, { name: 'Broccoli o Cavolfiore', qty: 150, unit: 'g', cat: 'Ortofrutta' }]
+            items: [
+              { name: 'Mozzarella di Bufala', qty: 100, unit: 'g', cat: 'Frigo' },
+              { name: 'Pane di segale', qty: 50, unit: 'g', cat: 'Forno' },
+              { name: 'Broccoli o Cavolfiore', qty: 150, unit: 'g', cat: 'Verdura' }
+            ]
           }
         ],
         'Martedì': [
@@ -1349,35 +1490,50 @@
             kcal: 355,
             title: '200 ml di Latte + 4 fette biscottate integrali + 20 g di Crema di mandorle/nocciole 100%',
             recipe: '1. Spalma 20 g di crema 100% mandorle/nocciole sulle 4 fette biscottate integrali e accompagna con 200 ml di latte.',
-            items: [{ name: 'Latte / bevanda vegetale', qty: 200, unit: 'ml', cat: 'Latticini' }, { name: 'Fette biscottate integrali', qty: 4, unit: 'fette', cat: 'Forno' }, { name: 'Crema 100% mandorle/nocciole', qty: 20, unit: 'g', cat: 'Dispensa' }]
+            items: [
+              { name: 'Latte / bevanda vegetale', qty: 200, unit: 'ml', cat: 'Frigo' },
+              { name: 'Fette biscottate integrali', qty: 4, unit: 'fette', cat: 'Forno' },
+              { name: 'Crema 100% mandorle/nocciole', qty: 20, unit: 'g', cat: 'Dispensa' }
+            ]
           },
           {
             slot: 'Spuntino Mattina',
             kcal: 85,
             title: '1 Pera',
             recipe: '1. Lava 1 pera fresca.',
-            items: [{ name: 'Pere', qty: 1, unit: 'pz', cat: 'Ortofrutta' }]
+            items: [{ name: 'Pere', qty: 1, unit: 'pz', cat: 'Frutta' }]
           },
           {
             slot: 'Pranzo',
             kcal: 495,
             title: 'Couscous (70 g) + 56 g di Tonno al naturale + 150 g di Cetrioli e Carote a bastoncino + 1 tsp Olio EVO',
             recipe: '1. Reidrata 70 g di couscous con acqua calda per 5 minuti e sgrana con 1 tsp di Olio EVO.\n2. Unisci 56 g di tonno al naturale sgocciolato e accompagna con 150 g di cetrioli e carote a bastoncino.',
-            items: [{ name: 'Couscous', qty: 70, unit: 'g', cat: 'Forno' }, { name: 'Tonno al naturale', qty: 56, unit: 'g', cat: 'Proteine' }, { name: 'Cetrioli', qty: 75, unit: 'g', cat: 'Ortofrutta' }, { name: 'Carote', qty: 75, unit: 'g', cat: 'Ortofrutta' }]
+            items: [
+              { name: 'Couscous', qty: 70, unit: 'g', cat: 'Forno' },
+              { name: 'Tonno al naturale (sgocciolato)', qty: 56, unit: 'g', cat: 'Dispensa' },
+              { name: 'Cetrioli', qty: 75, unit: 'g', cat: 'Verdura' },
+              { name: 'Carote', qty: 75, unit: 'g', cat: 'Verdura' }
+            ]
           },
           {
             slot: 'Spuntino Pomeriggio',
             kcal: 60,
             title: '10 g di Mandorle',
             recipe: '1. Porziona 10 g di mandorle naturali.',
-            items: [{ name: 'Mandorle / Anacardi', qty: 10, unit: 'g', cat: 'Dispensa' }]
+            items: [{ name: 'Mandorle sgusciate', qty: 10, unit: 'g', cat: 'Dispensa' }]
           },
           {
             slot: 'Cena',
             kcal: 510,
             title: '1 Piadina integrale (50 g) con 70 g di Prosciutto cotto magro e 40 g di Scamorza affumicata fusa + 150 g di Porri e Carote al vapore + 1 tsp Olio EVO',
             recipe: '1. Cuoci 150 g di porri e carote al vapore per 10 minuti e condisci con 1 tsp di Olio EVO.\n2. Scalda la piadina integrale da 50 g in padella, farcisci con 70 g di prosciutto cotto magro e 40 g di scamorza affumicata lasciandola fondere.',
-            items: [{ name: 'Piadine integrali', qty: 1, unit: 'pz', cat: 'Forno' }, { name: 'Prosciutto cotto magro', qty: 70, unit: 'g', cat: 'Proteine' }, { name: 'Scamorza affumicata', qty: 40, unit: 'g', cat: 'Latticini' }, { name: 'Porri', qty: 75, unit: 'g', cat: 'Ortofrutta' }, { name: 'Carote', qty: 75, unit: 'g', cat: 'Ortofrutta' }]
+            items: [
+              { name: 'Piadine integrali', qty: 1, unit: 'pz', cat: 'Forno' },
+              { name: 'Prosciutto cotto magro', qty: 70, unit: 'g', cat: 'Proteine' },
+              { name: 'Scamorza affumicata', qty: 40, unit: 'g', cat: 'Frigo' },
+              { name: 'Porri', qty: 75, unit: 'g', cat: 'Verdura' },
+              { name: 'Carote', qty: 75, unit: 'g', cat: 'Verdura' }
+            ]
           }
         ],
         'Mercoledì': [
@@ -1386,21 +1542,30 @@
             kcal: 410,
             title: 'Porridge: 50 g di Fiocchi d\'avena cotti in 200 ml di Latte + 100 g di Frutti di bosco/Cachi + 15 g di Mandorle',
             recipe: '1. Cuoci 50 g di fiocchi d\'avena in 200 ml di latte per 4-5 minuti e completa con 100 g di frutti di bosco/cachi e 15 g di mandorle.',
-            items: [{ name: 'Fiocchi d\'avena', qty: 50, unit: 'g', cat: 'Forno' }, { name: 'Latte / bevanda vegetale', qty: 200, unit: 'ml', cat: 'Latticini' }, { name: 'Frutti di bosco / Cachi', qty: 100, unit: 'g', cat: 'Ortofrutta' }, { name: 'Mandorle / Anacardi', qty: 15, unit: 'g', cat: 'Dispensa' }]
+            items: [
+              { name: 'Fiocchi d\'avena', qty: 50, unit: 'g', cat: 'Forno' },
+              { name: 'Latte / bevanda vegetale', qty: 200, unit: 'ml', cat: 'Frigo' },
+              { name: 'Frutti di bosco / Cachi', qty: 100, unit: 'g', cat: 'Frutta' },
+              { name: 'Mandorle sgusciate', qty: 15, unit: 'g', cat: 'Dispensa' }
+            ]
           },
           {
             slot: 'Spuntino Mattina',
             kcal: 80,
             title: '1 Mela',
             recipe: '1. Consuma 1 mela fresca.',
-            items: [{ name: 'Mele', qty: 1, unit: 'pz', cat: 'Ortofrutta' }]
+            items: [{ name: 'Mele', qty: 1, unit: 'pz', cat: 'Frutta' }]
           },
           {
             slot: 'Pranzo',
             kcal: 510,
             title: 'Patate (200 g) + 150 g di Petto di pollo ai ferri + 150 g di Cavolo cappuccio stufato + 1 tsp Olio EVO',
             recipe: '1. Cuoci 200 g di patate a cubetti al forno o lesse.\n2. Stufa in padella 150 g di cavolo cappuccio tagliato fine con un goccio d\'acqua e 1 tsp di Olio EVO.\n3. Cuoci 150 g di petto di pollo alla piastra con erbe aromatiche.',
-            items: [{ name: 'Patate', qty: 200, unit: 'g', cat: 'Ortofrutta' }, { name: 'Petto di pollo (fresco)', qty: 150, unit: 'g', cat: 'Proteine' }, { name: 'Cavolo cappuccio', qty: 150, unit: 'g', cat: 'Ortofrutta' }]
+            items: [
+              { name: 'Patate', qty: 200, unit: 'g', cat: 'Verdura' },
+              { name: 'Petto di pollo (fresco)', qty: 150, unit: 'g', cat: 'Proteine' },
+              { name: 'Cavolo cappuccio', qty: 150, unit: 'g', cat: 'Verdura' }
+            ]
           },
           {
             slot: 'Spuntino Pomeriggio',
@@ -1414,7 +1579,12 @@
             kcal: 425,
             title: '40 g di Tonno + 100 g di Mais scaldate con 25 g di Pane + 150 g di Spinaci o Bietole al vapore/padella',
             recipe: '1. Salta 150 g di spinaci o bietole in padella e scalda 100 g di mais sgocciolato.\n2. Servi con 40 g di tonno al naturale e 25 g di pane tostato.',
-            items: [{ name: 'Tonno al naturale', qty: 40, unit: 'g', cat: 'Proteine' }, { name: 'Mais in scatola', qty: 100, unit: 'g', cat: 'Dispensa' }, { name: 'Pane integrale', qty: 25, unit: 'g', cat: 'Forno' }, { name: 'Spinaci o Bietole', qty: 150, unit: 'g', cat: 'Ortofrutta' }]
+            items: [
+              { name: 'Tonno al naturale (sgocciolato)', qty: 40, unit: 'g', cat: 'Dispensa' },
+              { name: 'Mais dolce (sgocciolato)', qty: 100, unit: 'g', cat: 'Dispensa' },
+              { name: 'Pane integrale', qty: 25, unit: 'g', cat: 'Forno' },
+              { name: 'Spinaci o Bietole', qty: 150, unit: 'g', cat: 'Verdura' }
+            ]
           }
         ],
         'Giovedì': [
@@ -1423,21 +1593,30 @@
             kcal: 365,
             title: '200 ml di Latte caldo + 40 g di Muesli integrale + 1 Pera a cubetti scaldata con cannella',
             recipe: '1. Scalda 1 pera a cubetti con cannella e servila con 200 ml di latte caldo e 40 g di muesli integrale.',
-            items: [{ name: 'Latte / bevanda vegetale', qty: 200, unit: 'ml', cat: 'Latticini' }, { name: 'Muesli integrale', qty: 40, unit: 'g', cat: 'Forno' }, { name: 'Pere', qty: 1, unit: 'pz', cat: 'Ortofrutta' }]
+            items: [
+              { name: 'Latte / bevanda vegetale', qty: 200, unit: 'ml', cat: 'Frigo' },
+              { name: 'Muesli integrale', qty: 40, unit: 'g', cat: 'Forno' },
+              { name: 'Pere', qty: 1, unit: 'pz', cat: 'Frutta' }
+            ]
           },
           {
             slot: 'Spuntino Mattina',
             kcal: 80,
             title: '1 Mela',
             recipe: '1. Consuma 1 mela fresca.',
-            items: [{ name: 'Mele', qty: 1, unit: 'pz', cat: 'Ortofrutta' }]
+            items: [{ name: 'Mele', qty: 1, unit: 'pz', cat: 'Frutta' }]
           },
           {
             slot: 'Pranzo',
             kcal: 525,
             title: 'Riso basmati (70 g) con 130 g di Petto di pollo a bocconcini ripassato con 150 g di Porri e Zucchine + 1 tsp Olio EVO',
             recipe: '1. Cuoci 70 g di riso basmati.\n2. Rosola 130 g di petto di pollo a bocconcini in padella con 1 tsp di Olio EVO, poi aggiungi 150 g di porri e zucchine a rondelle e porta a cottura.',
-            items: [{ name: 'Riso basmati / integrale', qty: 70, unit: 'g', cat: 'Forno' }, { name: 'Petto di pollo (fresco)', qty: 130, unit: 'g', cat: 'Proteine' }, { name: 'Porri', qty: 75, unit: 'g', cat: 'Ortofrutta' }, { name: 'Zucchine', qty: 75, unit: 'g', cat: 'Ortofrutta' }]
+            items: [
+              { name: 'Riso basmati / integrale', qty: 70, unit: 'g', cat: 'Forno' },
+              { name: 'Petto di pollo (fresco)', qty: 130, unit: 'g', cat: 'Proteine' },
+              { name: 'Porri', qty: 75, unit: 'g', cat: 'Verdura' },
+              { name: 'Zucchine', qty: 75, unit: 'g', cat: 'Verdura' }
+            ]
           },
           {
             slot: 'Spuntino Pomeriggio',
@@ -1451,7 +1630,11 @@
             kcal: 495,
             title: 'Minestrone autunnale caldo (300 g verdure) + 45 g di Crostini integrali + 50 g di Scamorza affumicata a cubetti fusa',
             recipe: '1. Cuoci 300 g di mix verdure per minestrone per 20-25 minuti.\n2. Versa nel piatto caldo, aggiungi 50 g di scamorza affumicata a cubetti lasciandola fondere e servi con 45 g di crostini integrali.',
-            items: [{ name: 'Mix verdure per minestrone', qty: 300, unit: 'g', cat: 'Ortofrutta' }, { name: 'Crostini integrali', qty: 45, unit: 'g', cat: 'Forno' }, { name: 'Scamorza affumicata', qty: 50, unit: 'g', cat: 'Latticini' }]
+            items: [
+              { name: 'Mix verdure per minestrone', qty: 300, unit: 'g', cat: 'Verdura' },
+              { name: 'Crostini integrali', qty: 45, unit: 'g', cat: 'Forno' },
+              { name: 'Scamorza affumicata', qty: 50, unit: 'g', cat: 'Frigo' }
+            ]
           }
         ],
         'Venerdì': [
@@ -1460,21 +1643,29 @@
             kcal: 365,
             title: '200 ml di Latte + 40 g di Biscotti integrali + 1 Pera',
             recipe: '1. Accompagna 40 g di biscotti integrali con 200 ml di latte e 1 pera.',
-            items: [{ name: 'Latte / bevanda vegetale', qty: 200, unit: 'ml', cat: 'Latticini' }, { name: 'Biscotti integrali', qty: 40, unit: 'g', cat: 'Forno' }, { name: 'Pere', qty: 1, unit: 'pz', cat: 'Ortofrutta' }]
+            items: [
+              { name: 'Latte / bevanda vegetale', qty: 200, unit: 'ml', cat: 'Frigo' },
+              { name: 'Biscotti integrali', qty: 40, unit: 'g', cat: 'Forno' },
+              { name: 'Pere', qty: 1, unit: 'pz', cat: 'Frutta' }
+            ]
           },
           {
             slot: 'Spuntino Mattina',
             kcal: 105,
             title: '1 Banana',
             recipe: '1. Consuma 1 banana fresca.',
-            items: [{ name: 'Banane', qty: 1, unit: 'pz', cat: 'Ortofrutta' }]
+            items: [{ name: 'Banane', qty: 1, unit: 'pz', cat: 'Frutta' }]
           },
           {
             slot: 'Pranzo',
             kcal: 495,
             title: 'Couscous (70 g) + 56 g di Tonno al naturale + 150 g di Spinaci o Bietole stufate + 1 tsp Olio EVO',
             recipe: '1. Reidrata 70 g di couscous con acqua calda e sgrana con 1 tsp di Olio EVO.\n2. Stufa in padella 150 g di spinaci o bietole e servi con 56 g di tonno al naturale.',
-            items: [{ name: 'Couscous', qty: 70, unit: 'g', cat: 'Forno' }, { name: 'Tonno al naturale', qty: 56, unit: 'g', cat: 'Proteine' }, { name: 'Spinaci o Bietole', qty: 150, unit: 'g', cat: 'Ortofrutta' }]
+            items: [
+              { name: 'Couscous', qty: 70, unit: 'g', cat: 'Forno' },
+              { name: 'Tonno al naturale (sgocciolato)', qty: 56, unit: 'g', cat: 'Dispensa' },
+              { name: 'Spinaci o Bietole', qty: 150, unit: 'g', cat: 'Verdura' }
+            ]
           },
           {
             slot: 'Spuntino Pomeriggio',
@@ -1488,7 +1679,11 @@
             kcal: 515,
             title: '100 g di Mozzarella di Bufala + 150 g di Broccoli o Cavolfiore al vapore + 50 g di Pane integrale tostato + 1 tsp Olio EVO',
             recipe: '1. Cuoci 150 g di broccoli o cavolfiore al vapore per 8-10 minuti e condisci con 1 tsp di Olio EVO.\n2. Servi con 100 g di Mozzarella di Bufala e 50 g di pane integrale tostato.',
-            items: [{ name: 'Mozzarella di Bufala', qty: 100, unit: 'g', cat: 'Latticini' }, { name: 'Broccoli o Cavolfiore', qty: 150, unit: 'g', cat: 'Ortofrutta' }, { name: 'Pane integrale', qty: 50, unit: 'g', cat: 'Forno' }]
+            items: [
+              { name: 'Mozzarella di Bufala', qty: 100, unit: 'g', cat: 'Frigo' },
+              { name: 'Broccoli o Cavolfiore', qty: 150, unit: 'g', cat: 'Verdura' },
+              { name: 'Pane integrale', qty: 50, unit: 'g', cat: 'Forno' }
+            ]
           }
         ],
         'Sabato': [
@@ -1497,21 +1692,31 @@
             kcal: 430,
             title: 'Pancake (100 g albume + 50 g farina d\'avena) con 15 g di Crema di mandorle/nocciole 100% + 1 Banana',
             recipe: '1. Mescola 100 g di albume e 50 g di farina d\'avena, cuoci in padella antiaderente e farcisci con 15 g di crema 100% frutta secca e 1 banana.',
-            items: [{ name: 'Albume d\'uovo', qty: 100, unit: 'ml', cat: 'Latticini' }, { name: 'Farina d\'avena', qty: 50, unit: 'g', cat: 'Forno' }, { name: 'Crema 100% mandorle/nocciole', qty: 15, unit: 'g', cat: 'Dispensa' }, { name: 'Banane', qty: 1, unit: 'pz', cat: 'Ortofrutta' }]
+            items: [
+              { name: 'Albume d\'uovo', qty: 100, unit: 'ml', cat: 'Frigo' },
+              { name: 'Farina d\'avena', qty: 50, unit: 'g', cat: 'Forno' },
+              { name: 'Crema 100% mandorle/nocciole', qty: 15, unit: 'g', cat: 'Dispensa' },
+              { name: 'Banane', qty: 1, unit: 'pz', cat: 'Frutta' }
+            ]
           },
           {
             slot: 'Spuntino Mattina',
             kcal: 85,
             title: '1 Pera',
             recipe: '1. Consuma 1 pera fresca.',
-            items: [{ name: 'Pere', qty: 1, unit: 'pz', cat: 'Ortofrutta' }]
+            items: [{ name: 'Pere', qty: 1, unit: 'pz', cat: 'Frutta' }]
           },
           {
             slot: 'Pranzo',
             kcal: 495,
             title: '1 Piadina integrale (50 g) con 150 g di Petto di tacchino piastrato + 150 g di Zucchine e Melanzane al forno/piastra + 1 tsp Olio EVO',
             recipe: '1. Griglia 150 g di petto di tacchino a fettine e 150 g di zucchine e melanzane con 1 tsp di Olio EVO.\n2. Scalda la piadina integrale da 50 g e farcisci.',
-            items: [{ name: 'Piadine integrali', qty: 1, unit: 'pz', cat: 'Forno' }, { name: 'Petto di tacchino (fresco)', qty: 150, unit: 'g', cat: 'Proteine' }, { name: 'Zucchine', qty: 75, unit: 'g', cat: 'Ortofrutta' }, { name: 'Melanzane', qty: 75, unit: 'g', cat: 'Ortofrutta' }]
+            items: [
+              { name: 'Piadine integrali', qty: 1, unit: 'pz', cat: 'Forno' },
+              { name: 'Petto di tacchino (fresco)', qty: 150, unit: 'g', cat: 'Proteine' },
+              { name: 'Zucchine', qty: 75, unit: 'g', cat: 'Verdura' },
+              { name: 'Melanzane', qty: 75, unit: 'g', cat: 'Verdura' }
+            ]
           },
           {
             slot: 'Spuntino Pomeriggio',
@@ -1525,7 +1730,12 @@
             kcal: 510,
             title: '1 Hamburger di carne magra (150 g) + 45 g di Pane integrale tostato + 150 g di Finocchi crudi e Carote',
             recipe: '1. Cuoci 150 g di hamburger di carne magra alla piastra per 4-5 minuti per lato.\n2. Tosta 45 g di pane integrale e accompagna con 150 g di finocchi crudi e carote.',
-            items: [{ name: 'Hamburger di carne magra', qty: 150, unit: 'g', cat: 'Proteine' }, { name: 'Pane integrale', qty: 45, unit: 'g', cat: 'Forno' }, { name: 'Finocchi freschi', qty: 100, unit: 'g', cat: 'Ortofrutta' }, { name: 'Carote', qty: 50, unit: 'g', cat: 'Ortofrutta' }]
+            items: [
+              { name: 'Hamburger di carne magra', qty: 150, unit: 'g', cat: 'Proteine' },
+              { name: 'Pane integrale', qty: 45, unit: 'g', cat: 'Forno' },
+              { name: 'Finocchi freschi', qty: 100, unit: 'g', cat: 'Verdura' },
+              { name: 'Carote', qty: 50, unit: 'g', cat: 'Verdura' }
+            ]
           }
         ],
         'Domenica': [
@@ -1534,35 +1744,49 @@
             kcal: 345,
             title: '200 ml di Latte + 35 g di Muesli integrale + 1 Mela a fettine',
             recipe: '1. Versa 200 ml di latte con 35 g di muesli integrale e 1 mela a fettine.',
-            items: [{ name: 'Latte / bevanda vegetale', qty: 200, unit: 'ml', cat: 'Latticini' }, { name: 'Muesli integrale', qty: 35, unit: 'g', cat: 'Forno' }, { name: 'Mele', qty: 1, unit: 'pz', cat: 'Ortofrutta' }]
+            items: [
+              { name: 'Latte / bevanda vegetale', qty: 200, unit: 'ml', cat: 'Frigo' },
+              { name: 'Muesli integrale', qty: 35, unit: 'g', cat: 'Forno' },
+              { name: 'Mele', qty: 1, unit: 'pz', cat: 'Frutta' }
+            ]
           },
           {
             slot: 'Spuntino Mattina',
             kcal: 85,
             title: '1 Pera',
             recipe: '1. Consuma 1 pera fresca.',
-            items: [{ name: 'Pere', qty: 1, unit: 'pz', cat: 'Ortofrutta' }]
+            items: [{ name: 'Pere', qty: 1, unit: 'pz', cat: 'Frutta' }]
           },
           {
             slot: 'Pranzo',
             kcal: 520,
             title: '70 g di Pasta integrale con 100 g di Ragù magro di carne fatto in casa + 150 g di Spinaci o Cavolo cappuccio ripassati + 1 tsp Olio EVO',
             recipe: '1. Lessa 70 g di pasta integrale e condisci con 100 g di ragù magro caldo.\n2. Ripassa in padella 150 g di spinaci o cavolo cappuccio con 1 tsp di Olio EVO.',
-            items: [{ name: 'Pasta integrale', qty: 70, unit: 'g', cat: 'Forno' }, { name: 'Ragù magro di carne', qty: 100, unit: 'g', cat: 'Proteine' }, { name: 'Spinaci o Bietole', qty: 75, unit: 'g', cat: 'Ortofrutta' }, { name: 'Cavolo cappuccio', qty: 75, unit: 'g', cat: 'Ortofrutta' }]
+            items: [
+              { name: 'Pasta integrale', qty: 70, unit: 'g', cat: 'Forno' },
+              { name: 'Ragù magro di carne', qty: 100, unit: 'g', cat: 'Proteine' },
+              { name: 'Spinaci o Bietole', qty: 75, unit: 'g', cat: 'Verdura' },
+              { name: 'Cavolo cappuccio', qty: 75, unit: 'g', cat: 'Verdura' }
+            ]
           },
           {
             slot: 'Spuntino Pomeriggio',
             kcal: 95,
-            title: '15 g di Noci/Mandorle',
-            recipe: '1. Porziona 15 g tra noci e mandorle.',
-            items: [{ name: 'Mandorle / Anacardi', qty: 15, unit: 'g', cat: 'Dispensa' }]
+            title: '15 g di Mandorle',
+            recipe: '1. Porziona 15 g di mandorle.',
+            items: [{ name: 'Mandorle sgusciate', qty: 15, unit: 'g', cat: 'Dispensa' }]
           },
           {
             slot: 'Cena',
             kcal: 470,
             title: '50 g di Crostini integrali + 56 g di Tonno al naturale scaldato + 150 g di Carote e Porri al vapore',
             recipe: '1. Cuoci 150 g di carote e porri al vapore.\n2. Servi con 56 g di tonno al naturale tiepido e 50 g di crostini integrali.',
-            items: [{ name: 'Crostini integrali', qty: 50, unit: 'g', cat: 'Forno' }, { name: 'Tonno al naturale', qty: 56, unit: 'g', cat: 'Proteine' }, { name: 'Carote', qty: 75, unit: 'g', cat: 'Ortofrutta' }, { name: 'Porri', qty: 75, unit: 'g', cat: 'Ortofrutta' }]
+            items: [
+              { name: 'Crostini integrali', qty: 50, unit: 'g', cat: 'Forno' },
+              { name: 'Tonno al naturale (sgocciolato)', qty: 56, unit: 'g', cat: 'Dispensa' },
+              { name: 'Carote', qty: 75, unit: 'g', cat: 'Verdura' },
+              { name: 'Porri', qty: 75, unit: 'g', cat: 'Verdura' }
+            ]
           }
         ]
       }
@@ -1574,37 +1798,66 @@
         title: '70 g di Riso basmati + 150 g di Ceci in scatola + 150 g di Zucchine e Carote saltate + 1 tsp Olio EVO',
         kcal: 510,
         recipe: '1. Salta 150 g di zucchine e carote a cubetti con 150 g di ceci scolati e 1 tsp di Olio EVO.\n2. Unisci 70 g di riso basmati lessato e insaporisci con salsa di soia o rosmarino.',
-        items: [{ name: 'Riso basmati / integrale', qty: 70, unit: 'g', cat: 'Forno' }, { name: 'Ceci in scatola', qty: 150, unit: 'g', cat: 'Dispensa' }, { name: 'Zucchine', qty: 75, unit: 'g', cat: 'Ortofrutta' }, { name: 'Carote', qty: 75, unit: 'g', cat: 'Ortofrutta' }]
+        items: [
+          { name: 'Riso basmati / integrale', qty: 70, unit: 'g', cat: 'Forno' },
+          { name: 'Ceci (scolati)', qty: 150, unit: 'g', cat: 'Dispensa' },
+          { name: 'Zucchine', qty: 75, unit: 'g', cat: 'Verdura' },
+          { name: 'Carote', qty: 75, unit: 'g', cat: 'Verdura' }
+        ]
       },
       {
         title: '70 g di Pasta integrale + 100 g di Piselli + 80 g di Ricotta fresca + 150 g di Spinaci + 1 tsp Olio EVO',
         kcal: 505,
         recipe: '1. Cuoci 70 g di pasta integrale insieme a 100 g di piselli e 150 g di spinaci negli ultimi minuti.\n2. Manteca fuori dal fuoco con 80 g di ricotta fresca e 1 tsp di Olio EVO.',
-        items: [{ name: 'Pasta integrale', qty: 70, unit: 'g', cat: 'Forno' }, { name: 'Piselli in scatola', qty: 100, unit: 'g', cat: 'Dispensa' }, { name: 'Ricotta fresca', qty: 80, unit: 'g', cat: 'Latticini' }, { name: 'Spinaci o Bietole', qty: 150, unit: 'g', cat: 'Ortofrutta' }]
+        items: [
+          { name: 'Pasta integrale', qty: 70, unit: 'g', cat: 'Forno' },
+          { name: 'Piselli (scolati)', qty: 100, unit: 'g', cat: 'Dispensa' },
+          { name: 'Ricotta fresca', qty: 80, unit: 'g', cat: 'Frigo' },
+          { name: 'Spinaci o Bietole', qty: 150, unit: 'g', cat: 'Verdura' }
+        ]
       },
       {
         title: '1 Piadina integrale (50 g) + 100 g di Albume strapazzato + 40 g di Scamorza + 150 g di Cavolo cappuccio + 1 tsp Olio EVO',
         kcal: 495,
         recipe: '1. Strapazza 100 g di albume in padella antiaderente con 40 g di scamorza a cubetti.\n2. Farcisci la piadina integrale da 50 g e accompagna con 150 g di cavolo cappuccio.',
-        items: [{ name: 'Piadine integrali', qty: 1, unit: 'pz', cat: 'Forno' }, { name: 'Albume d\'uovo', qty: 100, unit: 'ml', cat: 'Latticini' }, { name: 'Scamorza affumicata', qty: 40, unit: 'g', cat: 'Latticini' }, { name: 'Cavolo cappuccio', qty: 150, unit: 'g', cat: 'Ortofrutta' }]
+        items: [
+          { name: 'Piadine integrali', qty: 1, unit: 'pz', cat: 'Forno' },
+          { name: 'Albume d\'uovo', qty: 100, unit: 'ml', cat: 'Frigo' },
+          { name: 'Scamorza affumicata', qty: 40, unit: 'g', cat: 'Frigo' },
+          { name: 'Cavolo cappuccio', qty: 150, unit: 'g', cat: 'Verdura' }
+        ]
       },
       {
         title: '70 g di Couscous + 130 g di Petto di pollo a straccetti + 150 g di Melanzane e Zucchine + 1 tsp Olio EVO',
         kcal: 515,
         recipe: '1. Reidrata 70 g di couscous.\n2. Cuoci in padella 130 g di straccetti di pollo con 150 g di melanzane e zucchine a dadini e 1 tsp di Olio EVO.',
-        items: [{ name: 'Couscous', qty: 70, unit: 'g', cat: 'Forno' }, { name: 'Petto di pollo (fresco)', qty: 130, unit: 'g', cat: 'Proteine' }, { name: 'Melanzane', qty: 75, unit: 'g', cat: 'Ortofrutta' }, { name: 'Zucchine', qty: 75, unit: 'g', cat: 'Ortofrutta' }]
+        items: [
+          { name: 'Couscous', qty: 70, unit: 'g', cat: 'Forno' },
+          { name: 'Petto di pollo (fresco)', qty: 130, unit: 'g', cat: 'Proteine' },
+          { name: 'Melanzane', qty: 75, unit: 'g', cat: 'Verdura' },
+          { name: 'Zucchine', qty: 75, unit: 'g', cat: 'Verdura' }
+        ]
       },
       {
         title: '200 g di Patate lesse + 112 g di Tonno al naturale + 150 g di Finocchi e Carote + 1 tsp Olio EVO',
         kcal: 485,
         recipe: '1. Lessa 200 g di patate a cubetti, lascia intiepidire e unisci 112 g di tonno al naturale sgocciolato.\n2. Servi con 150 g di finocchi crudi e carote conditi con 1 tsp di Olio EVO e limone.',
-        items: [{ name: 'Patate', qty: 200, unit: 'g', cat: 'Ortofrutta' }, { name: 'Tonno al naturale', qty: 112, unit: 'g', cat: 'Proteine' }, { name: 'Finocchi freschi', qty: 100, unit: 'g', cat: 'Ortofrutta' }, { name: 'Carote', qty: 50, unit: 'g', cat: 'Ortofrutta' }]
+        items: [
+          { name: 'Patate', qty: 200, unit: 'g', cat: 'Verdura' },
+          { name: 'Tonno al naturale (sgocciolato)', qty: 112, unit: 'g', cat: 'Dispensa' },
+          { name: 'Finocchi freschi', qty: 100, unit: 'g', cat: 'Verdura' },
+          { name: 'Carote', qty: 50, unit: 'g', cat: 'Verdura' }
+        ]
       },
       {
         title: '50 g di Pane di segale tostato + 130 g di Fagioli cannellini ripassati + 150 g di Broccoli al vapore + 1 tsp Olio EVO',
         kcal: 470,
         recipe: '1. Ripassa 130 g di fagioli cannellini in padella con rosmarino e 1 tsp di Olio EVO.\n2. Servi su 50 g di pane di segale tostato con 150 g di broccoli al vapore.',
-        items: [{ name: 'Pane di segale', qty: 50, unit: 'g', cat: 'Forno' }, { name: 'Fagioli cannellini', qty: 130, unit: 'g', cat: 'Dispensa' }, { name: 'Broccoli o Cavolfiore', qty: 150, unit: 'g', cat: 'Ortofrutta' }]
+        items: [
+          { name: 'Pane di segale', qty: 50, unit: 'g', cat: 'Forno' },
+          { name: 'Fagioli cannellini (scolati)', qty: 130, unit: 'g', cat: 'Dispensa' },
+          { name: 'Broccoli o Cavolfiore', qty: 150, unit: 'g', cat: 'Verdura' }
+        ]
       }
     ];
 
@@ -1639,7 +1892,7 @@
     /* ==========================================================================
        4. STATO APPLICAZIONE & PERSISTENZA
     ========================================================================== */
-    const STORAGE_KEY = 'nutrifit_flow_state_v6';
+    const STORAGE_KEY = 'nutrifit_flow_state_v7';
 
     let appState = {
       dietMode: 'veg',
@@ -1696,8 +1949,8 @@
     function loadLocalState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY)
-          || localStorage.getItem('nutrifit_flow_state_v5')
-          || localStorage.getItem('nutrifit_flow_state_v4');
+          || localStorage.getItem('nutrifit_flow_state_v6')
+          || localStorage.getItem('nutrifit_flow_state_v5');
         if (raw) {
           const parsed = JSON.parse(raw);
           appState = Object.assign({}, appState, parsed);
@@ -1782,7 +2035,6 @@
 
       swipeArea.addEventListener('touchstart', (e) => {
         if (e.touches.length !== 1) return;
-        // Ignora se un modal è aperto o se si tocca un campo input/select/textarea/svg
         const hasOpenModal = Array.from(document.querySelectorAll('.modal-backdrop')).some(m => m.classList.contains('open'));
         const tag = (e.target && e.target.tagName) ? e.target.tagName.toUpperCase() : '';
         isIgnoredTarget = hasOpenModal || ['INPUT', 'TEXTAREA', 'SELECT', 'OPTION'].includes(tag);
@@ -1799,14 +2051,11 @@
         const deltaY = e.changedTouches[0].clientY - touchStartY;
         const elapsed = Date.now() - touchStartTime;
 
-        // Swipe orizzontale rapido e netto (almeno 58px orizzontali e prevalente rispetto allo scroll verticale)
         if (elapsed <= 650 && Math.abs(deltaX) >= 58 && Math.abs(deltaX) > Math.abs(deltaY) * 1.45) {
           const currentIndex = TABS_ORDER.indexOf(currentTabName);
           if (deltaX < 0 && currentIndex < TABS_ORDER.length - 1) {
-            // Swipe verso sinistra -> Tab successiva
             switchTab(TABS_ORDER[currentIndex + 1], 'left');
           } else if (deltaX > 0 && currentIndex > 0) {
-            // Swipe verso destra -> Tab precedente
             switchTab(TABS_ORDER[currentIndex - 1], 'right');
           }
         }
@@ -1936,7 +2185,7 @@
     }
 
     /* ==========================================================================
-       7. LISTA DELLA SPESA MULTI-GIORNO (SENZA ALCUN TETTO SU FRUTTA/VERDURA)
+       7. LISTA DELLA SPESA LOGICA PER CORSIE & UNITÀ D'ACQUISTO REALI
     ========================================================================== */
     function setShopPlanScope(scope) {
       const avail = getAvailablePlanModes();
@@ -1976,7 +2225,7 @@
       inp.value = '';
       saveState(true);
       renderShoppingView();
-      showToast('Aggiunto alla spesa');
+      showToast('Extra aggiunto alla spesa');
     }
 
     function toggleShopCheck(key) {
@@ -1990,7 +2239,78 @@
       appState.customShopItems = [];
       saveState(true);
       renderShoppingView();
-      showToast('Spunte azzerate');
+      showToast('Spunte ed extra azzerati');
+    }
+
+    /* Normalizza eventuali vecchie categorie o nomi legacy in reparti logici */
+    function mapToSupermarketAisle(item) {
+      const n = (item.name || '').toLowerCase();
+      const rawCat = item.cat || 'Dispensa';
+
+      if (rawCat === 'Ortofrutta') {
+        if (n.includes('banan') || n.includes('mel') || n.includes('per') || n.includes('frutti di bosco') || n.includes('cach')) {
+          return 'Frutta';
+        }
+        return 'Verdura';
+      }
+      if (rawCat === 'Latticini') return 'Frigo';
+      if (n.includes('tonno') || n.includes('fagiol') || n.includes('ceci') || n.includes('pisell') || n.includes('mais')) {
+        return 'Dispensa';
+      }
+      if (['Verdura', 'Frutta', 'Proteine', 'Frigo', 'Forno', 'Dispensa'].includes(rawCat)) {
+        return rawCat;
+      }
+      return 'Dispensa';
+    }
+
+    /* Formatta quantità + stima confezioni/peso reale per il supermercato */
+    function formatSupermarketPurchase(item) {
+      const n = (item.name || '').toLowerCase();
+      const q = Number(item.qty) || 0;
+      const u = item.unit || 'g';
+
+      let mainQty = q + ' ' + u;
+      let packHint = '';
+
+      if (u === 'ml') {
+        mainQty = q >= 1000 ? (q / 1000).toFixed(2).replace(/\.?0+$/, '') + ' L' : q + ' ml';
+        if (n.includes('latte')) {
+          const cartons = Math.ceil(q / 1000);
+          packHint = cartons === 1 ? '~1 cartone da 1 L' : `~${cartons} cartoni da 1 L`;
+        } else if (n.includes('albume')) {
+          const bottles = Math.ceil(q / 500);
+          packHint = bottles === 1 ? '1 bottiglia da 500 ml' : `${bottles} bottiglie da 500 ml`;
+        }
+      } else if (u === 'g') {
+        mainQty = q >= 1000 ? (q / 1000).toFixed(2).replace(/\.?0+$/, '') + ' kg' : q + ' g';
+
+        if (n.includes('tonno')) {
+          const cans = Math.max(1, Math.round(q / 56));
+          packHint = cans === 1 ? '1 scatoletta (56 g sgocc.)' : `~${cans} scatolette da 56 g`;
+        } else if (n.includes('fagiol') || n.includes('ceci')) {
+          const cans = Math.max(1, Math.ceil(q / 240));
+          packHint = cans === 1 ? '1 lattina (240 g sgocc.)' : `~${cans} lattine da 240 g`;
+        } else if (n.includes('pisell') || n.includes('mais')) {
+          const cans = Math.max(1, Math.ceil(q / 140));
+          packHint = cans === 1 ? '1 lattina piccola' : `~${cans} lattine piccole`;
+        } else if (n.includes('mozzarella')) {
+          const packs = Math.max(1, Math.round(q / 100));
+          packHint = packs === 1 ? '1 panetto da 100 g' : `${packs} panetti da 100 g`;
+        }
+      } else if (u === 'pz') {
+        if (n.includes('banan')) {
+          packHint = `~${(q * 0.15).toFixed(2).replace(/\.?0+$/, '')} kg (1 casco)`;
+        } else if (n.includes('mel')) {
+          packHint = `~${(q * 0.18).toFixed(2).replace(/\.?0+$/, '')} kg`;
+        } else if (n.includes('per')) {
+          packHint = `~${(q * 0.17).toFixed(2).replace(/\.?0+$/, '')} kg`;
+        } else if (n.includes('piadin')) {
+          const packs = Math.ceil(q / 3);
+          packHint = packs === 1 ? '1 conf. da 3-4 pz' : `${packs} conf. da 3-4 pz`;
+        }
+      }
+
+      return { mainQty, packHint };
     }
 
     function renderShoppingView() {
@@ -2037,9 +2357,10 @@
           const meals = (appState.dietPlan[mode] && appState.dietPlan[mode][day]) || [];
           meals.forEach(meal => {
             (meal.items || []).forEach(it => {
+              const aisle = mapToSupermarketAisle(it);
               const key = it.name;
               if (!aggregated[key]) {
-                aggregated[key] = { name: it.name, qty: 0, unit: it.unit, cat: it.cat || 'Dispensa' };
+                aggregated[key] = { name: it.name, qty: 0, unit: it.unit, cat: aisle };
               }
               aggregated[key].qty += Number(it.qty) || 0;
             });
@@ -2047,43 +2368,66 @@
         });
       });
 
-      const categoriesOrder = ['Ortofrutta', 'Latticini', 'Proteine', 'Forno', 'Dispensa'];
+      const allAggregatedItems = Object.values(aggregated);
+      const totalCount = allAggregatedItems.length + appState.customShopItems.length;
+      let checkedCount = 0;
+
+      allAggregatedItems.forEach(item => {
+        const cKey = 'item_' + appState.shopPlanScope + '_' + item.name;
+        if (appState.shopChecked[cKey]) checkedCount++;
+      });
+      appState.customShopItems.forEach(c => {
+        if (appState.shopChecked[c.id]) checkedCount++;
+      });
+
+      document.getElementById('shopProgressBadge').textContent = `${checkedCount}/${totalCount} presi`;
+
+      const categoriesOrder = ['Verdura', 'Frutta', 'Proteine', 'Frigo', 'Forno', 'Dispensa'];
       const catLabels = {
-        'Ortofrutta': '🍎 Ortofrutta (Verdure & Frutta)',
-        'Latticini': '🥛 Latticini, Formaggi & Albume',
-        'Proteine': '🥩 Carne, Pesce & Proteine Vegane',
-        'Forno': '🌾 Pane, Cereali & Prodotti da Forno',
-        'Dispensa': '🥫 Legumi, Frutta Secca & Dispensa'
+        'Verdura': '🥬 Verdura Fresca (Ortofrutta)',
+        'Frutta': '🍎 Frutta Fresca (Ortofrutta)',
+        'Proteine': '🥩 Carne, Affettati & Alternativa Veg',
+        'Frigo': '🧀 Banco Frigo (Latticini, Formaggi & Albume)',
+        'Forno': '🥖 Panetteria, Cereali & Colazione',
+        'Dispensa': '🥫 Dispensa (Scatolame, Legumi & Frutta Secca)'
       };
 
       const container = document.getElementById('shoppingListContainer');
-      if (appState.shopSelectedDays.length === 0 && appState.customShopItems.length === 0) {
-        container.innerHTML = `<p style="color:var(--muted); font-size:13px; margin-top:14px;">Seleziona almeno un giorno per calcolare la spesa.</p>`;
+      if (totalCount === 0) {
+        container.innerHTML = `<p style="color:var(--muted); font-size:13px; margin-top:14px;">Seleziona almeno un giorno per generare la lista della spesa.</p>`;
         return;
       }
 
       let html = '';
       categoriesOrder.forEach(cat => {
-        const list = Object.values(aggregated).filter(x => x.cat === cat);
+        const list = allAggregatedItems
+          .filter(x => x.cat === cat)
+          .sort((a, b) => {
+            const aChecked = !!appState.shopChecked['item_' + appState.shopPlanScope + '_' + a.name];
+            const bChecked = !!appState.shopChecked['item_' + appState.shopPlanScope + '_' + b.name];
+            if (aChecked !== bChecked) return aChecked ? 1 : -1;
+            return a.name.localeCompare(b.name, 'it');
+          });
+
         if (!list.length) return;
         html += `<div class="shop-cat">
-          <div class="shop-cat-title"><span>${catLabels[cat] || cat}</span><span>${list.length} voci</span></div>
+          <div class="shop-cat-title"><span>${catLabels[cat] || cat}</span><span>${list.length} ${list.length === 1 ? 'articolo' : 'articoli'}</span></div>
           ${list.map(item => {
             const cKey = 'item_' + appState.shopPlanScope + '_' + item.name;
             const isChecked = !!appState.shopChecked[cKey];
-            let formattedQty = item.qty + ' ' + item.unit;
-            if (item.unit === 'ml' && item.qty >= 1000) {
-              formattedQty = (item.qty / 1000).toFixed(1) + ' L';
-            } else if (item.unit === 'g' && item.qty >= 1000) {
-              formattedQty = (item.qty / 1000).toFixed(2).replace(/\.?0+$/, '') + ' kg';
-            }
+            const { mainQty, packHint } = formatSupermarketPurchase(item);
             return `
               <div class="shop-row ${isChecked ? 'checked' : ''}" onclick="toggleShopCheck('${cKey.replace(/'/g, "\\'")}')">
                 <div class="shop-left">
                   <span class="shop-check">${isChecked ? '✓' : ''}</span>
-                  <span class="shop-name">${item.name}</span>
+                  <div class="shop-name-wrap">
+                    <span class="shop-name">${item.name}</span>
+                  </div>
                 </div>
-                <span class="shop-qty">${formattedQty}</span>
+                <div class="shop-qty-wrap">
+                  <span class="shop-qty">${mainQty}</span>
+                  ${packHint ? `<span class="shop-pack-hint">${packHint}</span>` : ''}
+                </div>
               </div>
             `;
           }).join('')}
@@ -2092,16 +2436,20 @@
 
       if (appState.customShopItems.length > 0) {
         html += `<div class="shop-cat">
-          <div class="shop-cat-title"><span>📝 Extra Aggiunti</span><span>${appState.customShopItems.length} voci</span></div>
+          <div class="shop-cat-title"><span>📝 Extra Aggiunti</span><span>${appState.customShopItems.length} ${appState.customShopItems.length === 1 ? 'articolo' : 'articoli'}</span></div>
           ${appState.customShopItems.map(c => {
             const isChecked = !!appState.shopChecked[c.id];
             return `
               <div class="shop-row ${isChecked ? 'checked' : ''}" onclick="toggleShopCheck('${c.id}')">
                 <div class="shop-left">
                   <span class="shop-check">${isChecked ? '✓' : ''}</span>
-                  <span class="shop-name">${c.name}</span>
+                  <div class="shop-name-wrap">
+                    <span class="shop-name">${c.name}</span>
+                  </div>
                 </div>
-                <span class="shop-qty">Extra</span>
+                <div class="shop-qty-wrap">
+                  <span class="shop-qty">Extra</span>
+                </div>
               </div>
             `;
           }).join('')}
@@ -2263,7 +2611,6 @@
         : 0;
       document.getElementById('kpiAvgKcal').textContent = avgKcal || '--';
 
-      // Grafico SVG peso
       const chartBox = document.getElementById('weightChartBox');
       const pts = appState.weights.slice(-10);
       if (pts.length >= 2) {
@@ -2292,7 +2639,6 @@
         chartBox.innerHTML = `<div style="font-size:12px; color:var(--muted);">Registra almeno 2 pesate per visualizzare il grafico.</div>`;
       }
 
-      // Elenco pesate con pulsante di eliminazione
       const reversedWeights = appState.weights
         .map((item, idx) => ({ item, idx }))
         .reverse()
@@ -2310,7 +2656,6 @@
           `).join('')
         : `<div style="font-size:12px; color:var(--muted); padding:6px 2px;">Nessuna pesata salvata.</div>`;
 
-      // Elenco bilancio calorico con pulsante di eliminazione
       const visibleCalories = appState.calories.slice(0, 12);
       document.getElementById('calorieHistoryList').innerHTML = visibleCalories.length
         ? visibleCalories.map((c, idx) => `
