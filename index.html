@@ -291,20 +291,29 @@
       border: 1px solid var(--border);
       margin-bottom: 12px;
     }
+    .mode-switch.triple {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px;
+    }
     .mode-btn {
-      padding: 9px 10px;
+      padding: 9px 6px;
       border: none;
       border-radius: 9px;
       background: transparent;
       color: var(--muted);
       font-weight: 700;
-      font-size: 13px;
+      font-size: 12.5px;
       cursor: pointer;
       transition: 0.15s;
+      white-space: nowrap;
     }
     .mode-btn.active {
       background: var(--primary);
       color: #052e22;
+    }
+    .mode-btn.active-accent {
+      background: var(--accent);
+      color: #062033;
     }
 
     /* Day Strip */
@@ -530,6 +539,35 @@
       margin-bottom: 10px;
     }
 
+    .weight-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+    }
+    .weight-row-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .btn-del-entry {
+      background: var(--danger-soft);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      color: #fca5a5;
+      border-radius: 8px;
+      padding: 5px 9px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      line-height: 1;
+    }
+    .btn-del-entry:active {
+      transform: scale(0.94);
+    }
+
     /* Bottom Navigation */
     .bottom-nav {
       position: fixed;
@@ -658,7 +696,7 @@
           <span class="badge">Verdure ≤ 1 kg/sett</span>
         </div>
 
-        <div class="mode-switch">
+        <div class="mode-switch" id="menuModeSwitch">
           <button class="mode-btn active" id="btnModeVeg" onclick="setDietMode('veg')">🌿 Piano Vegetariano</button>
           <button class="mode-btn" id="btnModeOmn" onclick="setDietMode('omn')">🥩 Piano Onnivoro</button>
         </div>
@@ -674,17 +712,23 @@
       <div class="card">
         <div class="card-header">
           <h2 class="card-title">🛒 Spesa Intelligente</h2>
-          <span class="badge info" id="shopActiveModeBadge">Piano Completo (Veg + Onn)</span>
+          <span class="badge info" id="shopActiveModeBadge">Veg + Onnivoro</span>
+        </div>
+
+        <!-- Switch dedicato nella scheda Spesa tra Vegetariano, Onnivoro ed Entrambi -->
+        <div class="mode-switch triple" id="shopModeSwitch">
+          <button class="mode-btn" id="btnShopModeVeg" onclick="setShopPlanScope('veg')">🌿 Vegetariano</button>
+          <button class="mode-btn" id="btnShopModeOmn" onclick="setShopPlanScope('omn')">🥩 Onnivoro</button>
+          <button class="mode-btn active-accent" id="btnShopModeBoth" onclick="setShopPlanScope('both')">🔄 Entrambi</button>
         </div>
 
         <p style="margin:0 0 10px; font-size:13px; color:var(--muted);">
-          Seleziona i giorni da includere o usa il resoconto settimanale completo con tetto <strong>≤ 1 kg</strong> per ciascuna verdura.
+          Seleziona i giorni da includere nel calcolo della spesa (tetto <strong>≤ 1 kg</strong> per ciascuna verdura).
         </p>
 
         <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px;">
           <button class="btn btn-sm btn-primary" onclick="selectAllShopDays(true)">Tutta la settimana (7 gg)</button>
           <button class="btn btn-sm" onclick="selectAllShopDays(false)">Azzera giorni</button>
-          <button class="btn btn-sm" onclick="toggleShopScope()" id="btnShopScope">Mostra: Solo piano attivo</button>
           <button class="btn btn-sm btn-danger" onclick="clearCheckedShopping()">Pulisci spuntati</button>
         </div>
 
@@ -941,7 +985,6 @@
         fbAuth = firebase.auth();
         fbDb = firebase.firestore();
 
-        // Evita blocchi offline su reti mobili/WebSocket
         try {
           fbDb.settings({
             experimentalAutoDetectLongPolling: true,
@@ -949,7 +992,6 @@
           });
         } catch (e) {}
 
-        // Gestione rientro da signInWithRedirect
         fbAuth.getRedirectResult().catch((err) => {
           if (err && err.code) {
             showCloudAlert('Errore login redirect: ' + err.message, true);
@@ -1577,14 +1619,14 @@
     /* ==========================================================================
        4. STATO APPLICAZIONE & PERSISTENZA
     ========================================================================== */
-    const STORAGE_KEY = 'nutrifit_flow_state_v4';
+    const STORAGE_KEY = 'nutrifit_flow_state_v5';
 
     let appState = {
       dietMode: 'veg',
       selectedDay: 'Lunedì',
       dietPlan: JSON.parse(JSON.stringify(DEFAULT_AUTUMN_DIET)),
       shopSelectedDays: [...DAYS_ORDER],
-      shopShowBothPlans: true,
+      shopPlanScope: 'both', // 'veg' | 'omn' | 'both'
       shopChecked: {},
       customShopItems: [],
       workouts: JSON.parse(JSON.stringify(DEFAULT_WORKOUTS)),
@@ -1605,13 +1647,43 @@
 
     let swapTarget = null;
 
+    /* Rileva quali piani esistono realmente all'interno di appState.dietPlan */
+    function getAvailablePlanModes() {
+      const modes = [];
+      ['veg', 'omn'].forEach(mode => {
+        const planObj = appState.dietPlan && appState.dietPlan[mode];
+        if (planObj && typeof planObj === 'object') {
+          const hasMeals = DAYS_ORDER.some(day => Array.isArray(planObj[day]) && planObj[day].length > 0);
+          if (hasMeals) modes.push(mode);
+        }
+      });
+      return modes;
+    }
+
+    function normalizeActivePlanModes() {
+      const avail = getAvailablePlanModes();
+      if (avail.length === 0) return;
+      if (!avail.includes(appState.dietMode)) {
+        appState.dietMode = avail[0];
+      }
+      if (avail.length === 1) {
+        appState.shopPlanScope = avail[0];
+      } else if (!['veg', 'omn', 'both'].includes(appState.shopPlanScope)) {
+        appState.shopPlanScope = 'both';
+      }
+    }
+
     function loadLocalState() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('nutrifit_flow_state_v4');
         if (raw) {
           const parsed = JSON.parse(raw);
           appState = Object.assign({}, appState, parsed);
-          if (!appState.dietPlan || !appState.dietPlan.veg || !appState.dietPlan.omn) {
+          // Migrazione vecchio booleano shopShowBothPlans
+          if (typeof parsed.shopShowBothPlans === 'boolean' && !parsed.shopPlanScope) {
+            appState.shopPlanScope = parsed.shopShowBothPlans ? 'both' : (appState.dietMode || 'veg');
+          }
+          if (!appState.dietPlan || typeof appState.dietPlan !== 'object') {
             appState.dietPlan = JSON.parse(JSON.stringify(DEFAULT_AUTUMN_DIET));
           }
           if (!Array.isArray(appState.workouts) || appState.workouts.length === 0) {
@@ -1621,6 +1693,7 @@
       } catch (e) {
         console.warn('Errore lettura localStorage:', e);
       }
+      normalizeActivePlanModes();
     }
 
     function saveState(syncCloud = true) {
@@ -1672,9 +1745,9 @@
        6. RENDERING MENÙ SETTIMANALE & SOSTITUZIONI
     ========================================================================== */
     function setDietMode(mode) {
+      const avail = getAvailablePlanModes();
+      if (!avail.includes(mode)) return;
       appState.dietMode = mode;
-      document.getElementById('btnModeVeg').classList.toggle('active', mode === 'veg');
-      document.getElementById('btnModeOmn').classList.toggle('active', mode === 'omn');
       saveState(true);
       renderMenuView();
       renderShoppingView();
@@ -1686,8 +1759,35 @@
     }
 
     function renderMenuView() {
-      document.getElementById('btnModeVeg').classList.toggle('active', appState.dietMode === 'veg');
-      document.getElementById('btnModeOmn').classList.toggle('active', appState.dietMode === 'omn');
+      normalizeActivePlanModes();
+      const avail = getAvailablePlanModes();
+      const hasVeg = avail.includes('veg');
+      const hasOmn = avail.includes('omn');
+
+      // Aggiorna sottotitolo header in base ai piani realmente presenti
+      const subEl = document.getElementById('headerSubtitle');
+      if (hasVeg && hasOmn) {
+        subEl.textContent = 'Piano Autunnale • Veg & Onnivoro';
+      } else if (hasVeg) {
+        subEl.textContent = 'Piano Autunnale • Vegetariano';
+      } else if (hasOmn) {
+        subEl.textContent = 'Piano Autunnale • Onnivoro';
+      }
+
+      const modeSwitch = document.getElementById('menuModeSwitch');
+      const btnVeg = document.getElementById('btnModeVeg');
+      const btnOmn = document.getElementById('btnModeOmn');
+
+      // Nasconde tutto ciò che riguarda il piano non esistente
+      if (hasVeg && hasOmn) {
+        modeSwitch.style.display = 'grid';
+        btnVeg.style.display = 'block';
+        btnOmn.style.display = 'block';
+        btnVeg.classList.toggle('active', appState.dietMode === 'veg');
+        btnOmn.classList.toggle('active', appState.dietMode === 'omn');
+      } else {
+        modeSwitch.style.display = 'none';
+      }
 
       const strip = document.getElementById('menuDayStrip');
       strip.innerHTML = DAYS_ORDER.map((d, idx) => `
@@ -1766,13 +1866,26 @@
     }
 
     /* ==========================================================================
-       7. LISTA DELLA SPESA MULTI-GIORNO (LIMITE <= 1 KG PER VERDURA)
+       7. LISTA DELLA SPESA MULTI-GIORNO (CON SWITCH VEG / ONN / ENTRAMBI)
     ========================================================================== */
     const CONTROLLED_VEGGIES = [
       'Zucchine', 'Carote', 'Broccoli o Cavolfiore', 'Porri',
       'Spinaci o Bietole', 'Cavolo cappuccio', 'Cetrioli',
       'Finocchi freschi', 'Melanzane'
     ];
+
+    function setShopPlanScope(scope) {
+      const avail = getAvailablePlanModes();
+      if (scope === 'both' && avail.length < 2) {
+        appState.shopPlanScope = avail[0] || 'veg';
+      } else if (scope !== 'both' && !avail.includes(scope)) {
+        return;
+      } else {
+        appState.shopPlanScope = scope;
+      }
+      saveState(false);
+      renderShoppingView();
+    }
 
     function toggleShopDay(day) {
       const idx = appState.shopSelectedDays.indexOf(day);
@@ -1787,12 +1900,6 @@
 
     function selectAllShopDays(all) {
       appState.shopSelectedDays = all ? [...DAYS_ORDER] : [];
-      saveState(false);
-      renderShoppingView();
-    }
-
-    function toggleShopScope() {
-      appState.shopShowBothPlans = !appState.shopShowBothPlans;
       saveState(false);
       renderShoppingView();
     }
@@ -1823,6 +1930,35 @@
     }
 
     function renderShoppingView() {
+      normalizeActivePlanModes();
+      const avail = getAvailablePlanModes();
+      const hasVeg = avail.includes('veg');
+      const hasOmn = avail.includes('omn');
+
+      const shopModeSwitch = document.getElementById('shopModeSwitch');
+      const btnVeg = document.getElementById('btnShopModeVeg');
+      const btnOmn = document.getElementById('btnShopModeOmn');
+      const btnBoth = document.getElementById('btnShopModeBoth');
+      const scopeBadge = document.getElementById('shopActiveModeBadge');
+
+      if (hasVeg && hasOmn) {
+        shopModeSwitch.style.display = 'grid';
+        btnVeg.className = 'mode-btn' + (appState.shopPlanScope === 'veg' ? ' active' : '');
+        btnOmn.className = 'mode-btn' + (appState.shopPlanScope === 'omn' ? ' active' : '');
+        btnBoth.className = 'mode-btn' + (appState.shopPlanScope === 'both' ? ' active-accent' : '');
+      } else {
+        // Nasconde lo switch se esiste un solo piano
+        shopModeSwitch.style.display = 'none';
+      }
+
+      if (appState.shopPlanScope === 'both') {
+        scopeBadge.textContent = 'Veg + Onnivoro (≤ 1 kg verdura)';
+      } else if (appState.shopPlanScope === 'veg') {
+        scopeBadge.textContent = '🌿 Solo Vegetariano';
+      } else {
+        scopeBadge.textContent = '🥩 Solo Onnivoro';
+      }
+
       const grid = document.getElementById('shopDayGrid');
       grid.innerHTML = DAYS_ORDER.map((d, i) => `
         <button class="shop-day-chip ${appState.shopSelectedDays.includes(d) ? 'selected' : ''}" onclick="toggleShopDay('${d}')">
@@ -1830,17 +1966,7 @@
         </button>
       `).join('');
 
-      const scopeBtn = document.getElementById('btnShopScope');
-      const scopeBadge = document.getElementById('shopActiveModeBadge');
-      if (appState.shopShowBothPlans) {
-        scopeBtn.textContent = 'Mostra: Solo piano attivo';
-        scopeBadge.textContent = 'Veg + Onnivoro (≤ 1 kg verdura)';
-      } else {
-        scopeBtn.textContent = 'Mostra: Entrambi i piani';
-        scopeBadge.textContent = appState.dietMode === 'veg' ? 'Solo Vegetariano' : 'Solo Onnivoro';
-      }
-
-      const modesToAggregate = appState.shopShowBothPlans ? ['veg', 'omn'] : [appState.dietMode];
+      const modesToAggregate = appState.shopPlanScope === 'both' ? avail : [appState.shopPlanScope];
       const aggregated = {};
 
       appState.shopSelectedDays.forEach(day => {
@@ -1858,7 +1984,6 @@
         });
       });
 
-      // Applicazione rigorosa del tetto <= 1000 g per ciascuna verdura controllata
       Object.values(aggregated).forEach(entry => {
         if (CONTROLLED_VEGGIES.includes(entry.name) && entry.unit === 'g') {
           if (entry.qty > 1000) entry.qty = 1000;
@@ -1888,7 +2013,7 @@
         html += `<div class="shop-cat">
           <div class="shop-cat-title"><span>${catLabels[cat] || cat}</span><span>${list.length} voci</span></div>
           ${list.map(item => {
-            const cKey = 'item_' + item.name;
+            const cKey = 'item_' + appState.shopPlanScope + '_' + item.name;
             const isChecked = !!appState.shopChecked[cKey];
             const formattedQty = item.unit === 'ml' && item.qty >= 1000
               ? (item.qty / 1000).toFixed(1) + ' L'
@@ -2000,7 +2125,7 @@
     }
 
     /* ==========================================================================
-       9. STATISTICHE PESO & BILANCIO CALORICO
+       9. STATISTICHE PESO & BILANCIO CALORICO (CON CANCELLAZIONE PESATE)
     ========================================================================== */
     function logWeightEntry() {
       const val = parseFloat(document.getElementById('inputWeight').value);
@@ -2014,6 +2139,14 @@
       saveState(true);
       renderStatsView();
       showToast('Pesata registrata!');
+    }
+
+    function deleteWeightEntry(originalIndex) {
+      if (originalIndex < 0 || originalIndex >= appState.weights.length) return;
+      appState.weights.splice(originalIndex, 1);
+      saveState(true);
+      renderStatsView();
+      showToast('Pesata eliminata');
     }
 
     function saveGoalWeight() {
@@ -2054,6 +2187,8 @@
       if (latestW !== null) {
         const diff = (latestW - appState.goalWeight).toFixed(1);
         deltaEl.textContent = diff > 0 ? `+${diff} kg dall'obiettivo` : `${diff} kg dall'obiettivo`;
+      } else {
+        deltaEl.textContent = 'Nessuna pesata';
       }
 
       const avgKcal = appState.calories.length
@@ -2090,12 +2225,23 @@
         chartBox.innerHTML = `<div style="font-size:12px; color:var(--muted);">Registra almeno 2 pesate per visualizzare il grafico.</div>`;
       }
 
-      document.getElementById('weightHistoryList').innerHTML = appState.weights.slice().reverse().slice(0, 5).map(w => `
-        <div style="display:flex; justify-content:space-between; padding:7px 10px; border-bottom:1px solid var(--border); font-size:13px;">
-          <span style="color:var(--muted);">${w.date}</span>
-          <strong>${w.val.toFixed(1)} kg</strong>
-        </div>
-      `).join('');
+      // Elenco pesate con pulsante di eliminazione (indice reale preservato)
+      const reversedWeights = appState.weights
+        .map((item, idx) => ({ item, idx }))
+        .reverse()
+        .slice(0, 12);
+
+      document.getElementById('weightHistoryList').innerHTML = reversedWeights.length
+        ? reversedWeights.map(({ item, idx }) => `
+            <div class="weight-row">
+              <span style="color:var(--muted);">${item.date}</span>
+              <div class="weight-row-right">
+                <strong>${Number(item.val).toFixed(1)} kg</strong>
+                <button class="btn-del-entry" onclick="deleteWeightEntry(${idx})" title="Elimina pesata" aria-label="Elimina pesata">✕</button>
+              </div>
+            </div>
+          `).join('')
+        : `<div style="font-size:12px; color:var(--muted); padding:6px 2px;">Nessuna pesata salvata.</div>`;
 
       document.getElementById('calorieHistoryList').innerHTML = appState.calories.slice(0, 5).map(c => `
         <div style="display:flex; justify-content:space-between; padding:8px 10px; border-bottom:1px solid var(--border); font-size:13px;">
@@ -2198,6 +2344,7 @@
           const remote = JSON.parse(snap.data().appState);
           if ((remote.updatedAt || 0) > (appState.updatedAt || 0)) {
             appState = Object.assign({}, appState, remote);
+            normalizeActivePlanModes();
             saveState(false);
             renderMenuView();
             renderShoppingView();
@@ -2324,6 +2471,7 @@
           if (data.shopChecked) appState.shopChecked = JSON.parse(data.shopChecked);
           if (data.customShopItems) appState.customShopItems = JSON.parse(data.customShopItems);
           appState.updatedAt = data.updatedAt;
+          normalizeActivePlanModes();
           saveState(false);
           renderMenuView();
           renderShoppingView();
@@ -2383,6 +2531,7 @@
         try {
           const imported = JSON.parse(e.target.result);
           appState = Object.assign({}, appState, imported);
+          normalizeActivePlanModes();
           saveState(true);
           renderMenuView();
           renderShoppingView();
@@ -2417,6 +2566,7 @@ service cloud.firestore {
     function resetDefaultAutumnPlan() {
       appState.dietPlan = JSON.parse(JSON.stringify(DEFAULT_AUTUMN_DIET));
       appState.shopChecked = {};
+      normalizeActivePlanModes();
       saveState(true);
       renderMenuView();
       renderShoppingView();
