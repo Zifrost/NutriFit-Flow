@@ -7,7 +7,7 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="description" content="NutriFit Flow — Piano Alimentare Autunnale, Lista della Spesa intelligente, Allenamento HIIT e Sincronizzazione Cloud." />
+  <meta name="description" content="NutriFit Flow — Piano Alimentare Stagionale, Lista della Spesa intelligente, Allenamento HIIT e Sincronizzazione Cloud." />
   <title>NutriFit Flow</title>
 
   <!-- Collegamenti statici reali per PWABuilder e Android TWA -->
@@ -276,7 +276,7 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 7px;
+      gap: 6px;
       padding: 10px 14px;
       border-radius: var(--radius-sm);
       border: 1px solid var(--border);
@@ -326,6 +326,11 @@
       font-size: 14px;
       font-family: inherit;
       outline: none;
+    }
+    textarea.code-input {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      line-height: 1.4;
     }
     input:focus, select:focus, textarea:focus {
       border-color: var(--primary);
@@ -898,12 +903,16 @@
       <div class="card">
         <div class="card-header">
           <h2 class="card-title" id="menuCardTitle">🍂 Piano Alimentare Autunnale</h2>
-          <span class="badge">7 Giorni</span>
+          <div style="display:flex; gap:6px; align-items:center;">
+            <button type="button" class="btn btn-sm" onclick="openPasteJsonModal('diet')" title="Incolla direttamente un codice JSON dieta">📥 Incolla JSON</button>
+            <span class="badge">7 Giorni</span>
+          </div>
         </div>
 
         <!-- Selettore Piano Multi-Dieta (visibile solo se ci sono 2+ piani salvati) -->
         <div class="plan-selector-bar" id="dietPlanSelectorWrap" style="display:none;">
           <select id="dietPlanSelect" onchange="selectDietPlan(this.value)"></select>
+          <button type="button" class="btn btn-sm btn-danger" id="btnDeleteDietPlan" onclick="deleteCurrentDietPlan()" title="Elimina questo piano">🗑️</button>
         </div>
 
         <!-- Switch Vegetariano / Onnivoro -->
@@ -967,7 +976,11 @@
       <div class="card">
         <div class="card-header">
           <h2 class="card-title">💪 Schede Allenamento &amp; HIIT</h2>
-          <button type="button" class="btn btn-sm btn-primary" onclick="openNewWorkoutModal()">+ Nuova Scheda</button>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-sm" onclick="openPasteJsonModal('workout')" title="Incolla codice JSON scheda">📥 Incolla JSON</button>
+            <button type="button" class="btn btn-sm" onclick="copyWorkoutJSON()" title="Copia codice JSON scheda attiva">📋 Copia JSON</button>
+            <button type="button" class="btn btn-sm btn-primary" onclick="openNewWorkoutModal()">+ Nuova Scheda</button>
+          </div>
         </div>
 
         <!-- Pillole rapide per switch istantaneo tra schede -->
@@ -1031,7 +1044,7 @@
       </div>
     </section>
 
-    <!-- TAB 5: SETTING (TEMA & COLORI, ACCOUNT GOOGLE, SPAZIO CONDIVISO & BACKUP) -->
+    <!-- TAB 5: SETTING (TEMA & COLORI, ACCOUNT GOOGLE, SPAZIO CONDIVISO & IMPORT/EXPORT DIRETTO) -->
     <section id="view-settings" class="view">
       <!-- Aspetto, Light/Dark Mode & Colori Tema -->
       <div class="card">
@@ -1076,6 +1089,28 @@
         </div>
 
         <button type="button" class="btn btn-sm" onclick="resetThemeDefaults()">↩️ Ripristina Colori Originali</button>
+      </div>
+
+      <!-- Importazione / Esportazione Diretta Codice JSON -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">📋 Importa / Esporta Codice JSON Diretto</h2>
+          <span class="badge info">Copia &amp; Incolla</span>
+        </div>
+        <p style="margin:0 0 10px; font-size:13px; color:var(--muted);">
+          Incolla direttamente il testo JSON di una <strong>dieta</strong>, delle <strong>varianti</strong> o di una <strong>scheda workout</strong> senza dover salvare alcun file sul dispositivo.
+        </p>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+          <button type="button" class="btn btn-sm btn-primary" onclick="openPasteJsonModal('auto')">📥 Incolla Codice JSON</button>
+          <button type="button" class="btn btn-sm btn-accent" onclick="copyCurrentStateJSON()">📋 Copia JSON Completo</button>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; padding-top:10px; border-top:1px solid var(--border);">
+          <button type="button" class="btn btn-sm" onclick="exportBackupJSON()">⬇️ Scarica File .json</button>
+          <button type="button" class="btn btn-sm" onclick="document.getElementById('importFileInput').click()">📂 Carica da File</button>
+          <button type="button" class="btn btn-sm" onclick="copyFirestoreRules()">🛡️ Regole Firestore</button>
+          <button type="button" class="btn btn-sm btn-danger" onclick="resetDefaultAutumnPlan()">🔄 Ripristina Piano Base</button>
+          <input type="file" id="importFileInput" accept=".json" style="display:none;" onchange="importBackupJSON(event)" />
+        </div>
       </div>
 
       <!-- Account Google & Cloud Sync -->
@@ -1145,23 +1180,30 @@
 
         <div id="sharedErrorBox" class="alert-box error" style="display:none;"></div>
       </div>
-
-      <!-- Backup & Regole Firestore -->
-      <div class="card">
-        <div class="card-header">
-          <h2 class="card-title">💾 Backup &amp; Regole Firestore</h2>
-        </div>
-        <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button type="button" class="btn btn-sm" onclick="exportBackupJSON()">⬇️ Esporta Backup JSON</button>
-          <button type="button" class="btn btn-sm" onclick="document.getElementById('importFileInput').click()">⬆️ Importa JSON</button>
-          <button type="button" class="btn btn-sm" onclick="copyFirestoreRules()">📋 Copia Regole Firestore</button>
-          <button type="button" class="btn btn-sm btn-danger" onclick="resetDefaultAutumnPlan()">🔄 Ripristina Piano Autunnale</button>
-          <input type="file" id="importFileInput" accept=".json" style="display:none;" onchange="importBackupJSON(event)" />
-        </div>
-      </div>
     </section>
 
   </main>
+
+  <!-- Modal Incolla Codice JSON Diretto (Dieta, Varianti o Workout) -->
+  <div class="modal-backdrop" id="pasteJsonModal">
+    <div class="modal-box">
+      <div class="card-header">
+        <h3 class="card-title" id="pasteJsonModalTitle">📥 Incolla Codice JSON</h3>
+        <button type="button" class="btn btn-sm" onclick="closePasteJsonModal()">✕</button>
+      </div>
+      <p style="font-size:12.5px; color:var(--muted); margin-top:0;" id="pasteJsonModalHint">
+        Incolla qui il blocco JSON della dieta, delle varianti o della scheda allenamento e premi <strong>Applica e Carica</strong>.
+      </p>
+      <div style="margin-bottom:10px;">
+        <textarea id="pasteJsonTextarea" class="code-input" rows="8" placeholder='Incolla qui il codice JSON (es. { "dietPlans": [...] } oppure { "name": "HIIT", "exercises": [...] })...'></textarea>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button type="button" class="btn btn-primary" style="flex:1;" onclick="applyPastedJSON()">✅ Applica e Carica</button>
+        <button type="button" class="btn" onclick="pasteFromClipboardDirect()">📋 Incolla dagli Appunti</button>
+      </div>
+      <div id="pasteJsonErrorBox" class="alert-box error" style="display:none;"></div>
+    </div>
+  </div>
 
   <!-- Modal Sostituzioni Piatto -->
   <div class="modal-backdrop" id="swapModal">
@@ -1171,7 +1213,7 @@
         <button type="button" class="btn btn-sm" onclick="closeSwapModal()">✕</button>
       </div>
       <p style="font-size:13px; color:var(--muted); margin-top:0;">
-        Scegli uno dei 6 piatti unici bilanciati compatibili con la spesa settimanale:
+        Scegli uno dei piatti bilanciati compatibili con la spesa settimanale:
       </p>
       <div id="swapOptionsList"></div>
     </div>
@@ -1329,12 +1371,12 @@
           {
             slot: 'Pranzo',
             kcal: 510,
-            title: '75 g di Pane integrale + 80 g di Affettato vegano + 150 g di Zucchine e Carote al forno + 1 tsp Olio EVO',
-            recipe: '1. Taglia zucchine e carote (150 g totali) a bastoncini, condisci con 1 cucchiaino di Olio EVO e cuoci in forno o friggitrice ad aria a 190°C per 18 minuti.\n2. Tosta leggermente 75 g di pane integrale e farcisci con 80 g di affettato vegano.',
+            title: '75 g di Pane integrale + 80 g di Affettato vegano + 150 g di Zucca e Carote al forno + 1 tsp Olio EVO',
+            recipe: '1. Taglia zucca e carote (150 g totali) a bastoncini, condisci con 1 cucchiaino di Olio EVO e cuoci in forno o friggitrice ad aria a 190°C per 18 minuti.\n2. Tosta leggermente 75 g di pane integrale e farcisci con 80 g di affettato vegano.',
             items: [
               { name: 'Pane integrale', qty: 75, unit: 'g', cat: 'Forno' },
               { name: 'Affettato vegano', qty: 80, unit: 'g', cat: 'Proteine' },
-              { name: 'Zucchine', qty: 75, unit: 'g', cat: 'Verdura' },
+              { name: 'Zucca (a cubetti)', qty: 75, unit: 'g', cat: 'Verdura' },
               { name: 'Carote', qty: 75, unit: 'g', cat: 'Verdura' }
             ]
           },
@@ -1379,12 +1421,12 @@
           {
             slot: 'Pranzo',
             kcal: 515,
-            title: 'Couscous (70 g) + 80 g di Ricotta fresca + 150 g di Cetrioli e Carote a bastoncino + 1 tsp Olio EVO',
-            recipe: '1. Idrata 70 g di couscous con acqua bollente salata (rapporto 1:1) coprendo per 5 minuti, poi sgrana con 1 cucchiaino di Olio EVO.\n2. Unisci 80 g di ricotta fresca e servi con 150 g di cetrioli e carote tagliati a bastoncino.',
+            title: 'Farro perlato (70 g) + 80 g di Ricotta fresca + 150 g di Finocchi e Carote a bastoncino + 1 tsp Olio EVO',
+            recipe: '1. Lessa 70 g di farro perlato in acqua leggermente salata, scola e condisci con 1 cucchiaino di Olio EVO.\n2. Unisci 80 g di ricotta fresca e servi con 150 g di finocchi e carote tagliati a bastoncino.',
             items: [
-              { name: 'Couscous', qty: 70, unit: 'g', cat: 'Forno' },
+              { name: 'Farro perlato', qty: 70, unit: 'g', cat: 'Forno' },
               { name: 'Ricotta fresca', qty: 80, unit: 'g', cat: 'Frigo' },
-              { name: 'Cetrioli', qty: 75, unit: 'g', cat: 'Verdura' },
+              { name: 'Finocchi freschi', qty: 75, unit: 'g', cat: 'Verdura' },
               { name: 'Carote', qty: 75, unit: 'g', cat: 'Verdura' }
             ]
           },
@@ -1412,12 +1454,12 @@
           {
             slot: 'Colazione',
             kcal: 410,
-            title: 'Porridge: 50 g di Fiocchi d\'avena cotti in 200 ml di Latte + 100 g di Frutti di bosco/Cachi + 15 g di Mandorle',
-            recipe: '1. Cuoci 50 g di fiocchi d\'avena in 200 ml di latte a fuoco dolce per 4-5 minuti mescolando fino a consistenza cremosa.\n2. Guarnisci con 100 g di frutti di bosco o polpa di cachi e 15 g di mandorle.',
+            title: 'Porridge: 50 g di Fiocchi d\'avena cotti in 200 ml di Latte + 100 g di Cachi / Kiwi + 15 g di Mandorle',
+            recipe: '1. Cuoci 50 g di fiocchi d\'avena in 200 ml di latte a fuoco dolce per 4-5 minuti mescolando fino a consistenza cremosa.\n2. Guarnisci con 100 g di polpa di cachi o kiwi e 15 g di mandorle.',
             items: [
               { name: 'Fiocchi d\'avena', qty: 50, unit: 'g', cat: 'Forno' },
               { name: 'Latte / bevanda vegetale', qty: 200, unit: 'ml', cat: 'Frigo' },
-              { name: 'Frutti di bosco / Cachi', qty: 100, unit: 'g', cat: 'Frutta' },
+              { name: 'Cachi / Kiwi', qty: 100, unit: 'g', cat: 'Frutta' },
               { name: 'Mandorle sgusciate', qty: 15, unit: 'g', cat: 'Dispensa' }
             ]
           },
@@ -1480,13 +1522,13 @@
           {
             slot: 'Pranzo',
             kcal: 530,
-            title: 'Riso basmati (70 g) con 100 g di Straccetti di pollo vegano e 150 g di Porri e Zucchine a cubetti + 1 tsp Olio EVO',
-            recipe: '1. Cuoci 70 g di riso basmati per assorbimento (10-12 minuti).\n2. In padella antiaderente rosola 150 g di porri e zucchine a cubetti con 1 tsp di Olio EVO, poi aggiungi 100 g di straccetti vegani e salta insieme al riso.',
+            title: 'Riso basmati (70 g) con 100 g di Straccetti di pollo vegano e 150 g di Porri e Zucca a cubetti + 1 tsp Olio EVO',
+            recipe: '1. Cuoci 70 g di riso basmati per assorbimento (10-12 minuti).\n2. In padella antiaderente rosola 150 g di porri e zucca a cubetti con 1 tsp di Olio EVO, poi aggiungi 100 g di straccetti vegani e salta insieme al riso.',
             items: [
               { name: 'Riso basmati / integrale', qty: 70, unit: 'g', cat: 'Forno' },
               { name: 'Straccetti di pollo vegano', qty: 100, unit: 'g', cat: 'Proteine' },
               { name: 'Porri', qty: 75, unit: 'g', cat: 'Verdura' },
-              { name: 'Zucchine', qty: 75, unit: 'g', cat: 'Verdura' }
+              { name: 'Zucca (a cubetti)', qty: 75, unit: 'g', cat: 'Verdura' }
             ]
           },
           {
@@ -1522,19 +1564,19 @@
           },
           {
             slot: 'Spuntino Mattina',
-            kcal: 105,
-            title: '1 Banana',
-            recipe: '1. Consuma 1 banana come spuntino energetico.',
-            items: [{ name: 'Banane', qty: 1, unit: 'pz', cat: 'Frutta' }]
+            kcal: 90,
+            title: '2 Kiwi',
+            recipe: '1. Sbuccia e consuma 2 kiwi maturi.',
+            items: [{ name: 'Kiwi', qty: 2, unit: 'pz', cat: 'Frutta' }]
           },
           {
             slot: 'Pranzo',
             kcal: 515,
-            title: 'Couscous (70 g) + 130 g di Fagioli neri + 150 g di Spinaci o Bietole stufate + 1 tsp Olio EVO',
-            recipe: '1. Reidrata 70 g di couscous con acqua calda per 5 minuti e sgrana con 1 tsp di Olio EVO.\n2. Stufa in padella 150 g di spinaci o bietole con 130 g di fagioli neri ben sciacquati, poi unisci al couscous.',
+            title: 'Orzo perlato (70 g) + 130 g di Fagioli cannellini + 150 g di Spinaci o Bietole stufate + 1 tsp Olio EVO',
+            recipe: '1. Lessa 70 g di orzo perlato al dente e scola.\n2. Stufa in padella 150 g di spinaci o bietole con 130 g di fagioli cannellini ben sciacquati e condisci con 1 tsp di Olio EVO.',
             items: [
-              { name: 'Couscous', qty: 70, unit: 'g', cat: 'Forno' },
-              { name: 'Fagioli neri (scolati)', qty: 130, unit: 'g', cat: 'Dispensa' },
+              { name: 'Orzo perlato', qty: 70, unit: 'g', cat: 'Forno' },
+              { name: 'Fagioli cannellini (scolati)', qty: 130, unit: 'g', cat: 'Dispensa' },
               { name: 'Spinaci o Bietole', qty: 150, unit: 'g', cat: 'Verdura' }
             ]
           },
@@ -1561,13 +1603,13 @@
           {
             slot: 'Colazione',
             kcal: 430,
-            title: 'Pancake (100 g albume + 50 g farina d\'avena) con 15 g di Crema di mandorle/nocciole 100% + 1 Banana',
-            recipe: '1. Mescola 100 g di albume con 50 g di farina d\'avena fino a ottenere una pastella liscia.\n2. Cuoci i pancake su padella antiaderente calda 2 minuti per lato, guarnisci con 15 g di crema 100% frutta secca e 1 banana a rondelle.',
+            title: 'Pancake (100 g albume + 50 g farina d\'avena) con 15 g di Crema di mandorle/nocciole 100% + 1 Arancia',
+            recipe: '1. Mescola 100 g di albume con 50 g di farina d\'avena fino a ottenere una pastella liscia.\n2. Cuoci i pancake su padella antiaderente calda 2 minuti per lato, guarnisci con 15 g di crema 100% frutta secca e accompagna con 1 arancia a spicchi.',
             items: [
               { name: 'Albume d\'uovo', qty: 100, unit: 'ml', cat: 'Frigo' },
               { name: 'Farina d\'avena', qty: 50, unit: 'g', cat: 'Forno' },
               { name: 'Crema 100% mandorle/nocciole', qty: 15, unit: 'g', cat: 'Dispensa' },
-              { name: 'Banane', qty: 1, unit: 'pz', cat: 'Frutta' }
+              { name: 'Arance / Mandarini', qty: 1, unit: 'pz', cat: 'Frutta' }
             ]
           },
           {
@@ -1580,13 +1622,13 @@
           {
             slot: 'Pranzo',
             kcal: 515,
-            title: '1 Piadina integrale (50 g) con 100 g di Mozzarella (vaccina) + 150 g di Zucchine e Melanzane al forno/piastra + 1 tsp Olio EVO',
-            recipe: '1. Griglia o cuoci al forno 150 g di zucchine e melanzane a fette con 1 tsp di Olio EVO.\n2. Scalda la piadina integrale da 50 g, farcisci con 100 g di mozzarella a fette e le verdure grigliate.',
+            title: '1 Piadina integrale (50 g) con 100 g di Mozzarella (vaccina) + 150 g di Radicchio e Zucca grigliati + 1 tsp Olio EVO',
+            recipe: '1. Griglia 150 g di radicchio rosso a spicchi e zucca a fette sottili con 1 tsp di Olio EVO.\n2. Scalda la piadina integrale da 50 g, farcisci con 100 g di mozzarella a fette e le verdure grigliate.',
             items: [
               { name: 'Piadine integrali', qty: 1, unit: 'pz', cat: 'Forno' },
               { name: 'Mozzarella vaccina', qty: 100, unit: 'g', cat: 'Frigo' },
-              { name: 'Zucchine', qty: 75, unit: 'g', cat: 'Verdura' },
-              { name: 'Melanzane', qty: 75, unit: 'g', cat: 'Verdura' }
+              { name: 'Radicchio rosso', qty: 75, unit: 'g', cat: 'Verdura' },
+              { name: 'Zucca (a cubetti)', qty: 75, unit: 'g', cat: 'Verdura' }
             ]
           },
           {
@@ -1685,12 +1727,12 @@
           {
             slot: 'Pranzo',
             kcal: 495,
-            title: '75 g di Pane integrale + 80 g di Fesa di tacchino + 150 g di Zucchine e Carote al forno + 1 tsp Olio EVO',
-            recipe: '1. Cuoci 150 g di zucchine e carote a bastoncini in forno a 190°C per 18 minuti con 1 tsp di Olio EVO.\n2. Farcisci 75 g di pane integrale con 80 g di fesa di tacchino.',
+            title: '75 g di Pane integrale + 80 g di Fesa di tacchino + 150 g di Zucca e Carote al forno + 1 tsp Olio EVO',
+            recipe: '1. Cuoci 150 g di zucca e carote a bastoncini in forno a 190°C per 18 minuti con 1 tsp di Olio EVO.\n2. Farcisci 75 g di pane integrale con 80 g di fesa di tacchino.',
             items: [
               { name: 'Pane integrale', qty: 75, unit: 'g', cat: 'Forno' },
               { name: 'Fesa di tacchino (affettato)', qty: 80, unit: 'g', cat: 'Proteine' },
-              { name: 'Zucchine', qty: 75, unit: 'g', cat: 'Verdura' },
+              { name: 'Zucca (a cubetti)', qty: 75, unit: 'g', cat: 'Verdura' },
               { name: 'Carote', qty: 75, unit: 'g', cat: 'Verdura' }
             ]
           },
@@ -1735,12 +1777,12 @@
           {
             slot: 'Pranzo',
             kcal: 495,
-            title: 'Couscous (70 g) + 56 g di Tonno al naturale + 150 g di Cetrioli e Carote a bastoncino + 1 tsp Olio EVO',
-            recipe: '1. Reidrata 70 g di couscous con acqua calda per 5 minuti e sgrana con 1 tsp di Olio EVO.\n2. Unisci 56 g di tonno al naturale sgocciolato e accompagna con 150 g di cetrioli e carote a bastoncino.',
+            title: 'Couscous (70 g) + 56 g di Tonno al naturale + 150 g di Finocchi e Carote a bastoncino + 1 tsp Olio EVO',
+            recipe: '1. Reidrata 70 g di couscous con acqua calda per 5 minuti e sgrana con 1 tsp di Olio EVO.\n2. Unisci 56 g di tonno al naturale sgocciolato e accompagna con 150 g di finocchi e carote a bastoncino.',
             items: [
               { name: 'Couscous', qty: 70, unit: 'g', cat: 'Forno' },
               { name: 'Tonno al naturale (sgocciolato)', qty: 56, unit: 'g', cat: 'Dispensa' },
-              { name: 'Cetrioli', qty: 75, unit: 'g', cat: 'Verdura' },
+              { name: 'Finocchi freschi', qty: 75, unit: 'g', cat: 'Verdura' },
               { name: 'Carote', qty: 75, unit: 'g', cat: 'Verdura' }
             ]
           },
@@ -1769,12 +1811,12 @@
           {
             slot: 'Colazione',
             kcal: 410,
-            title: 'Porridge: 50 g di Fiocchi d\'avena cotti in 200 ml di Latte + 100 g di Frutti di bosco/Cachi + 15 g di Mandorle',
-            recipe: '1. Cuoci 50 g di fiocchi d\'avena in 200 ml di latte per 4-5 minuti e completa con 100 g di frutti di bosco/cachi e 15 g di mandorle.',
+            title: 'Porridge: 50 g di Fiocchi d\'avena cotti in 200 ml di Latte + 100 g di Cachi / Kiwi + 15 g di Mandorle',
+            recipe: '1. Cuoci 50 g di fiocchi d\'avena in 200 ml di latte per 4-5 minuti e completa con 100 g di cachi/kiwi e 15 g di mandorle.',
             items: [
               { name: 'Fiocchi d\'avena', qty: 50, unit: 'g', cat: 'Forno' },
               { name: 'Latte / bevanda vegetale', qty: 200, unit: 'ml', cat: 'Frigo' },
-              { name: 'Frutti di bosco / Cachi', qty: 100, unit: 'g', cat: 'Frutta' },
+              { name: 'Cachi / Kiwi', qty: 100, unit: 'g', cat: 'Frutta' },
               { name: 'Mandorle sgusciate', qty: 15, unit: 'g', cat: 'Dispensa' }
             ]
           },
@@ -1806,11 +1848,11 @@
           {
             slot: 'Cena',
             kcal: 425,
-            title: '40 g di Tonno + 100 g di Mais scaldate con 25 g di Pane + 150 g di Spinaci o Bietole al vapore/padella',
-            recipe: '1. Salta 150 g di spinaci o bietole in padella e scalda 100 g di mais sgocciolato.\n2. Servi con 40 g di tonno al naturale e 25 g di pane tostato.',
+            title: '40 g di Tonno + 100 g di Pisellini scaldati con 25 g di Pane + 150 g di Spinaci o Bietole al vapore/padella',
+            recipe: '1. Salta 150 g di spinaci o bietole in padella e scalda 100 g di pisellini sgocciolati.\n2. Servi con 40 g di tonno al naturale e 25 g di pane tostato.',
             items: [
               { name: 'Tonno al naturale (sgocciolato)', qty: 40, unit: 'g', cat: 'Dispensa' },
-              { name: 'Mais dolce (sgocciolato)', qty: 100, unit: 'g', cat: 'Dispensa' },
+              { name: 'Pisellini (scolati)', qty: 100, unit: 'g', cat: 'Dispensa' },
               { name: 'Pane integrale', qty: 25, unit: 'g', cat: 'Forno' },
               { name: 'Spinaci o Bietole', qty: 150, unit: 'g', cat: 'Verdura' }
             ]
@@ -1838,13 +1880,13 @@
           {
             slot: 'Pranzo',
             kcal: 525,
-            title: 'Riso basmati (70 g) con 130 g di Petto di pollo a bocconcini ripassato con 150 g di Porri e Zucchine + 1 tsp Olio EVO',
-            recipe: '1. Cuoci 70 g di riso basmati.\n2. Rosola 130 g di petto di pollo a bocconcini in padella con 1 tsp di Olio EVO, poi aggiungi 150 g di porri e zucchine a rondelle e porta a cottura.',
+            title: 'Riso basmati (70 g) con 130 g di Petto di pollo a bocconcini ripassato con 150 g di Porri e Zucca + 1 tsp Olio EVO',
+            recipe: '1. Cuoci 70 g di riso basmati.\n2. Rosola 130 g di petto di pollo a bocconcini in padella con 1 tsp di Olio EVO, poi aggiungi 150 g di porri e zucca a dadini e porta a cottura.',
             items: [
               { name: 'Riso basmati / integrale', qty: 70, unit: 'g', cat: 'Forno' },
               { name: 'Petto di pollo (fresco)', qty: 130, unit: 'g', cat: 'Proteine' },
               { name: 'Porri', qty: 75, unit: 'g', cat: 'Verdura' },
-              { name: 'Zucchine', qty: 75, unit: 'g', cat: 'Verdura' }
+              { name: 'Zucca (a cubetti)', qty: 75, unit: 'g', cat: 'Verdura' }
             ]
           },
           {
@@ -1880,10 +1922,10 @@
           },
           {
             slot: 'Spuntino Mattina',
-            kcal: 105,
-            title: '1 Banana',
-            recipe: '1. Consuma 1 banana fresca.',
-            items: [{ name: 'Banane', qty: 1, unit: 'pz', cat: 'Frutta' }]
+            kcal: 90,
+            title: '2 Kiwi',
+            recipe: '1. Sbuccia e consuma 2 kiwi maturi.',
+            items: [{ name: 'Kiwi', qty: 2, unit: 'pz', cat: 'Frutta' }]
           },
           {
             slot: 'Pranzo',
@@ -1919,13 +1961,13 @@
           {
             slot: 'Colazione',
             kcal: 430,
-            title: 'Pancake (100 g albume + 50 g farina d\'avena) con 15 g di Crema di mandorle/nocciole 100% + 1 Banana',
-            recipe: '1. Mescola 100 g di albume e 50 g di farina d\'avena, cuoci in padella antiaderente e farcisci con 15 g di crema 100% frutta secca e 1 banana.',
+            title: 'Pancake (100 g albume + 50 g farina d\'avena) con 15 g di Crema di mandorle/nocciole 100% + 1 Arancia',
+            recipe: '1. Mescola 100 g di albume e 50 g di farina d\'avena, cuoci in padella antiaderente e farcisci con 15 g di crema 100% frutta secca e 1 arancia.',
             items: [
               { name: 'Albume d\'uovo', qty: 100, unit: 'ml', cat: 'Frigo' },
               { name: 'Farina d\'avena', qty: 50, unit: 'g', cat: 'Forno' },
               { name: 'Crema 100% mandorle/nocciole', qty: 15, unit: 'g', cat: 'Dispensa' },
-              { name: 'Banane', qty: 1, unit: 'pz', cat: 'Frutta' }
+              { name: 'Arance / Mandarini', qty: 1, unit: 'pz', cat: 'Frutta' }
             ]
           },
           {
@@ -1938,13 +1980,13 @@
           {
             slot: 'Pranzo',
             kcal: 495,
-            title: '1 Piadina integrale (50 g) con 150 g di Petto di tacchino piastrato + 150 g di Zucchine e Melanzane al forno/piastra + 1 tsp Olio EVO',
-            recipe: '1. Griglia 150 g di petto di tacchino a fettine e 150 g di zucchine e melanzane con 1 tsp di Olio EVO.\n2. Scalda la piadina integrale da 50 g e farcisci.',
+            title: '1 Piadina integrale (50 g) con 150 g di Petto di tacchino piastrato + 150 g di Radicchio e Zucca grigliati + 1 tsp Olio EVO',
+            recipe: '1. Griglia 150 g di petto di tacchino a fettine e 150 g di radicchio e zucca con 1 tsp di Olio EVO.\n2. Scalda la piadina integrale da 50 g e farcisci.',
             items: [
               { name: 'Piadine integrali', qty: 1, unit: 'pz', cat: 'Forno' },
               { name: 'Petto di tacchino (fresco)', qty: 150, unit: 'g', cat: 'Proteine' },
-              { name: 'Zucchine', qty: 75, unit: 'g', cat: 'Verdura' },
-              { name: 'Melanzane', qty: 75, unit: 'g', cat: 'Verdura' }
+              { name: 'Radicchio rosso', qty: 75, unit: 'g', cat: 'Verdura' },
+              { name: 'Zucca (a cubetti)', qty: 75, unit: 'g', cat: 'Verdura' }
             ]
           },
           {
@@ -2021,53 +2063,58 @@
       }
     };
 
-    /* 6 Piatti Unici Sostitutivi Bilanciati */
-    const SWAP_MEALS = [
+    /* 6 Piatti Unici Sostitutivi Bilanciati (Stagionali, senza mais, fagioli solo cannellini) */
+    const DEFAULT_SWAP_MEALS = [
       {
-        title: '70 g di Riso basmati + 150 g di Ceci in scatola + 150 g di Zucchine e Carote saltate + 1 tsp Olio EVO',
+        tag: 'Vegano',
+        title: '70 g di Riso basmati + 150 g di Ceci (scolati) + 150 g di Zucca e Porri saltati + 1 tsp Olio EVO',
         kcal: 510,
-        recipe: '1. Salta 150 g di zucchine e carote a cubetti con 150 g di ceci scolati e 1 tsp di Olio EVO.\n2. Unisci 70 g di riso basmati lessato e insaporisci con salsa di soia o rosmarino.',
+        recipe: '1. Salta 150 g di zucca a cubetti e porri a rondelle con 150 g di ceci scolati e 1 tsp di Olio EVO.\n2. Unisci 70 g di riso basmati lessato e insaporisci con rosmarino.',
         items: [
           { name: 'Riso basmati / integrale', qty: 70, unit: 'g', cat: 'Forno' },
           { name: 'Ceci (scolati)', qty: 150, unit: 'g', cat: 'Dispensa' },
-          { name: 'Zucchine', qty: 75, unit: 'g', cat: 'Verdura' },
-          { name: 'Carote', qty: 75, unit: 'g', cat: 'Verdura' }
+          { name: 'Zucca (a cubetti)', qty: 75, unit: 'g', cat: 'Verdura' },
+          { name: 'Porri', qty: 75, unit: 'g', cat: 'Verdura' }
         ]
       },
       {
-        title: '70 g di Pasta integrale + 100 g di Piselli + 80 g di Ricotta fresca + 150 g di Spinaci + 1 tsp Olio EVO',
+        tag: 'Vegetariano',
+        title: '70 g di Pasta integrale + 100 g di Pisellini + 80 g di Ricotta fresca + 150 g di Spinaci + 1 tsp Olio EVO',
         kcal: 505,
-        recipe: '1. Cuoci 70 g di pasta integrale insieme a 100 g di piselli e 150 g di spinaci negli ultimi minuti.\n2. Manteca fuori dal fuoco con 80 g di ricotta fresca e 1 tsp di Olio EVO.',
+        recipe: '1. Cuoci 70 g di pasta integrale insieme a 100 g di pisellini e 150 g di spinaci negli ultimi minuti.\n2. Manteca fuori dal fuoco con 80 g di ricotta fresca e 1 tsp di Olio EVO.',
         items: [
           { name: 'Pasta integrale', qty: 70, unit: 'g', cat: 'Forno' },
-          { name: 'Piselli (scolati)', qty: 100, unit: 'g', cat: 'Dispensa' },
+          { name: 'Pisellini (scolati)', qty: 100, unit: 'g', cat: 'Dispensa' },
           { name: 'Ricotta fresca', qty: 80, unit: 'g', cat: 'Frigo' },
           { name: 'Spinaci o Bietole', qty: 150, unit: 'g', cat: 'Verdura' }
         ]
       },
       {
-        title: '1 Piadina integrale (50 g) + 100 g di Albume strapazzato + 40 g di Scamorza + 150 g di Cavolo cappuccio + 1 tsp Olio EVO',
+        tag: 'Vegetariano',
+        title: '1 Piadina integrale (50 g) + 2 Uova strapazzate + 30 g di Scamorza + 150 g di Cavolo cappuccio + 1 tsp Olio EVO',
         kcal: 495,
-        recipe: '1. Strapazza 100 g di albume in padella antiaderente con 40 g di scamorza a cubetti.\n2. Farcisci la piadina integrale da 50 g e accompagna con 150 g di cavolo cappuccio.',
+        recipe: '1. Strapazza 2 uova in padella antiaderente con 30 g di scamorza a cubetti.\n2. Farcisci la piadina integrale da 50 g e accompagna con 150 g di cavolo cappuccio condito con 1 tsp di Olio EVO.',
         items: [
           { name: 'Piadine integrali', qty: 1, unit: 'pz', cat: 'Forno' },
-          { name: 'Albume d\'uovo', qty: 100, unit: 'ml', cat: 'Frigo' },
-          { name: 'Scamorza affumicata', qty: 40, unit: 'g', cat: 'Frigo' },
+          { name: 'Uova fresche', qty: 2, unit: 'pz', cat: 'Frigo' },
+          { name: 'Scamorza affumicata', qty: 30, unit: 'g', cat: 'Frigo' },
           { name: 'Cavolo cappuccio', qty: 150, unit: 'g', cat: 'Verdura' }
         ]
       },
       {
-        title: '70 g di Couscous + 130 g di Petto di pollo a straccetti + 150 g di Melanzane e Zucchine + 1 tsp Olio EVO',
+        tag: 'Onnivoro',
+        title: '70 g di Orzo perlato + 130 g di Petto di pollo a straccetti + 150 g di Broccoli e Carote + 1 tsp Olio EVO',
         kcal: 515,
-        recipe: '1. Reidrata 70 g di couscous.\n2. Cuoci in padella 130 g di straccetti di pollo con 150 g di melanzane e zucchine a dadini e 1 tsp di Olio EVO.',
+        recipe: '1. Lessa 70 g di orzo perlato.\n2. Cuoci in padella 130 g di straccetti di pollo con 150 g di cimette di broccoli, carote e 1 tsp di Olio EVO.',
         items: [
-          { name: 'Couscous', qty: 70, unit: 'g', cat: 'Forno' },
+          { name: 'Orzo perlato', qty: 70, unit: 'g', cat: 'Forno' },
           { name: 'Petto di pollo (fresco)', qty: 130, unit: 'g', cat: 'Proteine' },
-          { name: 'Melanzane', qty: 75, unit: 'g', cat: 'Verdura' },
-          { name: 'Zucchine', qty: 75, unit: 'g', cat: 'Verdura' }
+          { name: 'Broccoli o Cavolfiore', qty: 75, unit: 'g', cat: 'Verdura' },
+          { name: 'Carote', qty: 75, unit: 'g', cat: 'Verdura' }
         ]
       },
       {
+        tag: 'Onnivoro',
         title: '200 g di Patate lesse + 112 g di Tonno al naturale + 150 g di Finocchi e Carote + 1 tsp Olio EVO',
         kcal: 485,
         recipe: '1. Lessa 200 g di patate a cubetti, lascia intiepidire e unisci 112 g di tonno al naturale sgocciolato.\n2. Servi con 150 g di finocchi crudi e carote conditi con 1 tsp di Olio EVO e limone.',
@@ -2079,6 +2126,7 @@
         ]
       },
       {
+        tag: 'Vegano',
         title: '50 g di Pane di segale tostato + 130 g di Fagioli cannellini ripassati + 150 g di Broccoli al vapore + 1 tsp Olio EVO',
         kcal: 470,
         recipe: '1. Ripassa 130 g di fagioli cannellini in padella con rosmarino e 1 tsp di Olio EVO.\n2. Servi su 50 g di pane di segale tostato con 150 g di broccoli al vapore.',
@@ -2121,7 +2169,7 @@
     /* ==========================================================================
        4. STATO APPLICAZIONE, GESTIONE TEMA / COLORI & PERSISTENZA
     ========================================================================== */
-    const STORAGE_KEY = 'nutrifit_flow_state_v9';
+    const STORAGE_KEY = 'nutrifit_flow_state_v10';
 
     let appState = {
       dietMode: 'veg',
@@ -2129,6 +2177,7 @@
       selectedDietPlanId: 'autumn-default',
       dietPlans: [JSON.parse(JSON.stringify(DEFAULT_AUTUMN_DIET))],
       dietPlan: JSON.parse(JSON.stringify(DEFAULT_AUTUMN_DIET)),
+      customSwapMeals: JSON.parse(JSON.stringify(DEFAULT_SWAP_MEALS)),
       shopSelectedDays: [...DAYS_ORDER],
       shopPlanScope: 'both',
       shopChecked: {},
@@ -2157,8 +2206,8 @@
 
     let currentTabName = 'menu';
     let swapTarget = null;
+    let pasteJsonContext = 'auto';
 
-    /* Helper conversione colore Hex -> RGB e contrasto testo ottimale */
     function hexToRgbObj(hex) {
       const clean = (hex || '#10b981').replace('#', '').trim();
       const full = clean.length === 3 ? clean.split('').map(c => c + c).join('') : clean;
@@ -2190,7 +2239,6 @@
       const ts = appState.themeSettings;
       const root = document.documentElement;
 
-      // 1. Applica Light / Dark / Auto preservando perfettamente i token delle due modalità
       let effectiveMode = ts.colorMode || 'dark';
       if (effectiveMode === 'auto') {
         const prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
@@ -2198,7 +2246,6 @@
       }
       root.setAttribute('data-mode', effectiveMode);
 
-      // 2. Applica colori Primario e Accento personalizzati
       const primary = ts.primary || '#10b981';
       const accent = ts.accent || '#38bdf8';
       const pRgb = hexToRgbObj(primary);
@@ -2334,6 +2381,10 @@
       }
 
       appState.dietPlan = activePlan;
+
+      if (!Array.isArray(appState.customSwapMeals) || appState.customSwapMeals.length === 0) {
+        appState.customSwapMeals = JSON.parse(JSON.stringify(DEFAULT_SWAP_MEALS));
+      }
     }
 
     function getActiveDietPlan() {
@@ -2371,16 +2422,12 @@
     function loadLocalState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY)
+          || localStorage.getItem('nutrifit_flow_state_v9')
           || localStorage.getItem('nutrifit_flow_state_v8')
-          || localStorage.getItem('nutrifit_flow_state_v7')
-          || localStorage.getItem('nutrifit_flow_state_v6')
-          || localStorage.getItem('nutrifit_flow_state_v5');
+          || localStorage.getItem('nutrifit_flow_state_v7');
         if (raw) {
           const parsed = JSON.parse(raw);
           appState = Object.assign({}, appState, parsed);
-          if (typeof parsed.shopShowBothPlans === 'boolean' && !parsed.shopPlanScope) {
-            appState.shopPlanScope = parsed.shopShowBothPlans ? 'both' : (appState.dietMode || 'veg');
-          }
           if (!appState.dietPlan || typeof appState.dietPlan !== 'object') {
             appState.dietPlan = JSON.parse(JSON.stringify(DEFAULT_AUTUMN_DIET));
           }
@@ -2421,7 +2468,246 @@
     }
 
     /* ==========================================================================
-       5. NAVIGAZIONE TAB & SWIPE ORIZZONTALE SUL TELEFONO
+       5. IMPORTAZIONE / COPIA DIRETTA TRAMITE CODICE JSON (DIETA, VARIANTI, WORKOUT)
+    ========================================================================== */
+    function openPasteJsonModal(context = 'auto') {
+      pasteJsonContext = context;
+      const titleEl = document.getElementById('pasteJsonModalTitle');
+      const hintEl = document.getElementById('pasteJsonModalHint');
+      const areaEl = document.getElementById('pasteJsonTextarea');
+      const errEl = document.getElementById('pasteJsonErrorBox');
+
+      errEl.style.display = 'none';
+      areaEl.value = '';
+
+      if (context === 'workout') {
+        titleEl.textContent = '💪 Incolla Codice JSON Scheda Workout';
+        hintEl.innerHTML = 'Incolla qui il JSON della scheda allenamento (formato <code>{"name":"...","exercises":[...]}</code> oppure un array di schede) e premi <strong>Applica e Carica</strong>.';
+        areaEl.placeholder = '{\n  "name": "🔥 Circuito 20 Min",\n  "subtitle": "3 round",\n  "exercises": [\n    { "name": "Squat", "reps": "15 rip", "desc": "Schiena dritta" }\n  ]\n}';
+      } else if (context === 'diet') {
+        titleEl.textContent = '🥗 Incolla Codice JSON Piano Alimentare';
+        hintEl.innerHTML = 'Incolla qui il JSON della dieta (o delle varianti) e premi <strong>Applica e Carica</strong>: verrà aggiunto ai tuoi piani e attivato subito.';
+        areaEl.placeholder = 'Incolla qui il testo JSON della dieta...';
+      } else {
+        titleEl.textContent = '📥 Incolla Codice JSON Diretto';
+        hintEl.innerHTML = 'Incolla qui qualsiasi codice JSON (<strong>Dieta</strong>, <strong>Varianti</strong>, <strong>Scheda Workout</strong> o <strong>Backup</strong>): l\'app riconosce il formato automaticamente.';
+        areaEl.placeholder = 'Incolla qui il codice JSON...';
+      }
+
+      document.getElementById('pasteJsonModal').classList.add('open');
+    }
+
+    function closePasteJsonModal() {
+      document.getElementById('pasteJsonModal').classList.remove('open');
+    }
+
+    async function pasteFromClipboardDirect() {
+      const errEl = document.getElementById('pasteJsonErrorBox');
+      errEl.style.display = 'none';
+      try {
+        if (navigator.clipboard && navigator.clipboard.readText) {
+          const text = await navigator.clipboard.readText();
+          if (text) {
+            document.getElementById('pasteJsonTextarea').value = text;
+            showToast('Testo incollato dagli appunti');
+            return;
+          }
+        }
+        errEl.textContent = 'Tieni premuto dentro il riquadro qui sopra e tocca "Incolla".';
+        errEl.style.display = 'block';
+      } catch (e) {
+        errEl.textContent = 'Accesso automatico agli appunti bloccato dal browser: tieni premuto dentro il riquadro sopra e tocca "Incolla".';
+        errEl.style.display = 'block';
+      }
+    }
+
+    function mergeImportedDietPlans(incomingPlans) {
+      syncDietPlansStructure();
+      let lastImportedId = null;
+
+      incomingPlans.forEach((plan, idx) => {
+        if (!plan || typeof plan !== 'object') return;
+        const cleanPlan = JSON.parse(JSON.stringify(plan));
+        if (!cleanPlan.id) cleanPlan.id = 'diet_' + Date.now() + '_' + idx;
+        if (!cleanPlan.name) cleanPlan.name = '🥗 Piano Importato #' + (appState.dietPlans.length + 1);
+
+        const existingIdx = appState.dietPlans.findIndex(p => p.id === cleanPlan.id);
+        if (existingIdx >= 0) {
+          appState.dietPlans[existingIdx] = cleanPlan;
+        } else {
+          appState.dietPlans.push(cleanPlan);
+        }
+        lastImportedId = cleanPlan.id;
+      });
+
+      if (lastImportedId) {
+        appState.selectedDietPlanId = lastImportedId;
+        appState.dietPlan = appState.dietPlans.find(p => p.id === lastImportedId);
+      }
+    }
+
+    function mergeImportedWorkouts(incomingWorkouts) {
+      if (!Array.isArray(appState.workouts)) appState.workouts = [];
+      let lastId = null;
+
+      incomingWorkouts.forEach((wk, idx) => {
+        if (!wk || typeof wk !== 'object' || !Array.isArray(wk.exercises)) return;
+        const cleanWk = {
+          id: wk.id || ('wk_' + Date.now() + '_' + idx),
+          name: wk.name || ('💪 Scheda Importata #' + (appState.workouts.length + 1)),
+          subtitle: wk.subtitle || 'Scheda importata da JSON',
+          exercises: wk.exercises.map(ex => ({
+            name: ex.name || 'Esercizio',
+            reps: ex.reps || '3 serie',
+            desc: ex.desc || 'Esecuzione controllata.'
+          }))
+        };
+        const existingIdx = appState.workouts.findIndex(w => w.id === cleanWk.id);
+        if (existingIdx >= 0) {
+          appState.workouts[existingIdx] = cleanWk;
+        } else {
+          appState.workouts.push(cleanWk);
+        }
+        lastId = cleanWk.id;
+      });
+
+      if (lastId) {
+        appState.selectedWorkoutId = lastId;
+      }
+    }
+
+    function applyIncomingJsonPayload(parsed) {
+      if (!parsed || typeof parsed !== 'object') {
+        throw new Error('Formato JSON non riconosciuto.');
+      }
+
+      let importedSomething = false;
+
+      // Caso A: Array diretto (di schede workout oppure di piani dieta)
+      if (Array.isArray(parsed)) {
+        if (parsed.length > 0 && Array.isArray(parsed[0].exercises)) {
+          mergeImportedWorkouts(parsed);
+          importedSomething = true;
+        } else if (parsed.length > 0 && (parsed[0].veg || parsed[0].omn)) {
+          mergeImportedDietPlans(parsed);
+          importedSomething = true;
+        }
+      } else {
+        // Caso B: Piani dieta (array dietPlans o singolo dietPlan o oggetto con veg/omn)
+        if (Array.isArray(parsed.dietPlans) && parsed.dietPlans.length > 0) {
+          mergeImportedDietPlans(parsed.dietPlans);
+          importedSomething = true;
+        } else if (parsed.dietPlan && typeof parsed.dietPlan === 'object' && (parsed.dietPlan.veg || parsed.dietPlan.omn)) {
+          mergeImportedDietPlans([parsed.dietPlan]);
+          importedSomething = true;
+        } else if (parsed.veg || parsed.omn) {
+          mergeImportedDietPlans([parsed]);
+          importedSomething = true;
+        }
+
+        // Caso C: Varianti pasti sostitutive
+        if (Array.isArray(parsed.customSwapMeals) && parsed.customSwapMeals.length > 0) {
+          appState.customSwapMeals = JSON.parse(JSON.stringify(parsed.customSwapMeals));
+          importedSomething = true;
+        }
+
+        // Caso D: Schede workout (array workouts o singola scheda con exercises)
+        if (Array.isArray(parsed.workouts) && parsed.workouts.length > 0) {
+          mergeImportedWorkouts(parsed.workouts);
+          importedSomething = true;
+        } else if (Array.isArray(parsed.exercises)) {
+          mergeImportedWorkouts([parsed]);
+          importedSomething = true;
+        }
+
+        // Caso E: Altri campi da backup completo
+        if (parsed.dietMode && ['veg', 'omn'].includes(parsed.dietMode)) {
+          appState.dietMode = parsed.dietMode;
+        }
+        if (Array.isArray(parsed.weights)) {
+          appState.weights = parsed.weights;
+          importedSomething = true;
+        }
+        if (typeof parsed.goalWeight === 'number') {
+          appState.goalWeight = parsed.goalWeight;
+        }
+        if (Array.isArray(parsed.calories)) {
+          appState.calories = parsed.calories;
+          importedSomething = true;
+        }
+        if (parsed.themeSettings && typeof parsed.themeSettings === 'object') {
+          appState.themeSettings = Object.assign({}, appState.themeSettings, parsed.themeSettings);
+          importedSomething = true;
+        }
+      }
+
+      if (!importedSomething) {
+        throw new Error('Il JSON non contiene piani dieta, varianti o schede workout validi.');
+      }
+
+      normalizeActivePlanModes();
+      applyThemeSettings();
+      saveState(true);
+      renderMenuView();
+      renderShoppingView();
+      renderWorkoutView();
+      renderStatsView();
+      updateAuthUI();
+    }
+
+    function applyPastedJSON() {
+      const errEl = document.getElementById('pasteJsonErrorBox');
+      errEl.style.display = 'none';
+
+      let raw = (document.getElementById('pasteJsonTextarea').value || '').trim();
+      if (!raw) {
+        errEl.textContent = 'Incolla prima un codice JSON valido nel campo di testo.';
+        errEl.style.display = 'block';
+        return;
+      }
+
+      // Rimuove eventuali delimitatori markdown ```json ... ```
+      raw = raw.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '').trim();
+
+      try {
+        const parsed = JSON.parse(raw);
+        applyIncomingJsonPayload(parsed);
+        closePasteJsonModal();
+        showToast('Codice JSON importato e attivato!');
+      } catch (err) {
+        errEl.textContent = 'JSON non valido: ' + err.message;
+        errEl.style.display = 'block';
+      }
+    }
+
+    function copyWorkoutJSON() {
+      const active = appState.workouts.find(w => w.id === appState.selectedWorkoutId) || appState.workouts[0];
+      if (!active) return;
+      const jsonStr = JSON.stringify(active, null, 2);
+      navigator.clipboard.writeText(jsonStr).then(() => {
+        showToast('JSON scheda "' + active.name + '" copiato!');
+      }).catch(() => {
+        showToast('Impossibile copiare negli appunti');
+      });
+    }
+
+    function copyCurrentStateJSON() {
+      const exportObj = {
+        dietMode: appState.dietMode,
+        selectedDietPlanId: appState.selectedDietPlanId,
+        dietPlans: appState.dietPlans,
+        customSwapMeals: appState.customSwapMeals,
+        workouts: appState.workouts
+      };
+      navigator.clipboard.writeText(JSON.stringify(exportObj, null, 2)).then(() => {
+        showToast('JSON completo copiato negli appunti!');
+      }).catch(() => {
+        showToast('Impossibile copiare negli appunti');
+      });
+    }
+
+    /* ==========================================================================
+       6. NAVIGAZIONE TAB & SWIPE ORIZZONTALE SUL TELEFONO
     ========================================================================== */
     function switchTab(tabName, swipeDirection = '') {
       if (tabName === 'cloud') tabName = 'settings';
@@ -2492,7 +2778,7 @@
     }
 
     /* ==========================================================================
-       6. RENDERING MENÙ SETTIMANALE, SWITCH DIETE & SOSTITUZIONI
+       7. RENDERING MENÙ SETTIMANALE, SWITCH DIETE & SOSTITUZIONI
     ========================================================================== */
     function selectDietPlan(planId) {
       const found = appState.dietPlans.find(p => p.id === planId);
@@ -2504,6 +2790,18 @@
       renderMenuView();
       renderShoppingView();
       showToast('Piano selezionato: ' + found.name);
+    }
+
+    function deleteCurrentDietPlan() {
+      if (appState.dietPlans.length <= 1) return;
+      appState.dietPlans = appState.dietPlans.filter(p => p.id !== appState.selectedDietPlanId);
+      appState.selectedDietPlanId = appState.dietPlans[0].id;
+      appState.dietPlan = appState.dietPlans[0];
+      normalizeActivePlanModes();
+      saveState(true);
+      renderMenuView();
+      renderShoppingView();
+      showToast('Piano eliminato');
     }
 
     function setDietMode(mode) {
@@ -2615,12 +2913,14 @@
     }
 
     function openSwapModal(mealIdx) {
+      syncDietPlansStructure();
       swapTarget = { planId: appState.selectedDietPlanId, mode: appState.dietMode, day: appState.selectedDay, idx: mealIdx };
       const list = document.getElementById('swapOptionsList');
-      list.innerHTML = SWAP_MEALS.map((opt, i) => `
+      const swapList = appState.customSwapMeals;
+      list.innerHTML = swapList.map((opt, i) => `
         <div class="meal-item" style="margin-bottom:8px;">
           <div class="meal-top">
-            <span class="meal-slot">Alternativa #${i + 1}</span>
+            <span class="meal-slot">${opt.tag ? opt.tag + ' • ' : ''}Alternativa #${i + 1}</span>
             <span class="meal-kcal">~${opt.kcal} kcal</span>
           </div>
           <div class="meal-title" style="font-size:13px;">${opt.title}</div>
@@ -2637,7 +2937,7 @@
 
     function applyMealSwap(swapIdx) {
       if (!swapTarget) return;
-      const chosen = SWAP_MEALS[swapIdx];
+      const chosen = appState.customSwapMeals[swapIdx];
       const activePlan = getActiveDietPlan();
       const currentMeal = activePlan[swapTarget.mode][swapTarget.day][swapTarget.idx];
       activePlan[swapTarget.mode][swapTarget.day][swapTarget.idx] = {
@@ -2655,7 +2955,7 @@
     }
 
     /* ==========================================================================
-       7. LISTA DELLA SPESA LOGICA PER CORSIE & UNITÀ D'ACQUISTO REALI
+       8. LISTA DELLA SPESA LOGICA PER CORSIE & UNITÀ D'ACQUISTO REALI
     ========================================================================== */
     function setShopPlanScope(scope) {
       const avail = getAvailablePlanModes();
@@ -2717,13 +3017,13 @@
       const rawCat = item.cat || 'Dispensa';
 
       if (rawCat === 'Ortofrutta') {
-        if (n.includes('banan') || n.includes('mel') || n.includes('per') || n.includes('frutti di bosco') || n.includes('cach')) {
+        if (n.includes('banan') || n.includes('mel') || n.includes('per') || n.includes('kiwi') || n.includes('aranc') || n.includes('mandarin') || n.includes('cach')) {
           return 'Frutta';
         }
         return 'Verdura';
       }
       if (rawCat === 'Latticini') return 'Frigo';
-      if (n.includes('tonno') || n.includes('fagiol') || n.includes('ceci') || n.includes('pisell') || n.includes('mais')) {
+      if (n.includes('tonno') || n.includes('fagiol') || n.includes('ceci') || n.includes('pisell')) {
         return 'Dispensa';
       }
       if (['Verdura', 'Frutta', 'Proteine', 'Frigo', 'Forno', 'Dispensa'].includes(rawCat)) {
@@ -2758,15 +3058,18 @@
         } else if (n.includes('fagiol') || n.includes('ceci')) {
           const cans = Math.max(1, Math.ceil(q / 240));
           packHint = cans === 1 ? '1 lattina (240 g sgocc.)' : `~${cans} lattine da 240 g`;
-        } else if (n.includes('pisell') || n.includes('mais')) {
+        } else if (n.includes('pisell')) {
           const cans = Math.max(1, Math.ceil(q / 140));
           packHint = cans === 1 ? '1 lattina piccola' : `~${cans} lattine piccole`;
         } else if (n.includes('mozzarella')) {
           const packs = Math.max(1, Math.round(q / 100));
-          packHint = packs === 1 ? '1 panetto da 100 g' : `${packs} panetti da 100 g`;
+          packHint = packs === 1 ? '1 panetto da 100-125 g' : `${packs} panetti da 100-125 g`;
         }
       } else if (u === 'pz') {
-        if (n.includes('banan')) {
+        if (n.includes('uova')) {
+          const boxes = Math.ceil(q / 6);
+          packHint = boxes === 1 ? '1 conf. da 6 uova' : `${boxes} conf. da 6 uova`;
+        } else if (n.includes('banan')) {
           packHint = `~${(q * 0.15).toFixed(2).replace(/\.?0+$/, '')} kg (1 casco)`;
         } else if (n.includes('mel')) {
           packHint = `~${(q * 0.18).toFixed(2).replace(/\.?0+$/, '')} kg`;
@@ -2858,9 +3161,9 @@
         'Verdura': '🥬 Verdura Fresca (Ortofrutta)',
         'Frutta': '🍎 Frutta Fresca (Ortofrutta)',
         'Proteine': '🥩 Carne, Affettati & Alternativa Veg',
-        'Frigo': '🧀 Banco Frigo (Latticini, Formaggi & Albume)',
+        'Frigo': '🧀 Banco Frigo (Uova, Latticini & Formaggi)',
         'Forno': '🥖 Panetteria, Cereali & Colazione',
-        'Dispensa': '🥫 Dispensa (Scatolame, Legumi & Frutta Secca)'
+        'Dispensa': '🥫 Dispensa (Legumi, Pisellini & Frutta Secca)'
       };
 
       const container = document.getElementById('shoppingListContainer');
@@ -2931,7 +3234,7 @@
     }
 
     /* ==========================================================================
-       8. WORKOUT & HIIT
+       9. WORKOUT & HIIT
     ========================================================================== */
     function selectWorkout(workoutId) {
       if (!workoutId) return;
@@ -3033,7 +3336,7 @@
     }
 
     /* ==========================================================================
-       9. STATISTICHE PESO & BILANCIO CALORICO (CON ELIMINAZIONE PESATE E CALORIE)
+       10. STATISTICHE PESO & BILANCIO CALORICO (CON ELIMINAZIONE PESATE E CALORIE)
     ========================================================================== */
     function logWeightEntry() {
       const val = parseFloat(document.getElementById('inputWeight').value);
@@ -3175,7 +3478,7 @@
     }
 
     /* ==========================================================================
-       10. LOGIN GOOGLE, CLOUD SYNC & SPAZIO CONDIVISO VELOCE (NF-XXXXXX)
+       11. LOGIN GOOGLE, CLOUD SYNC & SPAZIO CONDIVISO VELOCE (NF-XXXXXX)
     ========================================================================== */
     function updateAuthUI() {
       const signedOut = document.getElementById('authSignedOutBox');
@@ -3320,6 +3623,7 @@
           selectedDietPlanId: appState.selectedDietPlanId,
           dietPlans: JSON.stringify(appState.dietPlans),
           dietPlan: JSON.stringify(appState.dietPlan),
+          customSwapMeals: JSON.stringify(appState.customSwapMeals),
           shopChecked: JSON.stringify(appState.shopChecked),
           customShopItems: JSON.stringify(appState.customShopItems),
           updatedAt: Date.now()
@@ -3396,6 +3700,7 @@
           if (data.selectedDietPlanId) appState.selectedDietPlanId = data.selectedDietPlanId;
           if (data.dietPlans) appState.dietPlans = JSON.parse(data.dietPlans);
           if (data.dietPlan) appState.dietPlan = JSON.parse(data.dietPlan);
+          if (data.customSwapMeals) appState.customSwapMeals = JSON.parse(data.customSwapMeals);
           if (data.shopChecked) appState.shopChecked = JSON.parse(data.shopChecked);
           if (data.customShopItems) appState.customShopItems = JSON.parse(data.customShopItems);
           appState.updatedAt = data.updatedAt;
@@ -3415,6 +3720,7 @@
           selectedDietPlanId: appState.selectedDietPlanId,
           dietPlans: JSON.stringify(appState.dietPlans),
           dietPlan: JSON.stringify(appState.dietPlan),
+          customSwapMeals: JSON.stringify(appState.customSwapMeals),
           shopChecked: JSON.stringify(appState.shopChecked),
           customShopItems: JSON.stringify(appState.customShopItems),
           updatedAt: appState.updatedAt
@@ -3441,7 +3747,7 @@
     }
 
     /* ==========================================================================
-       11. BACKUP JSON, REGOLE FIRESTORE & RIPRISTINO PIANO AUTUNNALE
+       12. BACKUP FILE JSON, REGOLE FIRESTORE & RIPRISTINO PIANO AUTUNNALE
     ========================================================================== */
     function exportBackupJSON() {
       const blob = new Blob([JSON.stringify(appState, null, 2)], { type: 'application/json' });
@@ -3460,16 +3766,8 @@
       reader.onload = (e) => {
         try {
           const imported = JSON.parse(e.target.result);
-          appState = Object.assign({}, appState, imported);
-          normalizeActivePlanModes();
-          applyThemeSettings();
-          saveState(true);
-          renderMenuView();
-          renderShoppingView();
-          renderWorkoutView();
-          renderStatsView();
-          updateAuthUI();
-          showToast('Backup importato con successo!');
+          applyIncomingJsonPayload(imported);
+          showToast('File JSON importato con successo!');
         } catch (err) {
           showToast('File JSON non valido');
         }
@@ -3499,6 +3797,7 @@ service cloud.firestore {
       appState.dietPlans = [freshDefault];
       appState.selectedDietPlanId = freshDefault.id;
       appState.dietPlan = freshDefault;
+      appState.customSwapMeals = JSON.parse(JSON.stringify(DEFAULT_SWAP_MEALS));
       appState.shopChecked = {};
       normalizeActivePlanModes();
       saveState(true);
@@ -3507,7 +3806,6 @@ service cloud.firestore {
       showToast('Piano Autunnale ripristinato!');
     }
 
-    /* Aggiorna il tema automaticamente se impostato su "Sistema" */
     if (window.matchMedia) {
       window.matchMedia('(prefers-color-scheme: light)').addEventListener('change', () => {
         if (appState.themeSettings && appState.themeSettings.colorMode === 'auto') {
