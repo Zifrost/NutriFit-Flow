@@ -296,7 +296,14 @@
       border-color: var(--primary);
     }
 
-    /* Diet Mode Switch */
+    /* Diet Mode & Plan Switch */
+    .plan-selector-bar {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
     .mode-switch {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -330,6 +337,37 @@
     .mode-btn.active-accent {
       background: var(--accent);
       color: #062033;
+    }
+
+    /* Chip Strip for Quick Switching (Workouts / Diet Plans) */
+    .chip-scroll-strip {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 10px;
+      scrollbar-width: none;
+    }
+    .chip-scroll-strip::-webkit-scrollbar {
+      display: none;
+    }
+    .quick-chip {
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #0b1221;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: 0.15s ease;
+    }
+    .quick-chip.active {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
     }
 
     /* Day Strip */
@@ -504,10 +542,6 @@
       font-size: 13.5px;
       font-weight: 600;
       word-break: break-word;
-    }
-    .shop-sub-hint {
-      font-size: 11px;
-      color: var(--muted);
     }
     .shop-qty-wrap {
       text-align: right;
@@ -735,13 +769,19 @@
     <section id="view-menu" class="view active">
       <div class="card">
         <div class="card-header">
-          <h2 class="card-title">🍂 Piano Alimentare Autunnale</h2>
+          <h2 class="card-title" id="menuCardTitle">🍂 Piano Alimentare Autunnale</h2>
           <span class="badge">7 Giorni</span>
         </div>
 
+        <!-- Selettore Piano Multi-Dieta (visibile solo se ci sono 2+ piani salvati) -->
+        <div class="plan-selector-bar" id="dietPlanSelectorWrap" style="display:none;">
+          <select id="dietPlanSelect" onchange="selectDietPlan(this.value)"></select>
+        </div>
+
+        <!-- Switch Vegetariano / Onnivoro -->
         <div class="mode-switch" id="menuModeSwitch">
-          <button class="mode-btn active" id="btnModeVeg" onclick="setDietMode('veg')">🌿 Piano Vegetariano</button>
-          <button class="mode-btn" id="btnModeOmn" onclick="setDietMode('omn')">🥩 Piano Onnivoro</button>
+          <button type="button" class="mode-btn active" id="btnModeVeg" onclick="setDietMode('veg')">🌿 Piano Vegetariano</button>
+          <button type="button" class="mode-btn" id="btnModeOmn" onclick="setDietMode('omn')">🥩 Piano Onnivoro</button>
         </div>
 
         <div class="day-strip" id="menuDayStrip"></div>
@@ -761,11 +801,16 @@
           </div>
         </div>
 
+        <!-- Selettore Piano Multi-Dieta anche in Spesa (se presenti più piani) -->
+        <div class="plan-selector-bar" id="shopDietPlanSelectorWrap" style="display:none;">
+          <select id="shopDietPlanSelect" onchange="selectDietPlan(this.value)"></select>
+        </div>
+
         <!-- Switch dedicato nella scheda Spesa tra Vegetariano, Onnivoro ed Entrambi -->
         <div class="mode-switch triple" id="shopModeSwitch">
-          <button class="mode-btn" id="btnShopModeVeg" onclick="setShopPlanScope('veg')">🌿 Vegetariano</button>
-          <button class="mode-btn" id="btnShopModeOmn" onclick="setShopPlanScope('omn')">🥩 Onnivoro</button>
-          <button class="mode-btn active-accent" id="btnShopModeBoth" onclick="setShopPlanScope('both')">🔄 Entrambi</button>
+          <button type="button" class="mode-btn" id="btnShopModeVeg" onclick="setShopPlanScope('veg')">🌿 Vegetariano</button>
+          <button type="button" class="mode-btn" id="btnShopModeOmn" onclick="setShopPlanScope('omn')">🥩 Onnivoro</button>
+          <button type="button" class="mode-btn active-accent" id="btnShopModeBoth" onclick="setShopPlanScope('both')">🔄 Entrambi</button>
         </div>
 
         <p style="margin:0 0 10px; font-size:13px; color:var(--muted);">
@@ -773,16 +818,16 @@
         </p>
 
         <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px;">
-          <button class="btn btn-sm btn-primary" onclick="selectAllShopDays(true)">Tutta la settimana (7 gg)</button>
-          <button class="btn btn-sm" onclick="selectAllShopDays(false)">Azzera giorni</button>
-          <button class="btn btn-sm btn-danger" onclick="clearCheckedShopping()">Pulisci spuntati</button>
+          <button type="button" class="btn btn-sm btn-primary" onclick="selectAllShopDays(true)">Tutta la settimana (7 gg)</button>
+          <button type="button" class="btn btn-sm" onclick="selectAllShopDays(false)">Azzera giorni</button>
+          <button type="button" class="btn btn-sm btn-danger" onclick="clearCheckedShopping()">Pulisci spuntati</button>
         </div>
 
         <div class="day-filter-grid" id="shopDayGrid"></div>
 
         <div style="display:flex; gap:8px; margin-top:8px;">
           <input type="text" id="customShopItem" placeholder="Aggiungi articolo extra (es. Caffè 250 g, Carta forno)..." />
-          <button class="btn btn-primary" onclick="addCustomShopItem()">+</button>
+          <button type="button" class="btn btn-primary" onclick="addCustomShopItem()">+</button>
         </div>
 
         <div id="shoppingListContainer"></div>
@@ -794,11 +839,15 @@
       <div class="card">
         <div class="card-header">
           <h2 class="card-title">💪 Schede Allenamento &amp; HIIT</h2>
-          <button class="btn btn-sm btn-primary" onclick="openNewWorkoutModal()">+ Nuova Scheda</button>
+          <button type="button" class="btn btn-sm btn-primary" onclick="openNewWorkoutModal()">+ Nuova Scheda</button>
         </div>
 
+        <!-- Pillole rapide per switch istantaneo tra schede -->
+        <div class="chip-scroll-strip" id="workoutQuickChips"></div>
+
+        <!-- Menu a tendina sincronizzato -->
         <div style="margin-bottom:12px;">
-          <select id="workoutSelect" onchange="renderWorkoutView()"></select>
+          <select id="workoutSelect" onchange="selectWorkout(this.value)"></select>
         </div>
 
         <div id="workoutDetailsContainer"></div>
@@ -833,8 +882,8 @@
           <input type="number" step="0.1" id="inputGoalWeight" placeholder="Obiettivo (es. 70.0)" />
         </div>
         <div style="display:flex; gap:8px; margin-bottom:12px;">
-          <button class="btn btn-primary" style="flex:1;" onclick="logWeightEntry()">Salva Pesata</button>
-          <button class="btn" onclick="saveGoalWeight()">Imposta Obiettivo</button>
+          <button type="button" class="btn btn-primary" style="flex:1;" onclick="logWeightEntry()">Salva Pesata</button>
+          <button type="button" class="btn" onclick="saveGoalWeight()">Imposta Obiettivo</button>
         </div>
 
         <div id="weightChartBox" style="background:#0b1221; border:1px solid var(--border); border-radius:12px; padding:10px;"></div>
@@ -849,7 +898,7 @@
           <input type="number" id="inputKcalIn" placeholder="Kcal assunte (es. 1750)" />
           <input type="number" id="inputKcalOut" placeholder="Kcal bruciate (es. 320)" />
         </div>
-        <button class="btn btn-accent" style="width:100%; margin-bottom:12px;" onclick="logCalorieEntry()">Registra Giornata</button>
+        <button type="button" class="btn btn-accent" style="width:100%; margin-bottom:12px;" onclick="logCalorieEntry()">Registra Giornata</button>
         <div id="calorieHistoryList"></div>
       </div>
     </section>
@@ -866,7 +915,7 @@
           <p style="margin:0 0 12px; font-size:13.5px; color:var(--muted);">
             Accedi con Google per sincronizzare automaticamente dieta, spesa, pesate e scheda allenamento tra telefono e PC.
           </p>
-          <button class="btn btn-primary" style="width:100%;" onclick="signInWithGoogle()">
+          <button type="button" class="btn btn-primary" style="width:100%;" onclick="signInWithGoogle()">
             🔐 Accedi con Google
           </button>
         </div>
@@ -878,8 +927,8 @@
               <div style="font-size:12px; color:var(--muted);" id="userEmailLabel">—</div>
             </div>
             <div style="display:flex; gap:6px;">
-              <button class="btn btn-sm btn-primary" onclick="pushUserCloudState()">⬆️ Salva ora</button>
-              <button class="btn btn-sm btn-danger" onclick="signOutGoogle()">Esci</button>
+              <button type="button" class="btn btn-sm btn-primary" onclick="pushUserCloudState()">⬆️ Salva ora</button>
+              <button type="button" class="btn btn-sm btn-danger" onclick="signOutGoogle()">Esci</button>
             </div>
           </div>
         </div>
@@ -898,13 +947,13 @@
         </p>
 
         <div id="sharedInactiveBox">
-          <button class="btn btn-primary" id="btnCreateSpace" style="width:100%; margin-bottom:10px;" onclick="createNewSharedSpace()">
+          <button type="button" class="btn btn-primary" id="btnCreateSpace" style="width:100%; margin-bottom:10px;" onclick="createNewSharedSpace()">
             ➕ Genera Nuovo Codice Invito
           </button>
 
           <div style="display:flex; gap:8px;">
             <input type="text" id="inputJoinCode" placeholder="Codice invito (es. NF-A8K2)" style="text-transform:uppercase;" />
-            <button class="btn btn-accent" id="btnJoinSpace" onclick="joinExistingSharedSpace()">Unisciti</button>
+            <button type="button" class="btn btn-accent" id="btnJoinSpace" onclick="joinExistingSharedSpace()">Unisciti</button>
           </div>
         </div>
 
@@ -913,10 +962,10 @@
             <div style="font-size:11px; color:var(--muted); text-transform:uppercase; font-weight:700;">Codice Spazio Attivo</div>
             <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:4px;">
               <span style="font-size:20px; font-weight:900; letter-spacing:0.08em; color:var(--accent);" id="activeSpaceCodeText">NF-XXXX</span>
-              <button class="btn btn-sm btn-accent" onclick="copyInviteCode()">📋 Copia Codice</button>
+              <button type="button" class="btn btn-sm btn-accent" onclick="copyInviteCode()">📋 Copia Codice</button>
             </div>
           </div>
-          <button class="btn btn-sm btn-danger" onclick="leaveSharedSpace()">Disconnetti Spazio Condiviso</button>
+          <button type="button" class="btn btn-sm btn-danger" onclick="leaveSharedSpace()">Disconnetti Spazio Condiviso</button>
         </div>
 
         <div id="sharedErrorBox" class="alert-box error" style="display:none;"></div>
@@ -927,10 +976,10 @@
           <h2 class="card-title">💾 Backup &amp; Regole Firestore</h2>
         </div>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button class="btn btn-sm" onclick="exportBackupJSON()">⬇️ Esporta Backup JSON</button>
-          <button class="btn btn-sm" onclick="document.getElementById('importFileInput').click()">⬆️ Importa JSON</button>
-          <button class="btn btn-sm" onclick="copyFirestoreRules()">📋 Copia Regole Firestore</button>
-          <button class="btn btn-sm btn-danger" onclick="resetDefaultAutumnPlan()">🔄 Ripristina Piano Autunnale</button>
+          <button type="button" class="btn btn-sm" onclick="exportBackupJSON()">⬇️ Esporta Backup JSON</button>
+          <button type="button" class="btn btn-sm" onclick="document.getElementById('importFileInput').click()">⬆️ Importa JSON</button>
+          <button type="button" class="btn btn-sm" onclick="copyFirestoreRules()">📋 Copia Regole Firestore</button>
+          <button type="button" class="btn btn-sm btn-danger" onclick="resetDefaultAutumnPlan()">🔄 Ripristina Piano Autunnale</button>
           <input type="file" id="importFileInput" accept=".json" style="display:none;" onchange="importBackupJSON(event)" />
         </div>
       </div>
@@ -943,7 +992,7 @@
     <div class="modal-box">
       <div class="card-header">
         <h3 class="card-title">🔄 Sostituisci Piatto</h3>
-        <button class="btn btn-sm" onclick="closeSwapModal()">✕</button>
+        <button type="button" class="btn btn-sm" onclick="closeSwapModal()">✕</button>
       </div>
       <p style="font-size:13px; color:var(--muted); margin-top:0;">
         Scegli uno dei 6 piatti unici bilanciati compatibili con la spesa settimanale:
@@ -957,7 +1006,7 @@
     <div class="modal-box">
       <div class="card-header">
         <h3 class="card-title">➕ Nuova Scheda Allenamento</h3>
-        <button class="btn btn-sm" onclick="closeNewWorkoutModal()">✕</button>
+        <button type="button" class="btn btn-sm" onclick="closeNewWorkoutModal()">✕</button>
       </div>
       <div style="margin-bottom:8px;">
         <input type="text" id="newWorkoutName" placeholder="Titolo scheda (es. Total Body 35 Min)" />
@@ -965,29 +1014,29 @@
       <div style="margin-bottom:10px;">
         <textarea id="newWorkoutExercises" rows="5" placeholder="Un esercizio per riga nel formato:&#10;Squat a corpo libero | 4x15 | Schiena dritta, scendi parallelo al pavimento&#10;Plank isometria | 3x45 sec | Addome contratto e glutei attivi"></textarea>
       </div>
-      <button class="btn btn-primary" style="width:100%;" onclick="saveNewWorkout()">Salva Scheda</button>
+      <button type="button" class="btn btn-primary" style="width:100%;" onclick="saveNewWorkout()">Salva Scheda</button>
     </div>
   </div>
 
   <!-- Navigazione Inferiore -->
   <nav class="bottom-nav">
-    <button class="nav-btn active" id="nav-menu" onclick="switchTab('menu')">
+    <button type="button" class="nav-btn active" id="nav-menu" onclick="switchTab('menu')">
       <span class="nav-ico">🥗</span>
       <span>Menù</span>
     </button>
-    <button class="nav-btn" id="nav-shop" onclick="switchTab('shop')">
+    <button type="button" class="nav-btn" id="nav-shop" onclick="switchTab('shop')">
       <span class="nav-ico">🛒</span>
       <span>Spesa</span>
     </button>
-    <button class="nav-btn" id="nav-workout" onclick="switchTab('workout')">
+    <button type="button" class="nav-btn" id="nav-workout" onclick="switchTab('workout')">
       <span class="nav-ico">💪</span>
       <span>Workout</span>
     </button>
-    <button class="nav-btn" id="nav-stats" onclick="switchTab('stats')">
+    <button type="button" class="nav-btn" id="nav-stats" onclick="switchTab('stats')">
       <span class="nav-ico">📊</span>
       <span>Peso/Kcal</span>
     </button>
-    <button class="nav-btn" id="nav-cloud" onclick="switchTab('cloud')">
+    <button type="button" class="nav-btn" id="nav-cloud" onclick="switchTab('cloud')">
       <span class="nav-ico">☁️</span>
       <span>Cloud</span>
     </button>
@@ -1064,19 +1113,14 @@
 
     /* ==========================================================================
        3. DATI PREDEFINITI: PIANO ALIMENTARE AUTUNNALE (VEG & ONNIVORO)
-          Categorie strutturate per corsia reale del supermercato:
-          - Verdura
-          - Frutta
-          - Proteine
-          - Frigo
-          - Forno
-          - Dispensa
     ========================================================================== */
     const DAYS_ORDER = ['Lunedì', 'Martedì', 'Mercoledì', 'Giovedì', 'Venerdì', 'Sabato', 'Domenica'];
     const DAYS_SHORT = ['Lun', 'Mar', 'Mer', 'Gio', 'Ven', 'Sab', 'Dom'];
     const TABS_ORDER = ['menu', 'shop', 'workout', 'stats', 'cloud'];
 
     const DEFAULT_AUTUMN_DIET = {
+      id: 'autumn-default',
+      name: '🍂 Piano Alimentare Autunnale',
       veg: {
         'Lunedì': [
           {
@@ -1890,13 +1934,15 @@
     ];
 
     /* ==========================================================================
-       4. STATO APPLICAZIONE & PERSISTENZA
+       4. STATO APPLICAZIONE & GESTIONE MULTI-PIANO DIETA / WORKOUT
     ========================================================================== */
-    const STORAGE_KEY = 'nutrifit_flow_state_v7';
+    const STORAGE_KEY = 'nutrifit_flow_state_v8';
 
     let appState = {
       dietMode: 'veg',
       selectedDay: 'Lunedì',
+      selectedDietPlanId: 'autumn-default',
+      dietPlans: [JSON.parse(JSON.stringify(DEFAULT_AUTUMN_DIET))],
       dietPlan: JSON.parse(JSON.stringify(DEFAULT_AUTUMN_DIET)),
       shopSelectedDays: [...DAYS_ORDER],
       shopPlanScope: 'both',
@@ -1921,10 +1967,42 @@
     let currentTabName = 'menu';
     let swapTarget = null;
 
+    function syncDietPlansStructure() {
+      if (!Array.isArray(appState.dietPlans) || appState.dietPlans.length === 0) {
+        const base = appState.dietPlan && typeof appState.dietPlan === 'object'
+          ? appState.dietPlan
+          : JSON.parse(JSON.stringify(DEFAULT_AUTUMN_DIET));
+        if (!base.id) base.id = 'autumn-default';
+        if (!base.name) base.name = '🍂 Piano Alimentare Autunnale';
+        appState.dietPlans = [base];
+      }
+
+      // Garantisci che ogni piano abbia id e name
+      appState.dietPlans.forEach((p, idx) => {
+        if (!p.id) p.id = 'plan_' + idx;
+        if (!p.name) p.name = idx === 0 ? '🍂 Piano Alimentare Autunnale' : `Piano Alimentare #${idx + 1}`;
+      });
+
+      let activePlan = appState.dietPlans.find(p => p.id === appState.selectedDietPlanId);
+      if (!activePlan) {
+        activePlan = appState.dietPlans[0];
+        appState.selectedDietPlanId = activePlan.id;
+      }
+
+      // Mantieni sincronizzato anche appState.dietPlan per compatibilità con Cloud e Spazio Condiviso
+      appState.dietPlan = activePlan;
+    }
+
+    function getActiveDietPlan() {
+      syncDietPlansStructure();
+      return appState.dietPlan;
+    }
+
     function getAvailablePlanModes() {
+      const plan = getActiveDietPlan();
       const modes = [];
       ['veg', 'omn'].forEach(mode => {
-        const planObj = appState.dietPlan && appState.dietPlan[mode];
+        const planObj = plan && plan[mode];
         if (planObj && typeof planObj === 'object') {
           const hasMeals = DAYS_ORDER.some(day => Array.isArray(planObj[day]) && planObj[day].length > 0);
           if (hasMeals) modes.push(mode);
@@ -1934,6 +2012,7 @@
     }
 
     function normalizeActivePlanModes() {
+      syncDietPlansStructure();
       const avail = getAvailablePlanModes();
       if (avail.length === 0) return;
       if (!avail.includes(appState.dietMode)) {
@@ -1949,6 +2028,7 @@
     function loadLocalState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY)
+          || localStorage.getItem('nutrifit_flow_state_v7')
           || localStorage.getItem('nutrifit_flow_state_v6')
           || localStorage.getItem('nutrifit_flow_state_v5');
         if (raw) {
@@ -2037,7 +2117,8 @@
         if (e.touches.length !== 1) return;
         const hasOpenModal = Array.from(document.querySelectorAll('.modal-backdrop')).some(m => m.classList.contains('open'));
         const tag = (e.target && e.target.tagName) ? e.target.tagName.toUpperCase() : '';
-        isIgnoredTarget = hasOpenModal || ['INPUT', 'TEXTAREA', 'SELECT', 'OPTION'].includes(tag);
+        const isScrollStrip = e.target && e.target.closest && e.target.closest('.chip-scroll-strip');
+        isIgnoredTarget = hasOpenModal || Boolean(isScrollStrip) || ['INPUT', 'TEXTAREA', 'SELECT', 'OPTION'].includes(tag);
 
         touchStartX = e.touches[0].clientX;
         touchStartY = e.touches[0].clientY;
@@ -2063,8 +2144,20 @@
     }
 
     /* ==========================================================================
-       6. RENDERING MENÙ SETTIMANALE & SOSTITUZIONI
+       6. RENDERING MENÙ SETTIMANALE, SWITCH DIETE & SOSTITUZIONI
     ========================================================================== */
+    function selectDietPlan(planId) {
+      const found = appState.dietPlans.find(p => p.id === planId);
+      if (!found) return;
+      appState.selectedDietPlanId = found.id;
+      appState.dietPlan = found;
+      normalizeActivePlanModes();
+      saveState(true);
+      renderMenuView();
+      renderShoppingView();
+      showToast('Piano selezionato: ' + found.name);
+    }
+
     function setDietMode(mode) {
       const avail = getAvailablePlanModes();
       if (!avail.includes(mode)) return;
@@ -2079,19 +2172,47 @@
       renderMenuView();
     }
 
+    function renderDietPlanSelectors() {
+      syncDietPlansStructure();
+      const plans = appState.dietPlans;
+      const menuWrap = document.getElementById('dietPlanSelectorWrap');
+      const shopWrap = document.getElementById('shopDietPlanSelectorWrap');
+      const menuSel = document.getElementById('dietPlanSelect');
+      const shopSel = document.getElementById('shopDietPlanSelect');
+
+      if (plans.length > 1) {
+        const optsHtml = plans.map(p => `
+          <option value="${p.id}" ${p.id === appState.selectedDietPlanId ? 'selected' : ''}>${p.name}</option>
+        `).join('');
+        menuSel.innerHTML = optsHtml;
+        shopSel.innerHTML = optsHtml;
+        menuWrap.style.display = 'flex';
+        shopWrap.style.display = 'flex';
+      } else {
+        menuWrap.style.display = 'none';
+        shopWrap.style.display = 'none';
+      }
+    }
+
     function renderMenuView() {
       normalizeActivePlanModes();
+      renderDietPlanSelectors();
+
+      const activePlan = getActiveDietPlan();
+      document.getElementById('menuCardTitle').textContent = activePlan.name || '🍂 Piano Alimentare Autunnale';
+
       const avail = getAvailablePlanModes();
       const hasVeg = avail.includes('veg');
       const hasOmn = avail.includes('omn');
 
       const subEl = document.getElementById('headerSubtitle');
+      const shortPlanName = (activePlan.name || 'Piano Autunnale').replace(/^[^\wÀ-ÿ]+\s*/, '');
       if (hasVeg && hasOmn) {
-        subEl.textContent = 'Piano Autunnale • Veg & Onnivoro';
+        subEl.textContent = `${shortPlanName} • Veg & Onnivoro`;
       } else if (hasVeg) {
-        subEl.textContent = 'Piano Autunnale • Vegetariano';
+        subEl.textContent = `${shortPlanName} • Vegetariano`;
       } else if (hasOmn) {
-        subEl.textContent = 'Piano Autunnale • Onnivoro';
+        subEl.textContent = `${shortPlanName} • Onnivoro`;
       }
 
       const modeSwitch = document.getElementById('menuModeSwitch');
@@ -2110,12 +2231,12 @@
 
       const strip = document.getElementById('menuDayStrip');
       strip.innerHTML = DAYS_ORDER.map((d, idx) => `
-        <button class="day-pill ${d === appState.selectedDay ? 'active' : ''}" onclick="selectMenuDay('${d}')">
+        <button type="button" class="day-pill ${d === appState.selectedDay ? 'active' : ''}" onclick="selectMenuDay('${d}')">
           ${DAYS_SHORT[idx]}
         </button>
       `).join('');
 
-      const meals = (appState.dietPlan[appState.dietMode] && appState.dietPlan[appState.dietMode][appState.selectedDay]) || [];
+      const meals = (activePlan[appState.dietMode] && activePlan[appState.dietMode][appState.selectedDay]) || [];
       const totalKcal = meals.reduce((acc, m) => acc + (Number(m.kcal) || 0), 0);
 
       const container = document.getElementById('mealsContainer');
@@ -2132,8 +2253,8 @@
           </div>
           <div class="meal-title">${meal.title}</div>
           <div class="meal-actions">
-            <button class="btn btn-sm" onclick="toggleRecipe(${idx})">👨‍🍳 Procedimento</button>
-            ${(meal.slot === 'Pranzo' || meal.slot === 'Cena') ? `<button class="btn btn-sm" onclick="openSwapModal(${idx})">🔄 Sostituisci</button>` : ''}
+            <button type="button" class="btn btn-sm" onclick="toggleRecipe(${idx})">👨‍🍳 Procedimento</button>
+            ${(meal.slot === 'Pranzo' || meal.slot === 'Cena') ? `<button type="button" class="btn btn-sm" onclick="openSwapModal(${idx})">🔄 Sostituisci</button>` : ''}
           </div>
           <div class="recipe-box" id="recipe-box-${idx}">${(meal.recipe || 'Preparazione semplice al naturale.').replace(/\n/g, '<br>')}</div>
         </div>
@@ -2146,7 +2267,7 @@
     }
 
     function openSwapModal(mealIdx) {
-      swapTarget = { mode: appState.dietMode, day: appState.selectedDay, idx: mealIdx };
+      swapTarget = { planId: appState.selectedDietPlanId, mode: appState.dietMode, day: appState.selectedDay, idx: mealIdx };
       const list = document.getElementById('swapOptionsList');
       list.innerHTML = SWAP_MEALS.map((opt, i) => `
         <div class="meal-item" style="margin-bottom:8px;">
@@ -2155,7 +2276,7 @@
             <span class="meal-kcal">~${opt.kcal} kcal</span>
           </div>
           <div class="meal-title" style="font-size:13px;">${opt.title}</div>
-          <button class="btn btn-sm btn-primary" onclick="applyMealSwap(${i})">Scegli questo piatto</button>
+          <button type="button" class="btn btn-sm btn-primary" onclick="applyMealSwap(${i})">Scegli questo piatto</button>
         </div>
       `).join('');
       document.getElementById('swapModal').classList.add('open');
@@ -2169,8 +2290,9 @@
     function applyMealSwap(swapIdx) {
       if (!swapTarget) return;
       const chosen = SWAP_MEALS[swapIdx];
-      const currentMeal = appState.dietPlan[swapTarget.mode][swapTarget.day][swapTarget.idx];
-      appState.dietPlan[swapTarget.mode][swapTarget.day][swapTarget.idx] = {
+      const activePlan = getActiveDietPlan();
+      const currentMeal = activePlan[swapTarget.mode][swapTarget.day][swapTarget.idx];
+      activePlan[swapTarget.mode][swapTarget.day][swapTarget.idx] = {
         slot: currentMeal.slot,
         kcal: chosen.kcal,
         title: chosen.title,
@@ -2242,7 +2364,6 @@
       showToast('Spunte ed extra azzerati');
     }
 
-    /* Normalizza eventuali vecchie categorie o nomi legacy in reparti logici */
     function mapToSupermarketAisle(item) {
       const n = (item.name || '').toLowerCase();
       const rawCat = item.cat || 'Dispensa';
@@ -2263,7 +2384,6 @@
       return 'Dispensa';
     }
 
-    /* Formatta quantità + stima confezioni/peso reale per il supermercato */
     function formatSupermarketPurchase(item) {
       const n = (item.name || '').toLowerCase();
       const q = Number(item.qty) || 0;
@@ -2315,6 +2435,9 @@
 
     function renderShoppingView() {
       normalizeActivePlanModes();
+      renderDietPlanSelectors();
+
+      const activePlan = getActiveDietPlan();
       const avail = getAvailablePlanModes();
       const hasVeg = avail.includes('veg');
       const hasOmn = avail.includes('omn');
@@ -2344,7 +2467,7 @@
 
       const grid = document.getElementById('shopDayGrid');
       grid.innerHTML = DAYS_ORDER.map((d, i) => `
-        <button class="shop-day-chip ${appState.shopSelectedDays.includes(d) ? 'selected' : ''}" onclick="toggleShopDay('${d}')">
+        <button type="button" class="shop-day-chip ${appState.shopSelectedDays.includes(d) ? 'selected' : ''}" onclick="toggleShopDay('${d}')">
           ${DAYS_SHORT[i]}
         </button>
       `).join('');
@@ -2354,7 +2477,7 @@
 
       appState.shopSelectedDays.forEach(day => {
         modesToAggregate.forEach(mode => {
-          const meals = (appState.dietPlan[mode] && appState.dietPlan[mode][day]) || [];
+          const meals = (activePlan[mode] && activePlan[mode][day]) || [];
           meals.forEach(meal => {
             (meal.items || []).forEach(it => {
               const aisle = mapToSupermarketAisle(it);
@@ -2373,7 +2496,7 @@
       let checkedCount = 0;
 
       allAggregatedItems.forEach(item => {
-        const cKey = 'item_' + appState.shopPlanScope + '_' + item.name;
+        const cKey = 'item_' + appState.selectedDietPlanId + '_' + appState.shopPlanScope + '_' + item.name;
         if (appState.shopChecked[cKey]) checkedCount++;
       });
       appState.customShopItems.forEach(c => {
@@ -2403,8 +2526,8 @@
         const list = allAggregatedItems
           .filter(x => x.cat === cat)
           .sort((a, b) => {
-            const aChecked = !!appState.shopChecked['item_' + appState.shopPlanScope + '_' + a.name];
-            const bChecked = !!appState.shopChecked['item_' + appState.shopPlanScope + '_' + b.name];
+            const aChecked = !!appState.shopChecked['item_' + appState.selectedDietPlanId + '_' + appState.shopPlanScope + '_' + a.name];
+            const bChecked = !!appState.shopChecked['item_' + appState.selectedDietPlanId + '_' + appState.shopPlanScope + '_' + b.name];
             if (aChecked !== bChecked) return aChecked ? 1 : -1;
             return a.name.localeCompare(b.name, 'it');
           });
@@ -2413,7 +2536,7 @@
         html += `<div class="shop-cat">
           <div class="shop-cat-title"><span>${catLabels[cat] || cat}</span><span>${list.length} ${list.length === 1 ? 'articolo' : 'articoli'}</span></div>
           ${list.map(item => {
-            const cKey = 'item_' + appState.shopPlanScope + '_' + item.name;
+            const cKey = 'item_' + appState.selectedDietPlanId + '_' + appState.shopPlanScope + '_' + item.name;
             const isChecked = !!appState.shopChecked[cKey];
             const { mainQty, packHint } = formatSupermarketPurchase(item);
             return `
@@ -2460,23 +2583,56 @@
     }
 
     /* ==========================================================================
-       8. WORKOUT & HIIT
+       8. WORKOUT & HIIT (SWITCH FIXATO CON SELECT + PILLOLE RAPIDE)
     ========================================================================== */
+    function selectWorkout(workoutId) {
+      if (!workoutId) return;
+      const found = appState.workouts.find(w => w.id === workoutId);
+      if (!found) return;
+      appState.selectedWorkoutId = found.id;
+      saveState(true);
+      renderWorkoutView();
+    }
+
     function renderWorkoutView() {
+      if (!Array.isArray(appState.workouts) || appState.workouts.length === 0) {
+        appState.workouts = JSON.parse(JSON.stringify(DEFAULT_WORKOUTS));
+      }
+
+      let active = appState.workouts.find(w => w.id === appState.selectedWorkoutId);
+      if (!active) {
+        active = appState.workouts[0];
+        appState.selectedWorkoutId = active.id;
+      }
+
+      // 1. Pillole rapide cliccabili (ideali su telefono)
+      const chipsWrap = document.getElementById('workoutQuickChips');
+      if (chipsWrap) {
+        if (appState.workouts.length > 1) {
+          chipsWrap.style.display = 'flex';
+          chipsWrap.innerHTML = appState.workouts.map(w => {
+            const shortLabel = w.name.split('(')[0].trim();
+            const isSelected = w.id === active.id;
+            return `<button type="button" class="quick-chip ${isSelected ? 'active' : ''}" onclick="selectWorkout('${w.id.replace(/'/g, "\\'")}')">${shortLabel}</button>`;
+          }).join('');
+        } else {
+          chipsWrap.style.display = 'none';
+        }
+      }
+
+      // 2. Select sincronizzata senza ricreare inutilmente se già allineata
       const sel = document.getElementById('workoutSelect');
       sel.innerHTML = appState.workouts.map(w => `
-        <option value="${w.id}" ${w.id === appState.selectedWorkoutId ? 'selected' : ''}>${w.name}</option>
+        <option value="${w.id}">${w.name}</option>
       `).join('');
+      sel.value = active.id;
 
-      const active = appState.workouts.find(w => w.id === sel.value) || appState.workouts[0];
-      if (!active) return;
-      appState.selectedWorkoutId = active.id;
-
+      // 3. Dettaglio esercizi della scheda attiva
       const box = document.getElementById('workoutDetailsContainer');
       box.innerHTML = `
         <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:12px; flex-wrap:wrap;">
           <span style="font-size:13px; color:var(--muted);">${active.subtitle || 'Scheda personalizzata'}</span>
-          ${appState.workouts.length > 1 ? `<button class="btn btn-sm btn-danger" onclick="deleteWorkout('${active.id}')">Elimina scheda</button>` : ''}
+          ${appState.workouts.length > 1 ? `<button type="button" class="btn btn-sm btn-danger" onclick="deleteWorkout('${active.id.replace(/'/g, "\\'")}')">Elimina scheda</button>` : ''}
         </div>
       ` + (active.exercises || []).map((ex, i) => `
         <div class="exercise-card">
@@ -2650,7 +2806,7 @@
               <span style="color:var(--muted);">${item.date}</span>
               <div class="log-row-right">
                 <strong>${Number(item.val).toFixed(1)} kg</strong>
-                <button class="btn-del-entry" onclick="deleteWeightEntry(${idx})" title="Elimina pesata" aria-label="Elimina pesata">✕</button>
+                <button type="button" class="btn-del-entry" onclick="deleteWeightEntry(${idx})" title="Elimina pesata" aria-label="Elimina pesata">✕</button>
               </div>
             </div>
           `).join('')
@@ -2663,7 +2819,7 @@
               <span style="color:var(--muted);">${c.date}</span>
               <div class="log-row-right">
                 <span>In: <strong>${c.kcalIn}</strong> • Out: <strong style="color:var(--primary);">${c.kcalOut}</strong> kcal</span>
-                <button class="btn-del-entry" onclick="deleteCalorieEntry(${idx})" title="Elimina voce calorica" aria-label="Elimina voce calorica">✕</button>
+                <button type="button" class="btn-del-entry" onclick="deleteCalorieEntry(${idx})" title="Elimina voce calorica" aria-label="Elimina voce calorica">✕</button>
               </div>
             </div>
           `).join('')
@@ -2812,6 +2968,8 @@
           ownerUid: currentUser.uid,
           members: [currentUser.uid],
           dietMode: appState.dietMode,
+          selectedDietPlanId: appState.selectedDietPlanId,
+          dietPlans: JSON.stringify(appState.dietPlans),
           dietPlan: JSON.stringify(appState.dietPlan),
           shopChecked: JSON.stringify(appState.shopChecked),
           customShopItems: JSON.stringify(appState.customShopItems),
@@ -2886,6 +3044,8 @@
         const data = doc.data();
         if ((data.updatedAt || 0) > (appState.updatedAt || 0)) {
           if (data.dietMode) appState.dietMode = data.dietMode;
+          if (data.selectedDietPlanId) appState.selectedDietPlanId = data.selectedDietPlanId;
+          if (data.dietPlans) appState.dietPlans = JSON.parse(data.dietPlans);
           if (data.dietPlan) appState.dietPlan = JSON.parse(data.dietPlan);
           if (data.shopChecked) appState.shopChecked = JSON.parse(data.shopChecked);
           if (data.customShopItems) appState.customShopItems = JSON.parse(data.customShopItems);
@@ -2903,6 +3063,8 @@
       try {
         await fbDb.collection('shared_spaces').doc(appState.sharedSpaceCode).set({
           dietMode: appState.dietMode,
+          selectedDietPlanId: appState.selectedDietPlanId,
+          dietPlans: JSON.stringify(appState.dietPlans),
           dietPlan: JSON.stringify(appState.dietPlan),
           shopChecked: JSON.stringify(appState.shopChecked),
           customShopItems: JSON.stringify(appState.customShopItems),
@@ -2983,7 +3145,10 @@ service cloud.firestore {
     }
 
     function resetDefaultAutumnPlan() {
-      appState.dietPlan = JSON.parse(JSON.stringify(DEFAULT_AUTUMN_DIET));
+      const freshDefault = JSON.parse(JSON.stringify(DEFAULT_AUTUMN_DIET));
+      appState.dietPlans = [freshDefault];
+      appState.selectedDietPlanId = freshDefault.id;
+      appState.dietPlan = freshDefault;
       appState.shopChecked = {};
       normalizeActivePlanModes();
       saveState(true);
