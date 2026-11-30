@@ -10,12 +10,11 @@
   <meta name="description" content="NutriFit Flow — Piano Alimentare Stagionale, Lista della Spesa intelligente, Allenamento HIIT e Sincronizzazione Cloud." />
   <title>NutriFit Flow</title>
 
-  <!-- Collegamenti statici reali per PWABuilder e Android TWA -->
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
   <link rel="apple-touch-icon" href="./icon-192.png" />
 
-  <!-- Firebase SDK Compat (App, Auth, Firestore) -->
+  <!-- Firebase SDK Compat -->
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
@@ -23,57 +22,61 @@
   <style>
     :root {
       color-scheme: dark;
-      --bg: #0f172a;
-      --bg-header: rgba(15, 23, 42, 0.92);
-      --bg-soft: #1e293b;
-      --bg-input: #0b1221;
-      --bg-item: #0d1526;
-      --bg-checked: #090f1c;
-      --card: #162032;
-      --card-hover: #1d2b44;
-      --border: #2a3954;
-      --text: #f1f5f9;
+      --bg: #0b1120;
+      --bg-elevated: #111a2e;
+      --bg-header: rgba(11, 17, 32, 0.86);
+      --bg-soft: #1b2640;
+      --bg-input: #080d1a;
+      --bg-item: #131d33;
+      --bg-checked: #0b1222;
+      --card: #131d33;
+      --border: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(148, 163, 184, 0.28);
+      --text: #f8fafc;
       --text-soft: #cbd5e1;
       --muted: #94a3b8;
 
       --primary: #10b981;
       --primary-rgb: 16, 185, 129;
-      --primary-contrast: #06281e;
-      --primary-soft: rgba(16, 185, 129, 0.14);
-      --primary-border: rgba(16, 185, 129, 0.28);
+      --primary-contrast: #052e22;
+      --primary-soft: rgba(16, 185, 129, 0.15);
+      --primary-border: rgba(16, 185, 129, 0.34);
 
       --accent: #38bdf8;
       --accent-rgb: 56, 189, 248;
-      --accent-contrast: #062033;
-      --accent-soft: rgba(56, 189, 248, 0.14);
-      --accent-border: rgba(56, 189, 248, 0.28);
+      --accent-contrast: #062136;
+      --accent-soft: rgba(56, 189, 248, 0.15);
+      --accent-border: rgba(56, 189, 248, 0.34);
 
       --warn: #f59e0b;
-      --warn-soft: rgba(245, 158, 11, 0.14);
+      --warn-soft: rgba(245, 158, 11, 0.15);
       --danger: #ef4444;
       --danger-text: #fca5a5;
       --danger-soft: rgba(239, 68, 68, 0.14);
-      --radius: 16px;
+
+      --radius: 18px;
+      --radius-md: 13px;
       --radius-sm: 10px;
-      --shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.32);
     }
 
     [data-mode="light"] {
       color-scheme: light;
       --bg: #f1f5f9;
-      --bg-header: rgba(255, 255, 255, 0.92);
+      --bg-elevated: #ffffff;
+      --bg-header: rgba(255, 255, 255, 0.88);
       --bg-soft: #e2e8f0;
       --bg-input: #f8fafc;
       --bg-item: #f8fafc;
       --bg-checked: #e2e8f0;
       --card: #ffffff;
-      --card-hover: #f8fafc;
-      --border: #cbd5e1;
+      --border: rgba(15, 23, 42, 0.1);
+      --border-strong: rgba(15, 23, 42, 0.2);
       --text: #0f172a;
       --text-soft: #334155;
       --muted: #64748b;
       --danger-text: #b91c1c;
-      --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+      --shadow: 0 10px 26px rgba(15, 23, 42, 0.06);
     }
 
     * {
@@ -90,132 +93,124 @@
       font-size: 15px;
       line-height: 1.45;
       overflow-x: hidden;
-      transition: background-color 0.2s ease, color 0.2s ease;
+      transition: background-color 0.22s ease, color 0.22s ease;
     }
 
     body {
-      padding-bottom: 84px;
+      padding-bottom: 88px;
     }
 
-    /* Header */
+    /* ================= HEADER ================= */
     .app-header {
       position: sticky;
       top: 0;
       z-index: 40;
       background: var(--bg-header);
-      backdrop-filter: blur(12px);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--border);
-      padding: 12px 16px;
+      padding: 11px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 12px;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 11px;
       min-width: 0;
     }
 
     .brand-logo {
-      width: 36px;
-      height: 36px;
-      border-radius: 11px;
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
       background: linear-gradient(135deg, var(--primary), var(--accent));
       display: flex;
       align-items: center;
       justify-content: center;
-      font-weight: 800;
-      font-size: 16px;
+      font-weight: 900;
+      font-size: 15px;
+      letter-spacing: -0.03em;
       color: var(--primary-contrast);
       flex-shrink: 0;
-      box-shadow: 0 4px 12px var(--primary-soft);
+      box-shadow: 0 6px 16px var(--primary-soft);
     }
 
     .brand-title {
       font-size: 17px;
       font-weight: 800;
       letter-spacing: -0.02em;
-      white-space: nowrap;
+      line-height: 1.15;
     }
 
     .brand-sub {
-      font-size: 11px;
+      font-size: 11.5px;
       color: var(--muted);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-    }
-
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-shrink: 0;
+      margin-top: 1px;
     }
 
     .sync-pill {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 6px 10px;
+      gap: 7px;
+      padding: 6px 11px;
       border-radius: 999px;
       background: var(--bg-soft);
       border: 1px solid var(--border);
       font-size: 12px;
-      font-weight: 600;
-      color: var(--muted);
+      font-weight: 700;
+      color: var(--text-soft);
       cursor: pointer;
+      transition: 0.15s ease;
     }
+    .sync-pill:active { transform: scale(0.96); }
 
     .sync-dot {
       width: 8px;
       height: 8px;
       border-radius: 50%;
-      background: #64748b;
+      background: var(--muted);
     }
     .sync-dot.online { background: var(--primary); box-shadow: 0 0 8px var(--primary); }
     .sync-dot.shared { background: var(--accent); box-shadow: 0 0 8px var(--accent); }
 
-    /* Container */
+    /* ================= LAYOUT & VIEWS ================= */
     .container {
-      max-width: 880px;
+      max-width: 860px;
       margin: 0 auto;
-      padding: 14px 14px 24px;
-      min-height: calc(100vh - 135px);
+      padding: 14px 14px 28px;
+      min-height: calc(100vh - 140px);
       touch-action: pan-y;
     }
 
-    /* Views & Swipe Animations */
-    .view {
-      display: none;
-    }
+    .view { display: none; }
     .view.active {
       display: block;
-      animation: fadeIn 0.18s ease-out;
+      animation: fadeUp 0.2s ease-out;
     }
-    .view.active.slide-left {
-      animation: slideFromRight 0.2s ease-out;
-    }
-    .view.active.slide-right {
-      animation: slideFromLeft 0.2s ease-out;
-    }
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(4px); }
+    .view.active.slide-left { animation: slideFromRight 0.22s ease-out; }
+    .view.active.slide-right { animation: slideFromLeft 0.22s ease-out; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
     }
     @keyframes slideFromRight {
-      from { opacity: 0.35; transform: translateX(22px); }
+      from { opacity: 0.35; transform: translateX(24px); }
       to { opacity: 1; transform: translateX(0); }
     }
     @keyframes slideFromLeft {
-      from { opacity: 0.35; transform: translateX(-22px); }
+      from { opacity: 0.35; transform: translateX(-24px); }
       to { opacity: 1; transform: translateX(0); }
     }
 
-    /* Cards & Typography */
+    /* ================= CARDS & BADGES ================= */
     .card {
       background: var(--card);
       border: 1px solid var(--border);
@@ -230,13 +225,14 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
       flex-wrap: wrap;
     }
 
     .card-title {
-      font-size: 16px;
-      font-weight: 700;
+      font-size: 16.5px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
       margin: 0;
       display: flex;
       align-items: center;
@@ -247,31 +243,27 @@
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      padding: 3px 9px;
+      padding: 4px 10px;
       border-radius: 999px;
-      font-size: 11px;
+      font-size: 11.5px;
       font-weight: 700;
       background: var(--primary-soft);
       color: var(--primary);
       border: 1px solid var(--primary-border);
-    }
-    .badge.warn {
-      background: var(--warn-soft);
-      color: var(--warn);
-      border-color: rgba(245, 158, 11, 0.28);
+      white-space: nowrap;
     }
     .badge.info {
       background: var(--accent-soft);
       color: var(--accent);
       border-color: var(--accent-border);
     }
-    .badge.danger {
-      background: var(--danger-soft);
-      color: var(--danger);
-      border-color: rgba(239, 68, 68, 0.28);
+    .badge.warn {
+      background: var(--warn-soft);
+      color: var(--warn);
+      border-color: rgba(245, 158, 11, 0.3);
     }
 
-    /* Buttons & Inputs */
+    /* ================= BUTTONS & INPUTS ================= */
     .btn {
       display: inline-flex;
       align-items: center;
@@ -279,32 +271,36 @@
       gap: 6px;
       padding: 10px 14px;
       border-radius: var(--radius-sm);
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-strong);
       background: var(--bg-soft);
       color: var(--text);
       font-size: 13px;
       font-weight: 700;
       cursor: pointer;
-      transition: 0.15s ease;
+      transition: transform 0.12s ease, filter 0.15s ease, background-color 0.15s ease;
     }
-    .btn:active { transform: scale(0.98); }
-    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn:active { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
     .btn-primary {
       background: var(--primary);
       border-color: var(--primary);
       color: var(--primary-contrast);
     }
-    .btn-primary:hover { filter: brightness(1.08); }
+    .btn-primary:hover { filter: brightness(1.07); }
     .btn-accent {
       background: var(--accent);
       border-color: var(--accent);
       color: var(--accent-contrast);
     }
-    .btn-accent:hover { filter: brightness(1.08); }
+    .btn-accent:hover { filter: brightness(1.07); }
     .btn-danger {
       background: var(--danger-soft);
       border-color: rgba(239, 68, 68, 0.35);
       color: var(--danger-text);
+    }
+    .btn-ghost {
+      background: transparent;
+      border-color: var(--border);
     }
     .btn-sm {
       padding: 6px 10px;
@@ -314,51 +310,50 @@
 
     input[type="text"],
     input[type="number"],
-    input[type="date"],
     select,
     textarea {
       width: 100%;
       padding: 10px 12px;
       border-radius: var(--radius-sm);
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-strong);
       background: var(--bg-input);
       color: var(--text);
       font-size: 14px;
       font-family: inherit;
       outline: none;
+      transition: border-color 0.15s ease;
     }
     textarea.code-input {
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       font-size: 12px;
-      line-height: 1.4;
+      line-height: 1.45;
     }
     input:focus, select:focus, textarea:focus {
       border-color: var(--primary);
     }
 
-    /* Diet Mode & Plan Switch */
+    /* ================= SEGMENTED CONTROLS ================= */
     .plan-selector-bar {
       display: flex;
       gap: 8px;
       align-items: center;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
 
-    .mode-switch {
+    .segmented {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 8px;
+      gap: 5px;
       background: var(--bg-input);
-      padding: 5px;
+      padding: 4px;
       border-radius: 12px;
       border: 1px solid var(--border);
       margin-bottom: 12px;
     }
-    .mode-switch.triple {
+    .segmented.triple {
       grid-template-columns: repeat(3, 1fr);
-      gap: 5px;
     }
-    .mode-btn {
+    .seg-btn {
       padding: 9px 6px;
       border: none;
       border-radius: 9px;
@@ -367,143 +362,21 @@
       font-weight: 700;
       font-size: 12.5px;
       cursor: pointer;
-      transition: 0.15s;
+      transition: 0.15s ease;
       white-space: nowrap;
     }
-    .mode-btn.active {
+    .seg-btn.active {
       background: var(--primary);
       color: var(--primary-contrast);
+      box-shadow: 0 2px 8px var(--primary-soft);
     }
-    .mode-btn.active-accent {
+    .seg-btn.active-accent {
       background: var(--accent);
       color: var(--accent-contrast);
+      box-shadow: 0 2px 8px var(--accent-soft);
     }
 
-    /* Theme & Color Customization Grid */
-    .theme-presets-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-    @media (min-width: 540px) {
-      .theme-presets-grid {
-        grid-template-columns: repeat(3, 1fr);
-      }
-    }
-    .theme-preset-btn {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 9px 10px;
-      border-radius: 11px;
-      border: 1px solid var(--border);
-      background: var(--bg-input);
-      color: var(--text);
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      text-align: left;
-      transition: 0.15s ease;
-    }
-    .theme-preset-btn.active {
-      border-color: var(--primary);
-      background: var(--primary-soft);
-    }
-    .theme-swatch-pair {
-      display: inline-flex;
-      align-items: center;
-      flex-shrink: 0;
-    }
-    .theme-swatch-dot {
-      width: 15px;
-      height: 15px;
-      border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-    }
-    .theme-swatch-dot + .theme-swatch-dot {
-      margin-left: -5px;
-    }
-
-    .color-picker-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 10px;
-    }
-    .color-picker-box {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 8px 11px;
-      border-radius: 11px;
-      border: 1px solid var(--border);
-      background: var(--bg-input);
-    }
-    .color-picker-label {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--text);
-    }
-    .color-picker-hex {
-      font-size: 11px;
-      color: var(--muted);
-      text-transform: uppercase;
-      font-family: monospace;
-    }
-    input[type="color"] {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 34px;
-      height: 34px;
-      border: none;
-      border-radius: 8px;
-      background: transparent;
-      cursor: pointer;
-      padding: 0;
-      flex-shrink: 0;
-    }
-    input[type="color"]::-webkit-color-swatch-wrapper {
-      padding: 0;
-    }
-    input[type="color"]::-webkit-color-swatch {
-      border: 1px solid var(--border);
-      border-radius: 8px;
-    }
-
-    /* Chip Strip for Quick Switching */
-    .chip-scroll-strip {
-      display: flex;
-      gap: 6px;
-      overflow-x: auto;
-      padding-bottom: 6px;
-      margin-bottom: 10px;
-      scrollbar-width: none;
-    }
-    .chip-scroll-strip::-webkit-scrollbar {
-      display: none;
-    }
-    .quick-chip {
-      padding: 7px 12px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--bg-input);
-      color: var(--muted);
-      font-size: 12px;
-      font-weight: 700;
-      white-space: nowrap;
-      cursor: pointer;
-      flex-shrink: 0;
-      transition: 0.15s ease;
-    }
-    .quick-chip.active {
-      background: var(--primary-soft);
-      border-color: var(--primary);
-      color: var(--primary);
-    }
-
-    /* Day Strip */
+    /* ================= DAY PILLS & SUMMARY BAR ================= */
     .day-strip {
       display: grid;
       grid-template-columns: repeat(7, 1fr);
@@ -511,33 +384,49 @@
       margin-bottom: 14px;
     }
     .day-pill {
-      padding: 8px 2px;
-      border-radius: 10px;
+      padding: 9px 2px;
+      border-radius: 11px;
       border: 1px solid var(--border);
-      background: var(--bg-soft);
+      background: var(--bg-input);
       color: var(--muted);
       font-size: 12px;
-      font-weight: 700;
+      font-weight: 800;
       text-align: center;
       cursor: pointer;
+      transition: 0.15s ease;
     }
     .day-pill.active {
-      background: var(--primary-soft);
+      background: var(--primary);
       border-color: var(--primary);
-      color: var(--primary);
+      color: var(--primary-contrast);
+      box-shadow: 0 4px 12px var(--primary-soft);
     }
 
-    /* Meal Card */
-    .meal-item {
+    .summary-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 14px;
+      border-radius: var(--radius-md);
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+
+    /* ================= MEAL CARDS ================= */
+    .meal-card {
       background: var(--bg-item);
       border: 1px solid var(--border);
-      border-radius: 13px;
-      padding: 13px;
+      border-left: 4px solid var(--primary);
+      border-radius: var(--radius-md);
+      padding: 13px 14px;
       margin-bottom: 10px;
+      transition: border-color 0.15s ease;
     }
     .meal-top {
       display: flex;
-      align-items: flex-start;
+      align-items: center;
       justify-content: space-between;
       gap: 8px;
       margin-bottom: 6px;
@@ -545,24 +434,24 @@
     .meal-slot {
       font-size: 11px;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.06em;
       font-weight: 800;
       color: var(--primary);
     }
     .meal-kcal {
-      font-size: 11px;
+      font-size: 11.5px;
       font-weight: 700;
-      color: var(--muted);
+      color: var(--text-soft);
       background: var(--bg-soft);
-      padding: 2px 8px;
+      padding: 2px 9px;
       border-radius: 999px;
-      white-space: nowrap;
     }
     .meal-title {
       font-size: 14px;
       font-weight: 600;
       color: var(--text);
-      margin-bottom: 8px;
+      margin-bottom: 10px;
+      line-height: 1.42;
     }
     .meal-actions {
       display: flex;
@@ -572,18 +461,34 @@
     .recipe-box {
       display: none;
       margin-top: 10px;
-      padding: 10px 12px;
+      padding: 11px 13px;
       border-radius: 10px;
       background: var(--primary-soft);
-      border-left: 3px solid var(--primary);
+      border: 1px solid var(--primary-border);
       font-size: 13px;
-      color: var(--text-soft);
+      color: var(--text);
+      line-height: 1.5;
     }
-    .recipe-box.open {
-      display: block;
+    .recipe-box.open { display: block; animation: fadeUp 0.16s ease; }
+
+    /* ================= SHOPPING LIST ================= */
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--bg-input);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      border-radius: 999px;
+      transition: width 0.25s ease;
     }
 
-    /* Shopping List */
     .day-filter-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -610,9 +515,7 @@
       color: var(--accent);
     }
 
-    .shop-cat {
-      margin-top: 16px;
-    }
+    .shop-cat { margin-top: 18px; }
     .shop-cat-title {
       font-size: 13px;
       font-weight: 800;
@@ -621,7 +524,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding-bottom: 4px;
+      padding-bottom: 5px;
       border-bottom: 1px solid var(--accent-border);
     }
     .shop-row {
@@ -630,30 +533,29 @@
       justify-content: space-between;
       gap: 10px;
       padding: 10px 12px;
-      border-radius: 10px;
+      border-radius: 11px;
       background: var(--bg-item);
       border: 1px solid var(--border);
       margin-bottom: 6px;
       cursor: pointer;
-      transition: opacity 0.15s ease;
+      transition: opacity 0.15s ease, background-color 0.15s ease;
     }
     .shop-row.checked {
-      opacity: 0.48;
+      opacity: 0.46;
       background: var(--bg-checked);
     }
-    .shop-row.checked .shop-name {
-      text-decoration: line-through;
-    }
+    .shop-row.checked .shop-name { text-decoration: line-through; }
+
     .shop-left {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 11px;
       min-width: 0;
     }
     .shop-check {
-      width: 20px;
-      height: 20px;
-      border-radius: 6px;
+      width: 21px;
+      height: 21px;
+      border-radius: 7px;
       border: 2px solid var(--primary);
       display: inline-flex;
       align-items: center;
@@ -662,15 +564,10 @@
       font-size: 12px;
       font-weight: 900;
       color: var(--primary-contrast);
+      transition: 0.12s ease;
     }
-    .shop-row.checked .shop-check {
-      background: var(--primary);
-    }
-    .shop-name-wrap {
-      display: flex;
-      flex-direction: column;
-      min-width: 0;
-    }
+    .shop-row.checked .shop-check { background: var(--primary); }
+
     .shop-name {
       font-size: 13.5px;
       font-weight: 600;
@@ -681,10 +578,9 @@
       flex-shrink: 0;
     }
     .shop-qty {
-      font-size: 12.5px;
-      font-weight: 700;
+      font-size: 13px;
+      font-weight: 800;
       color: var(--primary);
-      white-space: nowrap;
       display: block;
     }
     .shop-pack-hint {
@@ -693,12 +589,60 @@
       display: block;
     }
 
-    /* Workout */
+    /* ================= WORKOUT & TIMER ================= */
+    .chip-scroll-strip {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 10px;
+      scrollbar-width: none;
+    }
+    .chip-scroll-strip::-webkit-scrollbar { display: none; }
+
+    .quick-chip {
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-input);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .quick-chip.active {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .timer-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: var(--bg-input);
+      border: 1px solid var(--accent-border);
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .timer-display {
+      font-size: 24px;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      color: var(--accent);
+      letter-spacing: 0.02em;
+    }
+
     .exercise-card {
       background: var(--bg-item);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
       margin-bottom: 8px;
     }
     .exercise-head {
@@ -713,9 +657,10 @@
       margin-top: 6px;
       font-size: 12.5px;
       color: var(--muted);
+      line-height: 1.45;
     }
 
-    /* Stats & Charts */
+    /* ================= STATS & CHARTS ================= */
     .kpi-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -723,20 +668,21 @@
       margin-bottom: 12px;
     }
     .kpi-box {
-      background: var(--bg-item);
+      background: var(--bg-input);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px;
+      border-radius: var(--radius-md);
+      padding: 11px 8px;
       text-align: center;
     }
     .kpi-val {
-      font-size: 17px;
-      font-weight: 800;
+      font-size: 18px;
+      font-weight: 900;
       color: var(--primary);
     }
     .kpi-lbl {
       font-size: 11px;
       color: var(--muted);
+      margin-top: 2px;
     }
 
     .form-row {
@@ -751,10 +697,11 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 8px 10px;
+      padding: 9px 10px;
       border-bottom: 1px solid var(--border);
       font-size: 13px;
     }
+    .log-row:last-child { border-bottom: none; }
     .log-row-right {
       display: flex;
       align-items: center;
@@ -768,17 +715,89 @@
       color: var(--danger-text);
       border-radius: 8px;
       padding: 5px 9px;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 800;
       cursor: pointer;
-      line-height: 1;
-      flex-shrink: 0;
-    }
-    .btn-del-entry:active {
-      transform: scale(0.94);
     }
 
-    /* Bottom Navigation */
+    /* ================= SETTINGS & THEME ================= */
+    .theme-presets-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    @media (min-width: 540px) {
+      .theme-presets-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    .theme-preset-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 10px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--bg-input);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: left;
+    }
+    .theme-preset-btn.active {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+    .theme-swatch-pair {
+      display: inline-flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+    .theme-swatch-dot {
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+    .theme-swatch-dot + .theme-swatch-dot { margin-left: -5px; }
+
+    .color-picker-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .color-picker-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 11px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--bg-input);
+      cursor: pointer;
+    }
+    .color-picker-label { font-size: 12px; font-weight: 700; }
+    .color-picker-hex { font-size: 11px; color: var(--muted); font-family: monospace; }
+    input[type="color"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 32px;
+      height: 32px;
+      border: none;
+      border-radius: 8px;
+      background: transparent;
+      cursor: pointer;
+      padding: 0;
+    }
+    input[type="color"]::-webkit-color-swatch-wrapper { padding: 0; }
+    input[type="color"]::-webkit-color-swatch {
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+    }
+
+    /* ================= BOTTOM NAVIGATION ================= */
     .bottom-nav {
       position: fixed;
       bottom: 0;
@@ -786,11 +805,12 @@
       right: 0;
       z-index: 50;
       background: var(--bg-header);
-      backdrop-filter: blur(12px);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       border-top: 1px solid var(--border);
       display: grid;
       grid-template-columns: repeat(5, 1fr);
-      padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+      padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
     }
     .nav-btn {
       background: transparent;
@@ -801,48 +821,54 @@
       align-items: center;
       justify-content: center;
       gap: 3px;
-      padding: 5px 2px;
+      padding: 6px 2px;
+      border-radius: 12px;
       font-size: 10.5px;
       font-weight: 700;
       cursor: pointer;
+      transition: 0.15s ease;
     }
     .nav-btn .nav-ico {
       font-size: 18px;
       line-height: 1;
+      transition: transform 0.15s ease;
     }
     .nav-btn.active {
       color: var(--primary);
+      background: var(--primary-soft);
     }
+    .nav-btn.active .nav-ico { transform: translateY(-1px); }
 
-    /* Modal */
+    /* ================= MODALS & ALERTS ================= */
     .modal-backdrop {
       position: fixed;
       inset: 0;
       background: rgba(2, 6, 23, 0.78);
+      backdrop-filter: blur(4px);
       z-index: 80;
       display: none;
       align-items: center;
       justify-content: center;
       padding: 16px;
     }
-    .modal-backdrop.open {
-      display: flex;
-    }
+    .modal-backdrop.open { display: flex; animation: fadeUp 0.15s ease; }
+
     .modal-box {
       width: 100%;
-      max-width: 480px;
+      max-width: 490px;
       background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
+      border: 1px solid var(--border-strong);
+      border-radius: 20px;
       padding: 18px;
-      max-height: 85vh;
+      max-height: 86vh;
       overflow-y: auto;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
     }
 
     .alert-box {
-      padding: 12px;
+      padding: 11px 13px;
       border-radius: 12px;
-      font-size: 13px;
+      font-size: 12.5px;
       margin-top: 10px;
       border: 1px solid var(--border);
       background: var(--bg-input);
@@ -860,65 +886,60 @@
 
     .toast {
       position: fixed;
-      top: 66px;
+      top: 68px;
       left: 50%;
       transform: translateX(-50%);
       z-index: 99;
       background: var(--primary);
       color: var(--primary-contrast);
-      border: 1px solid var(--primary-border);
-      padding: 9px 16px;
+      padding: 9px 18px;
       border-radius: 999px;
       font-size: 13px;
       font-weight: 800;
-      box-shadow: var(--shadow);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
       display: none;
+      white-space: nowrap;
     }
   </style>
 </head>
 <body>
 
+  <!-- HEADER -->
   <header class="app-header">
     <div class="brand">
       <div class="brand-logo">NF</div>
-      <div>
+      <div style="min-width:0;">
         <div class="brand-title">NutriFit Flow</div>
         <div class="brand-sub" id="headerSubtitle">Piano Autunnale • Veg &amp; Onnivoro</div>
       </div>
     </div>
-    <div class="header-actions">
-      <button type="button" class="sync-pill" onclick="switchTab('settings')" id="syncPill" title="Impostazioni, Tema & Cloud">
-        <span class="sync-dot" id="syncDot"></span>
-        <span id="syncLabel">Locale</span>
-      </button>
-    </div>
+    <button type="button" class="sync-pill" onclick="switchTab('settings')" title="Impostazioni, Tema & Cloud">
+      <span class="sync-dot" id="syncDot"></span>
+      <span id="syncLabel">Locale</span>
+    </button>
   </header>
 
   <div id="toast" class="toast"></div>
 
+  <!-- MAIN CONTENT -->
   <main class="container" id="mainContainer">
 
-    <!-- TAB 1: MENU SETTIMANALE -->
+    <!-- TAB 1: MENÙ SETTIMANALE -->
     <section id="view-menu" class="view active">
       <div class="card">
         <div class="card-header">
           <h2 class="card-title" id="menuCardTitle">🍂 Piano Alimentare Autunnale</h2>
-          <div style="display:flex; gap:6px; align-items:center;">
-            <button type="button" class="btn btn-sm" onclick="openPasteJsonModal('diet')" title="Incolla direttamente un codice JSON dieta">📥 Incolla JSON</button>
-            <span class="badge">7 Giorni</span>
-          </div>
+          <button type="button" class="btn btn-sm btn-primary" onclick="openPasteJsonModal('diet')">📥 Incolla JSON</button>
         </div>
 
-        <!-- Selettore Piano Multi-Dieta (visibile solo se ci sono 2+ piani salvati) -->
         <div class="plan-selector-bar" id="dietPlanSelectorWrap" style="display:none;">
           <select id="dietPlanSelect" onchange="selectDietPlan(this.value)"></select>
-          <button type="button" class="btn btn-sm btn-danger" id="btnDeleteDietPlan" onclick="deleteCurrentDietPlan()" title="Elimina questo piano">🗑️</button>
+          <button type="button" class="btn btn-sm btn-danger" onclick="deleteCurrentDietPlan()" title="Elimina questo piano">🗑️</button>
         </div>
 
-        <!-- Switch Vegetariano / Onnivoro -->
-        <div class="mode-switch" id="menuModeSwitch">
-          <button type="button" class="mode-btn active" id="btnModeVeg" onclick="setDietMode('veg')">🌿 Piano Vegetariano</button>
-          <button type="button" class="mode-btn" id="btnModeOmn" onclick="setDietMode('omn')">🥩 Piano Onnivoro</button>
+        <div class="segmented" id="menuModeSwitch">
+          <button type="button" class="seg-btn active" id="btnModeVeg" onclick="setDietMode('veg')">🌿 Piano Vegetariano</button>
+          <button type="button" class="seg-btn" id="btnModeOmn" onclick="setDietMode('omn')">🥩 Piano Onnivoro</button>
         </div>
 
         <div class="day-strip" id="menuDayStrip"></div>
@@ -938,24 +959,22 @@
           </div>
         </div>
 
-        <!-- Selettore Piano Multi-Dieta anche in Spesa (se presenti più piani) -->
+        <div class="progress-track">
+          <div class="progress-fill" id="shopProgressFill"></div>
+        </div>
+
         <div class="plan-selector-bar" id="shopDietPlanSelectorWrap" style="display:none;">
           <select id="shopDietPlanSelect" onchange="selectDietPlan(this.value)"></select>
         </div>
 
-        <!-- Switch dedicato nella scheda Spesa tra Vegetariano, Onnivoro ed Entrambi -->
-        <div class="mode-switch triple" id="shopModeSwitch">
-          <button type="button" class="mode-btn" id="btnShopModeVeg" onclick="setShopPlanScope('veg')">🌿 Vegetariano</button>
-          <button type="button" class="mode-btn" id="btnShopModeOmn" onclick="setShopPlanScope('omn')">🥩 Onnivoro</button>
-          <button type="button" class="mode-btn active-accent" id="btnShopModeBoth" onclick="setShopPlanScope('both')">🔄 Entrambi</button>
+        <div class="segmented triple" id="shopModeSwitch">
+          <button type="button" class="seg-btn" id="btnShopModeVeg" onclick="setShopPlanScope('veg')">🌿 Vegetariano</button>
+          <button type="button" class="seg-btn" id="btnShopModeOmn" onclick="setShopPlanScope('omn')">🥩 Onnivoro</button>
+          <button type="button" class="seg-btn active-accent" id="btnShopModeBoth" onclick="setShopPlanScope('both')">🔄 Entrambi</button>
         </div>
 
-        <p style="margin:0 0 10px; font-size:13px; color:var(--muted);">
-          Articoli raggruppati per <strong>corsia del supermercato</strong> con stima delle confezioni da acquistare.
-        </p>
-
         <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px;">
-          <button type="button" class="btn btn-sm btn-primary" onclick="selectAllShopDays(true)">Tutta la settimana (7 gg)</button>
+          <button type="button" class="btn btn-sm btn-primary" onclick="selectAllShopDays(true)">7 Giorni</button>
           <button type="button" class="btn btn-sm" onclick="selectAllShopDays(false)">Azzera giorni</button>
           <button type="button" class="btn btn-sm btn-danger" onclick="clearCheckedShopping()">Pulisci spuntati</button>
         </div>
@@ -963,7 +982,7 @@
         <div class="day-filter-grid" id="shopDayGrid"></div>
 
         <div style="display:flex; gap:8px; margin-top:8px;">
-          <input type="text" id="customShopItem" placeholder="Aggiungi articolo extra (es. Caffè 250 g, Carta forno)..." />
+          <input type="text" id="customShopItem" placeholder="Aggiungi extra (es. Caffè 250 g, Carta forno)..." onkeydown="if(event.key==='Enter') addCustomShopItem()" />
           <button type="button" class="btn btn-primary" onclick="addCustomShopItem()">+</button>
         </div>
 
@@ -975,18 +994,30 @@
     <section id="view-workout" class="view">
       <div class="card">
         <div class="card-header">
-          <h2 class="card-title">💪 Schede Allenamento &amp; HIIT</h2>
+          <h2 class="card-title">💪 Allenamento &amp; HIIT</h2>
           <div style="display:flex; gap:6px; flex-wrap:wrap;">
-            <button type="button" class="btn btn-sm" onclick="openPasteJsonModal('workout')" title="Incolla codice JSON scheda">📥 Incolla JSON</button>
-            <button type="button" class="btn btn-sm" onclick="copyWorkoutJSON()" title="Copia codice JSON scheda attiva">📋 Copia JSON</button>
-            <button type="button" class="btn btn-sm btn-primary" onclick="openNewWorkoutModal()">+ Nuova Scheda</button>
+            <button type="button" class="btn btn-sm" onclick="openPasteJsonModal('workout')">📥 Incolla JSON</button>
+            <button type="button" class="btn btn-sm" onclick="copyWorkoutJSON()">📋 Copia JSON</button>
+            <button type="button" class="btn btn-sm btn-primary" onclick="openNewWorkoutModal()">+ Nuova</button>
           </div>
         </div>
 
-        <!-- Pillole rapide per switch istantaneo tra schede -->
+        <!-- Timer Rapido Integrato -->
+        <div class="timer-box">
+          <div>
+            <div style="font-size:11px; font-weight:800; text-transform:uppercase; color:var(--muted);">Timer Serie / HIIT</div>
+            <div class="timer-display" id="workoutTimerDisplay">00:40</div>
+          </div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-sm btn-accent" id="btnTimerToggle" onclick="toggleWorkoutTimer()">▶ Avvia</button>
+            <button type="button" class="btn btn-sm" onclick="setWorkoutTimerPreset(40)">40s</button>
+            <button type="button" class="btn btn-sm" onclick="setWorkoutTimerPreset(20)">20s</button>
+            <button type="button" class="btn btn-sm" onclick="setWorkoutTimerPreset(60)">60s</button>
+          </div>
+        </div>
+
         <div class="chip-scroll-strip" id="workoutQuickChips"></div>
 
-        <!-- Menu a tendina sincronizzato -->
         <div style="margin-bottom:12px;">
           <select id="workoutSelect" onchange="selectWorkout(this.value)"></select>
         </div>
@@ -1027,7 +1058,7 @@
           <button type="button" class="btn" onclick="saveGoalWeight()">Imposta Obiettivo</button>
         </div>
 
-        <div id="weightChartBox" style="background:var(--bg-input); border:1px solid var(--border); border-radius:12px; padding:10px;"></div>
+        <div id="weightChartBox" style="background:var(--bg-input); border:1px solid var(--border); border-radius:12px; padding:12px;"></div>
         <div id="weightHistoryList" style="margin-top:10px;"></div>
       </div>
 
@@ -1044,36 +1075,27 @@
       </div>
     </section>
 
-    <!-- TAB 5: SETTING (TEMA & COLORI, ACCOUNT GOOGLE, SPAZIO CONDIVISO & IMPORT/EXPORT DIRETTO) -->
+    <!-- TAB 5: SETTING -->
     <section id="view-settings" class="view">
-      <!-- Aspetto, Light/Dark Mode & Colori Tema -->
+      <!-- Tema & Colori -->
       <div class="card">
         <div class="card-header">
           <h2 class="card-title">🎨 Aspetto &amp; Colori Tema</h2>
           <span class="badge" id="activeThemeBadge">Smeraldo &amp; Cielo</span>
         </div>
 
-        <div style="font-size:12px; font-weight:700; color:var(--muted); margin-bottom:6px;">
-          Modalità Chiaro / Scuro
-        </div>
-        <div class="mode-switch triple" id="colorModeSwitch">
-          <button type="button" class="mode-btn active" id="btnColorDark" onclick="setColorMode('dark')">🌙 Dark Mode</button>
-          <button type="button" class="mode-btn" id="btnColorLight" onclick="setColorMode('light')">☀️ Light Mode</button>
-          <button type="button" class="mode-btn" id="btnColorAuto" onclick="setColorMode('auto')">📱 Sistema</button>
+        <div class="segmented triple">
+          <button type="button" class="seg-btn active" id="btnColorDark" onclick="setColorMode('dark')">🌙 Dark</button>
+          <button type="button" class="seg-btn" id="btnColorLight" onclick="setColorMode('light')">☀️ Light</button>
+          <button type="button" class="seg-btn" id="btnColorAuto" onclick="setColorMode('auto')">📱 Auto</button>
         </div>
 
-        <div style="font-size:12px; font-weight:700; color:var(--muted); margin-bottom:6px;">
-          Palette Predefinite
-        </div>
         <div class="theme-presets-grid" id="themePresetsGrid"></div>
 
-        <div style="font-size:12px; font-weight:700; color:var(--muted); margin-bottom:6px;">
-          Personalizzazione Colori Libera
-        </div>
         <div class="color-picker-grid">
           <label class="color-picker-box" for="pickerPrimaryColor">
             <div>
-              <div class="color-picker-label">Colore Primario</div>
+              <div class="color-picker-label">Primario</div>
               <div class="color-picker-hex" id="hexPrimaryLabel">#10B981</div>
             </div>
             <input type="color" id="pickerPrimaryColor" value="#10b981" oninput="updateCustomThemeColor('primary', this.value)" />
@@ -1081,7 +1103,7 @@
 
           <label class="color-picker-box" for="pickerAccentColor">
             <div>
-              <div class="color-picker-label">Colore Accento</div>
+              <div class="color-picker-label">Accento</div>
               <div class="color-picker-hex" id="hexAccentLabel">#38BDF8</div>
             </div>
             <input type="color" id="pickerAccentColor" value="#38bdf8" oninput="updateCustomThemeColor('accent', this.value)" />
@@ -1091,21 +1113,21 @@
         <button type="button" class="btn btn-sm" onclick="resetThemeDefaults()">↩️ Ripristina Colori Originali</button>
       </div>
 
-      <!-- Importazione / Esportazione Diretta Codice JSON -->
+      <!-- Import / Export JSON Diretto -->
       <div class="card">
         <div class="card-header">
-          <h2 class="card-title">📋 Importa / Esporta Codice JSON Diretto</h2>
+          <h2 class="card-title">📋 Dati, Diete &amp; Schede JSON</h2>
           <span class="badge info">Copia &amp; Incolla</span>
         </div>
         <p style="margin:0 0 10px; font-size:13px; color:var(--muted);">
-          Incolla direttamente il testo JSON di una <strong>dieta</strong>, delle <strong>varianti</strong> o di una <strong>scheda workout</strong> senza dover salvare alcun file sul dispositivo.
+          Incolla direttamente il testo JSON di una <strong>dieta</strong>, delle <strong>varianti</strong> o di una <strong>scheda workout</strong> senza passare dai file.
         </p>
         <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
           <button type="button" class="btn btn-sm btn-primary" onclick="openPasteJsonModal('auto')">📥 Incolla Codice JSON</button>
           <button type="button" class="btn btn-sm btn-accent" onclick="copyCurrentStateJSON()">📋 Copia JSON Completo</button>
         </div>
         <div style="display:flex; gap:8px; flex-wrap:wrap; padding-top:10px; border-top:1px solid var(--border);">
-          <button type="button" class="btn btn-sm" onclick="exportBackupJSON()">⬇️ Scarica File .json</button>
+          <button type="button" class="btn btn-sm" onclick="exportBackupJSON()">⬇️ Scarica .json</button>
           <button type="button" class="btn btn-sm" onclick="document.getElementById('importFileInput').click()">📂 Carica da File</button>
           <button type="button" class="btn btn-sm" onclick="copyFirestoreRules()">🛡️ Regole Firestore</button>
           <button type="button" class="btn btn-sm btn-danger" onclick="resetDefaultAutumnPlan()">🔄 Ripristina Piano Base</button>
@@ -1113,7 +1135,7 @@
         </div>
       </div>
 
-      <!-- Account Google & Cloud Sync -->
+      <!-- Cloud Sync -->
       <div class="card">
         <div class="card-header">
           <h2 class="card-title">☁️ Account Google &amp; Cloud Sync</h2>
@@ -1121,8 +1143,8 @@
         </div>
 
         <div id="authSignedOutBox">
-          <p style="margin:0 0 12px; font-size:13.5px; color:var(--muted);">
-            Accedi con Google per sincronizzare automaticamente dieta, spesa, pesate, tema e scheda allenamento tra telefono e PC.
+          <p style="margin:0 0 12px; font-size:13px; color:var(--muted);">
+            Accedi con Google per sincronizzare dieta, spesa, workout e pesate tra telefono e PC.
           </p>
           <button type="button" class="btn btn-primary" style="width:100%;" onclick="signInWithGoogle()">
             🔐 Accedi con Google
@@ -1148,12 +1170,12 @@
       <!-- Spazio Condiviso -->
       <div class="card">
         <div class="card-header">
-          <h2 class="card-title">🤝 Spazio Condiviso (Spesa &amp; Dieta)</h2>
+          <h2 class="card-title">🤝 Spazio Condiviso</h2>
           <span class="badge" id="sharedBadge">Non collegato</span>
         </div>
 
         <p style="margin:0 0 12px; font-size:13px; color:var(--muted);">
-          Condividi in tempo reale la lista della spesa e il piano alimentare con un'altra persona tramite codice invito <strong>NF-XXXXXX</strong>.
+          Condividi lista della spesa e dieta in tempo reale tramite codice invito <strong>NF-XXXXXX</strong>.
         </p>
 
         <div id="sharedInactiveBox">
@@ -1184,18 +1206,18 @@
 
   </main>
 
-  <!-- Modal Incolla Codice JSON Diretto (Dieta, Varianti o Workout) -->
-  <div class="modal-backdrop" id="pasteJsonModal">
+  <!-- MODAL: INCOLLA CODICE JSON DIRETTO -->
+  <div class="modal-backdrop" id="pasteJsonModal" onclick="if(event.target===this) closePasteJsonModal()">
     <div class="modal-box">
       <div class="card-header">
         <h3 class="card-title" id="pasteJsonModalTitle">📥 Incolla Codice JSON</h3>
         <button type="button" class="btn btn-sm" onclick="closePasteJsonModal()">✕</button>
       </div>
       <p style="font-size:12.5px; color:var(--muted); margin-top:0;" id="pasteJsonModalHint">
-        Incolla qui il blocco JSON della dieta, delle varianti o della scheda allenamento e premi <strong>Applica e Carica</strong>.
+        Incolla qui il codice JSON e premi <strong>Applica e Carica</strong>.
       </p>
       <div style="margin-bottom:10px;">
-        <textarea id="pasteJsonTextarea" class="code-input" rows="8" placeholder='Incolla qui il codice JSON (es. { "dietPlans": [...] } oppure { "name": "HIIT", "exercises": [...] })...'></textarea>
+        <textarea id="pasteJsonTextarea" class="code-input" rows="8" placeholder="Incolla qui il testo JSON..."></textarea>
       </div>
       <div style="display:flex; gap:8px; flex-wrap:wrap;">
         <button type="button" class="btn btn-primary" style="flex:1;" onclick="applyPastedJSON()">✅ Applica e Carica</button>
@@ -1205,22 +1227,22 @@
     </div>
   </div>
 
-  <!-- Modal Sostituzioni Piatto -->
-  <div class="modal-backdrop" id="swapModal">
+  <!-- MODAL: SOSTITUISCI PIATTO -->
+  <div class="modal-backdrop" id="swapModal" onclick="if(event.target===this) closeSwapModal()">
     <div class="modal-box">
       <div class="card-header">
         <h3 class="card-title">🔄 Sostituisci Piatto</h3>
         <button type="button" class="btn btn-sm" onclick="closeSwapModal()">✕</button>
       </div>
       <p style="font-size:13px; color:var(--muted); margin-top:0;">
-        Scegli uno dei piatti bilanciati compatibili con la spesa settimanale:
+        Scegli un'alternativa bilanciata: la spesa verrà aggiornata automaticamente.
       </p>
       <div id="swapOptionsList"></div>
     </div>
   </div>
 
-  <!-- Modal Nuova Scheda Allenamento -->
-  <div class="modal-backdrop" id="newWorkoutModal">
+  <!-- MODAL: NUOVA SCHEDA WORKOUT -->
+  <div class="modal-backdrop" id="newWorkoutModal" onclick="if(event.target===this) closeNewWorkoutModal()">
     <div class="modal-box">
       <div class="card-header">
         <h3 class="card-title">➕ Nuova Scheda Allenamento</h3>
@@ -1236,7 +1258,7 @@
     </div>
   </div>
 
-  <!-- Navigazione Inferiore -->
+  <!-- BOTTOM NAVIGATION -->
   <nav class="bottom-nav">
     <button type="button" class="nav-btn active" id="nav-menu" onclick="switchTab('menu')">
       <span class="nav-ico">🥗</span>
@@ -1262,19 +1284,14 @@
 
   <script>
     /* ==========================================================================
-       1. REGISTRAZIONE SERVICE WORKER REALE (PER PWABUILDER & OFFLINE)
+       1. SERVICE WORKER & FIREBASE
     ========================================================================== */
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js').catch((err) => {
-          console.warn('Service Worker non registrato:', err);
-        });
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
       });
     }
 
-    /* ==========================================================================
-       2. CONFIGURAZIONE FIREBASE INTEGRATA (PROGETTO: nutrifit-flow)
-    ========================================================================== */
     const DEFAULT_FIREBASE_CONFIG = {
       apiKey: "AIzaSyAzIkKN1AF7cU_9Xf1EHOKdmuwFXGOGRv4",
       authDomain: "nutrifit-flow.firebaseapp.com",
@@ -1285,11 +1302,7 @@
       measurementId: "G-WTH54H26HK"
     };
 
-    let fbApp = null;
-    let fbAuth = null;
-    let fbDb = null;
-    let currentUser = null;
-    let sharedUnsubscribe = null;
+    let fbApp = null, fbAuth = null, fbDb = null, currentUser = null, sharedUnsubscribe = null;
 
     function initFirebaseServices() {
       try {
@@ -1297,18 +1310,12 @@
         fbApp = firebase.apps.length ? firebase.app() : firebase.initializeApp(DEFAULT_FIREBASE_CONFIG);
         fbAuth = firebase.auth();
         fbDb = firebase.firestore();
-
         try {
-          fbDb.settings({
-            experimentalAutoDetectLongPolling: true,
-            useFetchStreams: false
-          });
+          fbDb.settings({ experimentalAutoDetectLongPolling: true, useFetchStreams: false });
         } catch (e) {}
 
         fbAuth.getRedirectResult().catch((err) => {
-          if (err && err.code) {
-            showCloudAlert('Errore login redirect: ' + err.message, true);
-          }
+          if (err && err.code) showCloudAlert('Errore login redirect: ' + err.message, true);
         });
 
         fbAuth.onAuthStateChanged((user) => {
@@ -1316,25 +1323,24 @@
           updateAuthUI();
           if (currentUser) {
             pullUserCloudState();
-            if (appState.sharedSpaceCode) {
-              subscribeToSharedSpace(appState.sharedSpaceCode);
-            }
+            if (appState.sharedSpaceCode) subscribeToSharedSpace(appState.sharedSpaceCode);
           } else if (sharedUnsubscribe) {
             sharedUnsubscribe();
             sharedUnsubscribe = null;
           }
         });
       } catch (err) {
-        console.error('Errore init Firebase:', err);
+        console.warn('Firebase init:', err);
       }
     }
 
     /* ==========================================================================
-       3. DATI PREDEFINITI: PIANO ALIMENTARE AUTUNNALE (VEG & ONNIVORO)
+       2. COSTANTI & DATI PREDEFINITI
     ========================================================================== */
     const DAYS_ORDER = ['Lunedì', 'Martedì', 'Mercoledì', 'Giovedì', 'Venerdì', 'Sabato', 'Domenica'];
     const DAYS_SHORT = ['Lun', 'Mar', 'Mer', 'Gio', 'Ven', 'Sab', 'Dom'];
     const TABS_ORDER = ['menu', 'shop', 'workout', 'stats', 'settings'];
+    const STORAGE_KEY = 'nutrifit_flow_state_v10';
 
     const THEME_PRESETS = [
       { id: 'emerald-sky', name: 'Smeraldo & Cielo', primary: '#10b981', accent: '#38bdf8' },
@@ -1351,8 +1357,7 @@
       veg: {
         'Lunedì': [
           {
-            slot: 'Colazione',
-            kcal: 360,
+            slot: 'Colazione', kcal: 360,
             title: '200 ml di Latte (o bevanda vegetale) + 1 Banana + 20 g di Noci',
             recipe: '1. Versa 200 ml di latte o bevanda vegetale in tazza (caldo o freddo).\n2. Affetta 1 banana matura e accompagna con 20 g di gherigli di noce.',
             items: [
@@ -1362,15 +1367,12 @@
             ]
           },
           {
-            slot: 'Spuntino Mattina',
-            kcal: 80,
-            title: '1 Mela',
+            slot: 'Spuntino Mattina', kcal: 80, title: '1 Mela',
             recipe: '1. Lava accuratamente 1 mela di stagione e consumala con la buccia.',
             items: [{ name: 'Mele', qty: 1, unit: 'pz', cat: 'Frutta' }]
           },
           {
-            slot: 'Pranzo',
-            kcal: 510,
+            slot: 'Pranzo', kcal: 510,
             title: '75 g di Pane integrale + 80 g di Affettato vegano + 150 g di Zucca e Carote al forno + 1 tsp Olio EVO',
             recipe: '1. Taglia zucca e carote (150 g totali) a bastoncini, condisci con 1 cucchiaino di Olio EVO e cuoci in forno o friggitrice ad aria a 190°C per 18 minuti.\n2. Tosta leggermente 75 g di pane integrale e farcisci con 80 g di affettato vegano.',
             items: [
@@ -1381,15 +1383,12 @@
             ]
           },
           {
-            slot: 'Spuntino Pomeriggio',
-            kcal: 65,
-            title: '10 g di Noci',
+            slot: 'Spuntino Pomeriggio', kcal: 65, title: '10 g di Noci',
             recipe: '1. Porziona 10 g di noci sgusciate (circa 2-3 gherigli).',
             items: [{ name: 'Noci sgusciate', qty: 10, unit: 'g', cat: 'Dispensa' }]
           },
           {
-            slot: 'Cena',
-            kcal: 495,
+            slot: 'Cena', kcal: 495,
             title: '100 g di Primo Sale + 50 g di Pane di segale tostato + 150 g di Broccoli o Cavolfiore al vapore + 1 tsp Olio EVO',
             recipe: '1. Cuoci 150 g di cimette di broccoli o cavolfiore al vapore per 8-10 minuti finché restano croccanti.\n2. Condisci con 1 cucchiaino di Olio EVO a crudo e servi con 100 g di Primo Sale e 50 g di pane di segale tostato.',
             items: [
@@ -1401,8 +1400,7 @@
         ],
         'Martedì': [
           {
-            slot: 'Colazione',
-            kcal: 355,
+            slot: 'Colazione', kcal: 355,
             title: '200 ml di Latte + 4 fette biscottate integrali + 20 g di Crema di mandorle/nocciole 100%',
             recipe: '1. Spalma 20 g di crema 100% mandorle o nocciole sulle 4 fette biscottate integrali.\n2. Accompagna con 200 ml di latte caldo o freddo.',
             items: [
@@ -1412,15 +1410,12 @@
             ]
           },
           {
-            slot: 'Spuntino Mattina',
-            kcal: 85,
-            title: '1 Pera',
+            slot: 'Spuntino Mattina', kcal: 85, title: '1 Pera',
             recipe: '1. Lava 1 pera matura e consumala fresca.',
             items: [{ name: 'Pere', qty: 1, unit: 'pz', cat: 'Frutta' }]
           },
           {
-            slot: 'Pranzo',
-            kcal: 515,
+            slot: 'Pranzo', kcal: 515,
             title: 'Farro perlato (70 g) + 80 g di Ricotta fresca + 150 g di Finocchi e Carote a bastoncino + 1 tsp Olio EVO',
             recipe: '1. Lessa 70 g di farro perlato in acqua leggermente salata, scola e condisci con 1 cucchiaino di Olio EVO.\n2. Unisci 80 g di ricotta fresca e servi con 150 g di finocchi e carote tagliati a bastoncino.',
             items: [
@@ -1431,15 +1426,12 @@
             ]
           },
           {
-            slot: 'Spuntino Pomeriggio',
-            kcal: 60,
-            title: '10 g di Mandorle',
+            slot: 'Spuntino Pomeriggio', kcal: 60, title: '10 g di Mandorle',
             recipe: '1. Porziona 10 g di mandorle naturali non salate.',
             items: [{ name: 'Mandorle sgusciate', qty: 10, unit: 'g', cat: 'Dispensa' }]
           },
           {
-            slot: 'Cena',
-            kcal: 505,
+            slot: 'Cena', kcal: 505,
             title: '90 g di Scamorza affumicata alla piastra + 50 g di Pane di segale tostato + 150 g di Porri e Carote al vapore + 1 tsp Olio EVO',
             recipe: '1. Taglia porri e carote (150 g totali) a rondelle e cuoci al vapore per 10 minuti.\n2. Scalda una padella antiaderente e piastra 90 g di scamorza affumicata a fette per 1 minuto per lato.\n3. Condisci le verdure con 1 tsp di Olio EVO e accompagna con 50 g di pane di segale tostato.',
             items: [
@@ -1452,8 +1444,7 @@
         ],
         'Mercoledì': [
           {
-            slot: 'Colazione',
-            kcal: 410,
+            slot: 'Colazione', kcal: 410,
             title: 'Porridge: 50 g di Fiocchi d\'avena cotti in 200 ml di Latte + 100 g di Cachi / Kiwi + 15 g di Mandorle',
             recipe: '1. Cuoci 50 g di fiocchi d\'avena in 200 ml di latte a fuoco dolce per 4-5 minuti mescolando fino a consistenza cremosa.\n2. Guarnisci con 100 g di polpa di cachi o kiwi e 15 g di mandorle.',
             items: [
@@ -1464,15 +1455,12 @@
             ]
           },
           {
-            slot: 'Spuntino Mattina',
-            kcal: 80,
-            title: '1 Mela',
+            slot: 'Spuntino Mattina', kcal: 80, title: '1 Mela',
             recipe: '1. Lava 1 mela e consumala come spuntino.',
             items: [{ name: 'Mele', qty: 1, unit: 'pz', cat: 'Frutta' }]
           },
           {
-            slot: 'Pranzo',
-            kcal: 520,
+            slot: 'Pranzo', kcal: 520,
             title: 'Patate (200 g) + 130 g di Tagliata vegana / Straccetti vegetali piastrati + 150 g di Cavolo cappuccio stufato + 1 tsp Olio EVO',
             recipe: '1. Taglia 200 g di patate a cubetti e lessale o cuocile in forno/friggitrice ad aria.\n2. Affetta finemente 150 g di cavolo cappuccio e stufalo in padella con un goccio d\'acqua e 1 tsp di Olio EVO per 12 minuti.\n3. Rosola 130 g di tagliata vegana sulla piastra calda per 3-4 minuti.',
             items: [
@@ -1482,15 +1470,12 @@
             ]
           },
           {
-            slot: 'Spuntino Pomeriggio',
-            kcal: 85,
-            title: '15 g di Semi di zucca',
+            slot: 'Spuntino Pomeriggio', kcal: 85, title: '15 g di Semi di zucca',
             recipe: '1. Consuma 15 g di semi di zucca decorticati al naturale.',
             items: [{ name: 'Semi di zucca', qty: 15, unit: 'g', cat: 'Dispensa' }]
           },
           {
-            slot: 'Cena',
-            kcal: 440,
+            slot: 'Cena', kcal: 440,
             title: 'Vellutata di Fagioli cannellini (150 g) con 25 g di Pane a cubetti tostato + 150 g di Spinaci o Bietole al vapore/padella',
             recipe: '1. Frulla 150 g di fagioli cannellini scolati con un mestolo di brodo vegetale caldo e rosmarino fino a ottenere una crema liscia.\n2. Salta 150 g di spinaci o bietole in padella e servi la vellutata con 25 g di pane tostato a cubetti.',
             items: [
@@ -1502,8 +1487,7 @@
         ],
         'Giovedì': [
           {
-            slot: 'Colazione',
-            kcal: 365,
+            slot: 'Colazione', kcal: 365,
             title: '200 ml di Latte caldo + 40 g di Muesli integrale + 1 Pera a cubetti scaldata con cannella',
             recipe: '1. Taglia 1 pera a cubetti e scaldala in un pentolino o microonde per 2 minuti con una spolverata di cannella.\n2. Versala in una tazza con 200 ml di latte caldo e 40 g di muesli integrale.',
             items: [
@@ -1513,15 +1497,12 @@
             ]
           },
           {
-            slot: 'Spuntino Mattina',
-            kcal: 80,
-            title: '1 Mela',
+            slot: 'Spuntino Mattina', kcal: 80, title: '1 Mela',
             recipe: '1. Consuma 1 mela fresca.',
             items: [{ name: 'Mele', qty: 1, unit: 'pz', cat: 'Frutta' }]
           },
           {
-            slot: 'Pranzo',
-            kcal: 530,
+            slot: 'Pranzo', kcal: 530,
             title: 'Riso basmati (70 g) con 100 g di Straccetti di pollo vegano e 150 g di Porri e Zucca a cubetti + 1 tsp Olio EVO',
             recipe: '1. Cuoci 70 g di riso basmati per assorbimento (10-12 minuti).\n2. In padella antiaderente rosola 150 g di porri e zucca a cubetti con 1 tsp di Olio EVO, poi aggiungi 100 g di straccetti vegani e salta insieme al riso.',
             items: [
@@ -1532,15 +1513,12 @@
             ]
           },
           {
-            slot: 'Spuntino Pomeriggio',
-            kcal: 85,
-            title: '15 g di Semi di zucca',
+            slot: 'Spuntino Pomeriggio', kcal: 85, title: '15 g di Semi di zucca',
             recipe: '1. Consuma 15 g di semi di zucca.',
             items: [{ name: 'Semi di zucca', qty: 15, unit: 'g', cat: 'Dispensa' }]
           },
           {
-            slot: 'Cena',
-            kcal: 430,
+            slot: 'Cena', kcal: 430,
             title: 'Minestrone autunnale caldo (300 g verdure) + 45 g di Crostini integrali + 15 g di Grana/Parmigiano grattugiato',
             recipe: '1. Cuoci 300 g di mix verdure per minestrone (carote, sedano, porri, cavolo) in acqua o brodo vegetale per 20-25 minuti.\n2. Impiatta ben caldo completando con 15 g di Grana/Parmigiano grattugiato e 45 g di crostini integrali.',
             items: [
@@ -1552,8 +1530,7 @@
         ],
         'Venerdì': [
           {
-            slot: 'Colazione',
-            kcal: 365,
+            slot: 'Colazione', kcal: 365,
             title: '200 ml di Latte + 40 g di Biscotti integrali + 1 Pera',
             recipe: '1. Accompagna 40 g di biscotti integrali con 200 ml di latte e 1 pera fresca.',
             items: [
@@ -1563,15 +1540,12 @@
             ]
           },
           {
-            slot: 'Spuntino Mattina',
-            kcal: 90,
-            title: '2 Kiwi',
+            slot: 'Spuntino Mattina', kcal: 90, title: '2 Kiwi',
             recipe: '1. Sbuccia e consuma 2 kiwi maturi.',
             items: [{ name: 'Kiwi', qty: 2, unit: 'pz', cat: 'Frutta' }]
           },
           {
-            slot: 'Pranzo',
-            kcal: 515,
+            slot: 'Pranzo', kcal: 515,
             title: 'Orzo perlato (70 g) + 130 g di Fagioli cannellini + 150 g di Spinaci o Bietole stufate + 1 tsp Olio EVO',
             recipe: '1. Lessa 70 g di orzo perlato al dente e scola.\n2. Stufa in padella 150 g di spinaci o bietole con 130 g di fagioli cannellini ben sciacquati e condisci con 1 tsp di Olio EVO.',
             items: [
@@ -1581,15 +1555,12 @@
             ]
           },
           {
-            slot: 'Spuntino Pomeriggio',
-            kcal: 78,
-            title: '12 g di Noci',
+            slot: 'Spuntino Pomeriggio', kcal: 78, title: '12 g di Noci',
             recipe: '1. Porziona 12 g di noci sgusciate.',
             items: [{ name: 'Noci sgusciate', qty: 12, unit: 'g', cat: 'Dispensa' }]
           },
           {
-            slot: 'Cena',
-            kcal: 495,
+            slot: 'Cena', kcal: 495,
             title: '100 g di Mozzarella (vaccina) + 150 g di Broccoli o Cavolfiore al vapore + 50 g di Pane integrale tostato + 1 tsp Olio EVO',
             recipe: '1. Cuoci 150 g di broccoli o cavolfiore al vapore per 8-10 minuti e condisci con 1 tsp di Olio EVO.\n2. Servi con 100 g di mozzarella vaccina sgocciolata e 50 g di pane integrale tostato.',
             items: [
@@ -1601,8 +1572,7 @@
         ],
         'Sabato': [
           {
-            slot: 'Colazione',
-            kcal: 430,
+            slot: 'Colazione', kcal: 430,
             title: 'Pancake (100 g albume + 50 g farina d\'avena) con 15 g di Crema di mandorle/nocciole 100% + 1 Arancia',
             recipe: '1. Mescola 100 g di albume con 50 g di farina d\'avena fino a ottenere una pastella liscia.\n2. Cuoci i pancake su padella antiaderente calda 2 minuti per lato, guarnisci con 15 g di crema 100% frutta secca e accompagna con 1 arancia a spicchi.',
             items: [
@@ -1613,15 +1583,12 @@
             ]
           },
           {
-            slot: 'Spuntino Mattina',
-            kcal: 85,
-            title: '1 Pera',
+            slot: 'Spuntino Mattina', kcal: 85, title: '1 Pera',
             recipe: '1. Consuma 1 pera fresca.',
             items: [{ name: 'Pere', qty: 1, unit: 'pz', cat: 'Frutta' }]
           },
           {
-            slot: 'Pranzo',
-            kcal: 515,
+            slot: 'Pranzo', kcal: 515,
             title: '1 Piadina integrale (50 g) con 100 g di Mozzarella (vaccina) + 150 g di Radicchio e Zucca grigliati + 1 tsp Olio EVO',
             recipe: '1. Griglia 150 g di radicchio rosso a spicchi e zucca a fette sottili con 1 tsp di Olio EVO.\n2. Scalda la piadina integrale da 50 g, farcisci con 100 g di mozzarella a fette e le verdure grigliate.',
             items: [
@@ -1632,15 +1599,12 @@
             ]
           },
           {
-            slot: 'Spuntino Pomeriggio',
-            kcal: 130,
-            title: '20 g di Noci',
+            slot: 'Spuntino Pomeriggio', kcal: 130, title: '20 g di Noci',
             recipe: '1. Porziona 20 g di noci sgusciate.',
             items: [{ name: 'Noci sgusciate', qty: 20, unit: 'g', cat: 'Dispensa' }]
           },
           {
-            slot: 'Cena',
-            kcal: 490,
+            slot: 'Cena', kcal: 490,
             title: '1 Burger vegano (125 g) alla piastra + 45 g di Pane integrale tostato + 150 g di Finocchi crudi e Carote',
             recipe: '1. Cuoci il burger vegano alla piastra calda per 4 minuti per lato.\n2. Tosta 45 g di pane integrale e servi con un\'insalata croccante di 150 g di finocchi crudi affettati sottili e carote.',
             items: [
@@ -1653,8 +1617,7 @@
         ],
         'Domenica': [
           {
-            slot: 'Colazione',
-            kcal: 345,
+            slot: 'Colazione', kcal: 345,
             title: '200 ml di Latte + 35 g di Muesli integrale + 1 Mela a fettine',
             recipe: '1. Versa 200 ml di latte in una tazza con 35 g di muesli integrale e 1 mela tagliata a fettine sottili.',
             items: [
@@ -1664,15 +1627,12 @@
             ]
           },
           {
-            slot: 'Spuntino Mattina',
-            kcal: 85,
-            title: '1 Pera',
+            slot: 'Spuntino Mattina', kcal: 85, title: '1 Pera',
             recipe: '1. Consuma 1 pera fresca.',
             items: [{ name: 'Pere', qty: 1, unit: 'pz', cat: 'Frutta' }]
           },
           {
-            slot: 'Pranzo',
-            kcal: 535,
+            slot: 'Pranzo', kcal: 535,
             title: '70 g di Pasta integrale con Sugo cremoso alle noci/anacardi e salvia + 150 g di Spinaci o Cavolo cappuccio ripassati + 1 tsp Olio EVO',
             recipe: '1. Lessa 70 g di pasta integrale al dente.\n2. Frulla 20 g di noci/anacardi con un mestolo d\'acqua di cottura, salvia e 1 tsp di Olio EVO per creare una crema vellutata.\n3. Ripassa 150 g di spinaci o cavolo cappuccio in padella e servi insieme.',
             items: [
@@ -1683,15 +1643,12 @@
             ]
           },
           {
-            slot: 'Spuntino Pomeriggio',
-            kcal: 95,
-            title: '15 g di Mandorle',
+            slot: 'Spuntino Pomeriggio', kcal: 95, title: '15 g di Mandorle',
             recipe: '1. Porziona 15 g di mandorle.',
             items: [{ name: 'Mandorle sgusciate', qty: 15, unit: 'g', cat: 'Dispensa' }]
           },
           {
-            slot: 'Cena',
-            kcal: 500,
+            slot: 'Cena', kcal: 500,
             title: '50 g di Crostini integrali in tazza di brodo vegetale + 90 g di Scamorza affumicata alla piastra + 150 g di Carote e Porri al vapore',
             recipe: '1. Scalda una tazza di brodo vegetale e servi con 50 g di crostini integrali.\n2. Piastra 90 g di scamorza affumicata e accompagna con 150 g di carote e porri cotti al vapore.',
             items: [
@@ -1703,12 +1660,10 @@
           }
         ]
       },
-
       omn: {
         'Lunedì': [
           {
-            slot: 'Colazione',
-            kcal: 360,
+            slot: 'Colazione', kcal: 360,
             title: '200 ml di Latte (o bevanda vegetale) + 1 Banana + 20 g di Noci',
             recipe: '1. Versa 200 ml di latte in tazza e accompagna con 1 banana e 20 g di noci sgusciate.',
             items: [
@@ -1718,15 +1673,12 @@
             ]
           },
           {
-            slot: 'Spuntino Mattina',
-            kcal: 80,
-            title: '1 Mela',
+            slot: 'Spuntino Mattina', kcal: 80, title: '1 Mela',
             recipe: '1. Lava 1 mela fresca.',
             items: [{ name: 'Mele', qty: 1, unit: 'pz', cat: 'Frutta' }]
           },
           {
-            slot: 'Pranzo',
-            kcal: 495,
+            slot: 'Pranzo', kcal: 495,
             title: '75 g di Pane integrale + 80 g di Fesa di tacchino + 150 g di Zucca e Carote al forno + 1 tsp Olio EVO',
             recipe: '1. Cuoci 150 g di zucca e carote a bastoncini in forno a 190°C per 18 minuti con 1 tsp di Olio EVO.\n2. Farcisci 75 g di pane integrale con 80 g di fesa di tacchino.',
             items: [
@@ -1737,15 +1689,12 @@
             ]
           },
           {
-            slot: 'Spuntino Pomeriggio',
-            kcal: 65,
-            title: '10 g di Noci',
+            slot: 'Spuntino Pomeriggio', kcal: 65, title: '10 g di Noci',
             recipe: '1. Porziona 10 g di noci sgusciate.',
             items: [{ name: 'Noci sgusciate', qty: 10, unit: 'g', cat: 'Dispensa' }]
           },
           {
-            slot: 'Cena',
-            kcal: 515,
+            slot: 'Cena', kcal: 515,
             title: '100 g di Mozzarella di Bufala + 50 g di Pane di segale tostato + 150 g di Broccoli o Cavolfiore al vapore + 1 tsp Olio EVO',
             recipe: '1. Cuoci 150 g di broccoli o cavolfiore al vapore per 8-10 minuti e condisci con 1 tsp di Olio EVO.\n2. Servi con 100 g di Mozzarella di Bufala e 50 g di pane di segale tostato.',
             items: [
@@ -1757,8 +1706,7 @@
         ],
         'Martedì': [
           {
-            slot: 'Colazione',
-            kcal: 355,
+            slot: 'Colazione', kcal: 355,
             title: '200 ml di Latte + 4 fette biscottate integrali + 20 g di Crema di mandorle/nocciole 100%',
             recipe: '1. Spalma 20 g di crema 100% mandorle/nocciole sulle 4 fette biscottate integrali e accompagna con 200 ml di latte.',
             items: [
@@ -1768,15 +1716,12 @@
             ]
           },
           {
-            slot: 'Spuntino Mattina',
-            kcal: 85,
-            title: '1 Pera',
+            slot: 'Spuntino Mattina', kcal: 85, title: '1 Pera',
             recipe: '1. Lava 1 pera fresca.',
             items: [{ name: 'Pere', qty: 1, unit: 'pz', cat: 'Frutta' }]
           },
           {
-            slot: 'Pranzo',
-            kcal: 495,
+            slot: 'Pranzo', kcal: 495,
             title: 'Couscous (70 g) + 56 g di Tonno al naturale + 150 g di Finocchi e Carote a bastoncino + 1 tsp Olio EVO',
             recipe: '1. Reidrata 70 g di couscous con acqua calda per 5 minuti e sgrana con 1 tsp di Olio EVO.\n2. Unisci 56 g di tonno al naturale sgocciolato e accompagna con 150 g di finocchi e carote a bastoncino.',
             items: [
@@ -1787,15 +1732,12 @@
             ]
           },
           {
-            slot: 'Spuntino Pomeriggio',
-            kcal: 60,
-            title: '10 g di Mandorle',
+            slot: 'Spuntino Pomeriggio', kcal: 60, title: '10 g di Mandorle',
             recipe: '1. Porziona 10 g di mandorle naturali.',
             items: [{ name: 'Mandorle sgusciate', qty: 10, unit: 'g', cat: 'Dispensa' }]
           },
           {
-            slot: 'Cena',
-            kcal: 510,
+            slot: 'Cena', kcal: 510,
             title: '1 Piadina integrale (50 g) con 70 g di Prosciutto cotto magro e 40 g di Scamorza affumicata fusa + 150 g di Porri e Carote al vapore + 1 tsp Olio EVO',
             recipe: '1. Cuoci 150 g di porri e carote al vapore per 10 minuti e condisci con 1 tsp di Olio EVO.\n2. Scalda la piadina integrale da 50 g in padella, farcisci con 70 g di prosciutto cotto magro e 40 g di scamorza affumicata lasciandola fondere.',
             items: [
@@ -1809,8 +1751,7 @@
         ],
         'Mercoledì': [
           {
-            slot: 'Colazione',
-            kcal: 410,
+            slot: 'Colazione', kcal: 410,
             title: 'Porridge: 50 g di Fiocchi d\'avena cotti in 200 ml di Latte + 100 g di Cachi / Kiwi + 15 g di Mandorle',
             recipe: '1. Cuoci 50 g di fiocchi d\'avena in 200 ml di latte per 4-5 minuti e completa con 100 g di cachi/kiwi e 15 g di mandorle.',
             items: [
@@ -1821,15 +1762,12 @@
             ]
           },
           {
-            slot: 'Spuntino Mattina',
-            kcal: 80,
-            title: '1 Mela',
+            slot: 'Spuntino Mattina', kcal: 80, title: '1 Mela',
             recipe: '1. Consuma 1 mela fresca.',
             items: [{ name: 'Mele', qty: 1, unit: 'pz', cat: 'Frutta' }]
           },
           {
-            slot: 'Pranzo',
-            kcal: 510,
+            slot: 'Pranzo', kcal: 510,
             title: 'Patate (200 g) + 150 g di Petto di pollo ai ferri + 150 g di Cavolo cappuccio stufato + 1 tsp Olio EVO',
             recipe: '1. Cuoci 200 g di patate a cubetti al forno o lesse.\n2. Stufa in padella 150 g di cavolo cappuccio tagliato fine con un goccio d\'acqua e 1 tsp di Olio EVO.\n3. Cuoci 150 g di petto di pollo alla piastra con erbe aromatiche.',
             items: [
@@ -1839,15 +1777,12 @@
             ]
           },
           {
-            slot: 'Spuntino Pomeriggio',
-            kcal: 85,
-            title: '15 g di Semi di zucca',
+            slot: 'Spuntino Pomeriggio', kcal: 85, title: '15 g di Semi di zucca',
             recipe: '1. Porziona 15 g di semi di zucca.',
             items: [{ name: 'Semi di zucca', qty: 15, unit: 'g', cat: 'Dispensa' }]
           },
           {
-            slot: 'Cena',
-            kcal: 425,
+            slot: 'Cena', kcal: 425,
             title: '40 g di Tonno + 100 g di Pisellini scaldati con 25 g di Pane + 150 g di Spinaci o Bietole al vapore/padella',
             recipe: '1. Salta 150 g di spinaci o bietole in padella e scalda 100 g di pisellini sgocciolati.\n2. Servi con 40 g di tonno al naturale e 25 g di pane tostato.',
             items: [
@@ -1860,8 +1795,7 @@
         ],
         'Giovedì': [
           {
-            slot: 'Colazione',
-            kcal: 365,
+            slot: 'Colazione', kcal: 365,
             title: '200 ml di Latte caldo + 40 g di Muesli integrale + 1 Pera a cubetti scaldata con cannella',
             recipe: '1. Scalda 1 pera a cubetti con cannella e servila con 200 ml di latte caldo e 40 g di muesli integrale.',
             items: [
@@ -1871,15 +1805,12 @@
             ]
           },
           {
-            slot: 'Spuntino Mattina',
-            kcal: 80,
-            title: '1 Mela',
+            slot: 'Spuntino Mattina', kcal: 80, title: '1 Mela',
             recipe: '1. Consuma 1 mela fresca.',
             items: [{ name: 'Mele', qty: 1, unit: 'pz', cat: 'Frutta' }]
           },
           {
-            slot: 'Pranzo',
-            kcal: 525,
+            slot: 'Pranzo', kcal: 525,
             title: 'Riso basmati (70 g) con 130 g di Petto di pollo a bocconcini ripassato con 150 g di Porri e Zucca + 1 tsp Olio EVO',
             recipe: '1. Cuoci 70 g di riso basmati.\n2. Rosola 130 g di petto di pollo a bocconcini in padella con 1 tsp di Olio EVO, poi aggiungi 150 g di porri e zucca a dadini e porta a cottura.',
             items: [
@@ -1890,15 +1821,12 @@
             ]
           },
           {
-            slot: 'Spuntino Pomeriggio',
-            kcal: 85,
-            title: '15 g di Semi di zucca',
+            slot: 'Spuntino Pomeriggio', kcal: 85, title: '15 g di Semi di zucca',
             recipe: '1. Porziona 15 g di semi di zucca.',
             items: [{ name: 'Semi di zucca', qty: 15, unit: 'g', cat: 'Dispensa' }]
           },
           {
-            slot: 'Cena',
-            kcal: 495,
+            slot: 'Cena', kcal: 495,
             title: 'Minestrone autunnale caldo (300 g verdure) + 45 g di Crostini integrali + 50 g di Scamorza affumicata a cubetti fusa',
             recipe: '1. Cuoci 300 g di mix verdure per minestrone per 20-25 minuti.\n2. Versa nel piatto caldo, aggiungi 50 g di scamorza affumicata a cubetti lasciandola fondere e servi con 45 g di crostini integrali.',
             items: [
@@ -1910,8 +1838,7 @@
         ],
         'Venerdì': [
           {
-            slot: 'Colazione',
-            kcal: 365,
+            slot: 'Colazione', kcal: 365,
             title: '200 ml di Latte + 40 g di Biscotti integrali + 1 Pera',
             recipe: '1. Accompagna 40 g di biscotti integrali con 200 ml di latte e 1 pera.',
             items: [
@@ -1921,15 +1848,12 @@
             ]
           },
           {
-            slot: 'Spuntino Mattina',
-            kcal: 90,
-            title: '2 Kiwi',
+            slot: 'Spuntino Mattina', kcal: 90, title: '2 Kiwi',
             recipe: '1. Sbuccia e consuma 2 kiwi maturi.',
             items: [{ name: 'Kiwi', qty: 2, unit: 'pz', cat: 'Frutta' }]
           },
           {
-            slot: 'Pranzo',
-            kcal: 495,
+            slot: 'Pranzo', kcal: 495,
             title: 'Couscous (70 g) + 56 g di Tonno al naturale + 150 g di Spinaci o Bietole stufate + 1 tsp Olio EVO',
             recipe: '1. Reidrata 70 g di couscous con acqua calda e sgrana con 1 tsp di Olio EVO.\n2. Stufa in padella 150 g di spinaci o bietole e servi con 56 g di tonno al naturale.',
             items: [
@@ -1939,15 +1863,12 @@
             ]
           },
           {
-            slot: 'Spuntino Pomeriggio',
-            kcal: 78,
-            title: '12 g di Noci',
+            slot: 'Spuntino Pomeriggio', kcal: 78, title: '12 g di Noci',
             recipe: '1. Porziona 12 g di noci sgusciate.',
             items: [{ name: 'Noci sgusciate', qty: 12, unit: 'g', cat: 'Dispensa' }]
           },
           {
-            slot: 'Cena',
-            kcal: 515,
+            slot: 'Cena', kcal: 515,
             title: '100 g di Mozzarella di Bufala + 150 g di Broccoli o Cavolfiore al vapore + 50 g di Pane integrale tostato + 1 tsp Olio EVO',
             recipe: '1. Cuoci 150 g di broccoli o cavolfiore al vapore per 8-10 minuti e condisci con 1 tsp di Olio EVO.\n2. Servi con 100 g di Mozzarella di Bufala e 50 g di pane integrale tostato.',
             items: [
@@ -1959,8 +1880,7 @@
         ],
         'Sabato': [
           {
-            slot: 'Colazione',
-            kcal: 430,
+            slot: 'Colazione', kcal: 430,
             title: 'Pancake (100 g albume + 50 g farina d\'avena) con 15 g di Crema di mandorle/nocciole 100% + 1 Arancia',
             recipe: '1. Mescola 100 g di albume e 50 g di farina d\'avena, cuoci in padella antiaderente e farcisci con 15 g di crema 100% frutta secca e 1 arancia.',
             items: [
@@ -1971,15 +1891,12 @@
             ]
           },
           {
-            slot: 'Spuntino Mattina',
-            kcal: 85,
-            title: '1 Pera',
+            slot: 'Spuntino Mattina', kcal: 85, title: '1 Pera',
             recipe: '1. Consuma 1 pera fresca.',
             items: [{ name: 'Pere', qty: 1, unit: 'pz', cat: 'Frutta' }]
           },
           {
-            slot: 'Pranzo',
-            kcal: 495,
+            slot: 'Pranzo', kcal: 495,
             title: '1 Piadina integrale (50 g) con 150 g di Petto di tacchino piastrato + 150 g di Radicchio e Zucca grigliati + 1 tsp Olio EVO',
             recipe: '1. Griglia 150 g di petto di tacchino a fettine e 150 g di radicchio e zucca con 1 tsp di Olio EVO.\n2. Scalda la piadina integrale da 50 g e farcisci.',
             items: [
@@ -1990,15 +1907,12 @@
             ]
           },
           {
-            slot: 'Spuntino Pomeriggio',
-            kcal: 130,
-            title: '20 g di Noci',
+            slot: 'Spuntino Pomeriggio', kcal: 130, title: '20 g di Noci',
             recipe: '1. Porziona 20 g di noci sgusciate.',
             items: [{ name: 'Noci sgusciate', qty: 20, unit: 'g', cat: 'Dispensa' }]
           },
           {
-            slot: 'Cena',
-            kcal: 510,
+            slot: 'Cena', kcal: 510,
             title: '1 Hamburger di carne magra (150 g) + 45 g di Pane integrale tostato + 150 g di Finocchi crudi e Carote',
             recipe: '1. Cuoci 150 g di hamburger di carne magra alla piastra per 4-5 minuti per lato.\n2. Tosta 45 g di pane integrale e accompagna con 150 g di finocchi crudi e carote.',
             items: [
@@ -2011,8 +1925,7 @@
         ],
         'Domenica': [
           {
-            slot: 'Colazione',
-            kcal: 345,
+            slot: 'Colazione', kcal: 345,
             title: '200 ml di Latte + 35 g di Muesli integrale + 1 Mela a fettine',
             recipe: '1. Versa 200 ml di latte con 35 g di muesli integrale e 1 mela a fettine.',
             items: [
@@ -2022,15 +1935,12 @@
             ]
           },
           {
-            slot: 'Spuntino Mattina',
-            kcal: 85,
-            title: '1 Pera',
+            slot: 'Spuntino Mattina', kcal: 85, title: '1 Pera',
             recipe: '1. Consuma 1 pera fresca.',
             items: [{ name: 'Pere', qty: 1, unit: 'pz', cat: 'Frutta' }]
           },
           {
-            slot: 'Pranzo',
-            kcal: 520,
+            slot: 'Pranzo', kcal: 520,
             title: '70 g di Pasta integrale con 100 g di Ragù magro di carne fatto in casa + 150 g di Spinaci o Cavolo cappuccio ripassati + 1 tsp Olio EVO',
             recipe: '1. Lessa 70 g di pasta integrale e condisci con 100 g di ragù magro caldo.\n2. Ripassa in padella 150 g di spinaci o cavolo cappuccio con 1 tsp di Olio EVO.',
             items: [
@@ -2041,15 +1951,12 @@
             ]
           },
           {
-            slot: 'Spuntino Pomeriggio',
-            kcal: 95,
-            title: '15 g di Mandorle',
+            slot: 'Spuntino Pomeriggio', kcal: 95, title: '15 g di Mandorle',
             recipe: '1. Porziona 15 g di mandorle.',
             items: [{ name: 'Mandorle sgusciate', qty: 15, unit: 'g', cat: 'Dispensa' }]
           },
           {
-            slot: 'Cena',
-            kcal: 470,
+            slot: 'Cena', kcal: 470,
             title: '50 g di Crostini integrali + 56 g di Tonno al naturale scaldato + 150 g di Carote e Porri al vapore',
             recipe: '1. Cuoci 150 g di carote e porri al vapore.\n2. Servi con 56 g di tonno al naturale tiepido e 50 g di crostini integrali.',
             items: [
@@ -2063,7 +1970,6 @@
       }
     };
 
-    /* 6 Piatti Unici Sostitutivi Bilanciati (Stagionali, senza mais, fagioli solo cannellini) */
     const DEFAULT_SWAP_MEALS = [
       {
         tag: 'Vegano',
@@ -2138,12 +2044,11 @@
       }
     ];
 
-    /* Schede Allenamento Predefinite (inclusa HIIT 30 Minuti) */
     const DEFAULT_WORKOUTS = [
       {
         id: 'hiit-30',
-        name: '🔥 HIIT 30 Minuti Bruciagrassi (Casa / Zero Attrezzi)',
-        subtitle: '5 round • 40 sec lavoro + 20 sec recupero per esercizio • 60 sec pausa tra i round',
+        name: '🔥 HIIT 30 Minuti Bruciagrassi',
+        subtitle: '5 round • 40 sec lavoro + 20 sec recupero • 60 sec pausa tra round',
         exercises: [
           { name: 'Jumping Jacks', reps: '40 sec ON / 20 sec OFF', desc: 'Salta divaricando gambe e portando le braccia sopra la testa. Atterra morbido sugli avampiedi.' },
           { name: 'Squat + Calcio Frontale', reps: '40 sec ON / 20 sec OFF', desc: 'Esegui uno squat profondo mantenendo il peso sui talloni e, risalendo, sferra un calcio frontale alternando le gambe.' },
@@ -2155,7 +2060,7 @@
       },
       {
         id: 'tonificazione-full',
-        name: '🏋️ Tonificazione Total Body & Core (40 Min)',
+        name: '🏋️ Tonificazione Total Body & Core',
         subtitle: '3-4 serie per esercizio • Recupero 60 secondi',
         exercises: [
           { name: 'Goblet Squat (con zaino o manubrio)', reps: '4 serie × 12-15 rip', desc: 'Tieni il carico al petto, scendi lentamente in 3 secondi e risali spingendo sui talloni.' },
@@ -2167,10 +2072,8 @@
     ];
 
     /* ==========================================================================
-       4. STATO APPLICAZIONE, GESTIONE TEMA / COLORI & PERSISTENZA
+       3. STATO APPLICAZIONE & PERSISTENZA
     ========================================================================== */
-    const STORAGE_KEY = 'nutrifit_flow_state_v10';
-
     let appState = {
       dietMode: 'veg',
       selectedDay: 'Lunedì',
@@ -2208,41 +2111,71 @@
     let swapTarget = null;
     let pasteJsonContext = 'auto';
 
+    function loadLocalState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY)
+          || localStorage.getItem('nutrifit_flow_state_v9')
+          || localStorage.getItem('nutrifit_flow_state_v8');
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          appState = Object.assign({}, appState, parsed);
+          if (!appState.dietPlan || typeof appState.dietPlan !== 'object') {
+            appState.dietPlan = JSON.parse(JSON.stringify(DEFAULT_AUTUMN_DIET));
+          }
+          if (!Array.isArray(appState.workouts) || appState.workouts.length === 0) {
+            appState.workouts = JSON.parse(JSON.stringify(DEFAULT_WORKOUTS));
+          }
+        }
+      } catch (e) {}
+      normalizeActivePlanModes();
+    }
+
+    function saveState(syncCloud = true) {
+      appState.updatedAt = Date.now();
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {}
+
+      if (syncCloud && fbDb) {
+        if (currentUser) pushUserCloudState(true);
+        if (appState.sharedSpaceCode) pushSharedSpaceStateToCloud();
+      }
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.style.display = 'block';
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => { el.style.display = 'none'; }, 2400);
+    }
+
+    /* ==========================================================================
+       4. GESTIONE TEMA & COLORI
+    ========================================================================== */
     function hexToRgbObj(hex) {
       const clean = (hex || '#10b981').replace('#', '').trim();
       const full = clean.length === 3 ? clean.split('').map(c => c + c).join('') : clean;
       const num = parseInt(full, 16);
       if (isNaN(num)) return { r: 16, g: 185, b: 129 };
-      return {
-        r: (num >> 16) & 255,
-        g: (num >> 8) & 255,
-        b: num & 255
-      };
+      return { r: (num >> 16) & 255, g: (num >> 8) & 255, b: num & 255 };
     }
 
     function getContrastColorForHex(hex) {
       const { r, g, b } = hexToRgbObj(hex);
-      const yiq = (r * 299 + g * 587 + b * 114) / 1000;
-      return yiq >= 145 ? '#061a14' : '#ffffff';
+      return ((r * 299 + g * 587 + b * 114) / 1000) >= 145 ? '#061a14' : '#ffffff';
     }
 
     function applyThemeSettings() {
-      if (!appState.themeSettings || typeof appState.themeSettings !== 'object') {
-        appState.themeSettings = {
-          colorMode: 'dark',
-          presetId: 'emerald-sky',
-          primary: '#10b981',
-          accent: '#38bdf8'
-        };
+      if (!appState.themeSettings) {
+        appState.themeSettings = { colorMode: 'dark', presetId: 'emerald-sky', primary: '#10b981', accent: '#38bdf8' };
       }
-
       const ts = appState.themeSettings;
       const root = document.documentElement;
 
       let effectiveMode = ts.colorMode || 'dark';
       if (effectiveMode === 'auto') {
-        const prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
-        effectiveMode = prefersLight ? 'light' : 'dark';
+        effectiveMode = (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark';
       }
       root.setAttribute('data-mode', effectiveMode);
 
@@ -2255,13 +2188,13 @@
       root.style.setProperty('--primary-rgb', `${pRgb.r}, ${pRgb.g}, ${pRgb.b}`);
       root.style.setProperty('--primary-contrast', getContrastColorForHex(primary));
       root.style.setProperty('--primary-soft', `rgba(${pRgb.r}, ${pRgb.g}, ${pRgb.b}, 0.15)`);
-      root.style.setProperty('--primary-border', `rgba(${pRgb.r}, ${pRgb.g}, ${pRgb.b}, 0.32)`);
+      root.style.setProperty('--primary-border', `rgba(${pRgb.r}, ${pRgb.g}, ${pRgb.b}, 0.34)`);
 
       root.style.setProperty('--accent', accent);
       root.style.setProperty('--accent-rgb', `${aRgb.r}, ${aRgb.g}, ${aRgb.b}`);
       root.style.setProperty('--accent-contrast', getContrastColorForHex(accent));
       root.style.setProperty('--accent-soft', `rgba(${aRgb.r}, ${aRgb.g}, ${aRgb.b}, 0.15)`);
-      root.style.setProperty('--accent-border', `rgba(${aRgb.r}, ${aRgb.g}, ${aRgb.b}, 0.32)`);
+      root.style.setProperty('--accent-border', `rgba(${aRgb.r}, ${aRgb.g}, ${aRgb.b}, 0.34)`);
 
       const metaTheme = document.getElementById('metaThemeColor');
       if (metaTheme) metaTheme.setAttribute('content', primary);
@@ -2271,51 +2204,39 @@
 
     function renderThemeSettingsUI() {
       const ts = appState.themeSettings;
-      const btnDark = document.getElementById('btnColorDark');
-      const btnLight = document.getElementById('btnColorLight');
-      const btnAuto = document.getElementById('btnColorAuto');
-
-      if (btnDark && btnLight && btnAuto) {
-        btnDark.className = 'mode-btn' + (ts.colorMode === 'dark' ? ' active' : '');
-        btnLight.className = 'mode-btn' + (ts.colorMode === 'light' ? ' active' : '');
-        btnAuto.className = 'mode-btn' + (ts.colorMode === 'auto' ? ' active-accent' : '');
-      }
+      ['Dark', 'Light', 'Auto'].forEach(m => {
+        const btn = document.getElementById('btnColor' + m);
+        if (btn) {
+          const isMatch = ts.colorMode === m.toLowerCase();
+          btn.className = 'seg-btn' + (isMatch ? (m === 'Auto' ? ' active-accent' : ' active') : '');
+        }
+      });
 
       const grid = document.getElementById('themePresetsGrid');
       if (grid) {
-        grid.innerHTML = THEME_PRESETS.map(p => {
-          const isActive = ts.presetId === p.id;
-          return `
-            <button type="button" class="theme-preset-btn ${isActive ? 'active' : ''}" onclick="applyThemePreset('${p.id}')">
-              <span class="theme-swatch-pair">
-                <span class="theme-swatch-dot" style="background:${p.primary};"></span>
-                <span class="theme-swatch-dot" style="background:${p.accent};"></span>
-              </span>
-              <span>${p.name}</span>
-            </button>
-          `;
-        }).join('');
+        grid.innerHTML = THEME_PRESETS.map(p => `
+          <button type="button" class="theme-preset-btn ${ts.presetId === p.id ? 'active' : ''}" onclick="applyThemePreset('${p.id}')">
+            <span class="theme-swatch-pair">
+              <span class="theme-swatch-dot" style="background:${p.primary};"></span>
+              <span class="theme-swatch-dot" style="background:${p.accent};"></span>
+            </span>
+            <span>${p.name}</span>
+          </button>
+        `).join('');
       }
 
       const pickerP = document.getElementById('pickerPrimaryColor');
       const pickerA = document.getElementById('pickerAccentColor');
-      const hexP = document.getElementById('hexPrimaryLabel');
-      const hexA = document.getElementById('hexAccentLabel');
-      const badge = document.getElementById('activeThemeBadge');
-
       if (pickerP) pickerP.value = ts.primary;
       if (pickerA) pickerA.value = ts.accent;
-      if (hexP) hexP.textContent = (ts.primary || '#10b981').toUpperCase();
-      if (hexA) hexA.textContent = (ts.accent || '#38bdf8').toUpperCase();
+      document.getElementById('hexPrimaryLabel').textContent = (ts.primary || '#10b981').toUpperCase();
+      document.getElementById('hexAccentLabel').textContent = (ts.accent || '#38bdf8').toUpperCase();
 
-      if (badge) {
-        const foundPreset = THEME_PRESETS.find(p => p.id === ts.presetId);
-        badge.textContent = foundPreset ? foundPreset.name : 'Personalizzato';
-      }
+      const foundPreset = THEME_PRESETS.find(p => p.id === ts.presetId);
+      document.getElementById('activeThemeBadge').textContent = foundPreset ? foundPreset.name : 'Personalizzato';
     }
 
     function setColorMode(mode) {
-      if (!['dark', 'light', 'auto'].includes(mode)) return;
       appState.themeSettings.colorMode = mode;
       applyThemeSettings();
       saveState(true);
@@ -2336,139 +2257,22 @@
     function updateCustomThemeColor(role, hexVal) {
       if (!hexVal) return;
       appState.themeSettings.presetId = 'custom';
-      if (role === 'primary') {
-        appState.themeSettings.primary = hexVal;
-      } else if (role === 'accent') {
-        appState.themeSettings.accent = hexVal;
-      }
+      appState.themeSettings[role] = hexVal;
       applyThemeSettings();
       renderStatsView();
       saveState(true);
     }
 
     function resetThemeDefaults() {
-      appState.themeSettings = {
-        colorMode: 'dark',
-        presetId: 'emerald-sky',
-        primary: '#10b981',
-        accent: '#38bdf8'
-      };
+      appState.themeSettings = { colorMode: 'dark', presetId: 'emerald-sky', primary: '#10b981', accent: '#38bdf8' };
       applyThemeSettings();
       renderStatsView();
       saveState(true);
-      showToast('Colori predefiniti ripristinati');
-    }
-
-    function syncDietPlansStructure() {
-      if (!Array.isArray(appState.dietPlans) || appState.dietPlans.length === 0) {
-        const base = appState.dietPlan && typeof appState.dietPlan === 'object'
-          ? appState.dietPlan
-          : JSON.parse(JSON.stringify(DEFAULT_AUTUMN_DIET));
-        if (!base.id) base.id = 'autumn-default';
-        if (!base.name) base.name = '🍂 Piano Alimentare Autunnale';
-        appState.dietPlans = [base];
-      }
-
-      appState.dietPlans.forEach((p, idx) => {
-        if (!p.id) p.id = 'plan_' + idx;
-        if (!p.name) p.name = idx === 0 ? '🍂 Piano Alimentare Autunnale' : `Piano Alimentare #${idx + 1}`;
-      });
-
-      let activePlan = appState.dietPlans.find(p => p.id === appState.selectedDietPlanId);
-      if (!activePlan) {
-        activePlan = appState.dietPlans[0];
-        appState.selectedDietPlanId = activePlan.id;
-      }
-
-      appState.dietPlan = activePlan;
-
-      if (!Array.isArray(appState.customSwapMeals) || appState.customSwapMeals.length === 0) {
-        appState.customSwapMeals = JSON.parse(JSON.stringify(DEFAULT_SWAP_MEALS));
-      }
-    }
-
-    function getActiveDietPlan() {
-      syncDietPlansStructure();
-      return appState.dietPlan;
-    }
-
-    function getAvailablePlanModes() {
-      const plan = getActiveDietPlan();
-      const modes = [];
-      ['veg', 'omn'].forEach(mode => {
-        const planObj = plan && plan[mode];
-        if (planObj && typeof planObj === 'object') {
-          const hasMeals = DAYS_ORDER.some(day => Array.isArray(planObj[day]) && planObj[day].length > 0);
-          if (hasMeals) modes.push(mode);
-        }
-      });
-      return modes;
-    }
-
-    function normalizeActivePlanModes() {
-      syncDietPlansStructure();
-      const avail = getAvailablePlanModes();
-      if (avail.length === 0) return;
-      if (!avail.includes(appState.dietMode)) {
-        appState.dietMode = avail[0];
-      }
-      if (avail.length === 1) {
-        appState.shopPlanScope = avail[0];
-      } else if (!['veg', 'omn', 'both'].includes(appState.shopPlanScope)) {
-        appState.shopPlanScope = 'both';
-      }
-    }
-
-    function loadLocalState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY)
-          || localStorage.getItem('nutrifit_flow_state_v9')
-          || localStorage.getItem('nutrifit_flow_state_v8')
-          || localStorage.getItem('nutrifit_flow_state_v7');
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          appState = Object.assign({}, appState, parsed);
-          if (!appState.dietPlan || typeof appState.dietPlan !== 'object') {
-            appState.dietPlan = JSON.parse(JSON.stringify(DEFAULT_AUTUMN_DIET));
-          }
-          if (!Array.isArray(appState.workouts) || appState.workouts.length === 0) {
-            appState.workouts = JSON.parse(JSON.stringify(DEFAULT_WORKOUTS));
-          }
-        }
-      } catch (e) {
-        console.warn('Errore lettura localStorage:', e);
-      }
-      normalizeActivePlanModes();
-    }
-
-    function saveState(syncCloud = true) {
-      appState.updatedAt = Date.now();
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
-      } catch (e) {}
-
-      if (syncCloud) {
-        if (currentUser && fbDb) {
-          pushUserCloudState(true);
-        }
-        if (appState.sharedSpaceCode && fbDb) {
-          pushSharedSpaceStateToCloud();
-        }
-      }
-    }
-
-    function showToast(msg) {
-      const el = document.getElementById('toast');
-      el.textContent = msg;
-      el.style.display = 'block';
-      clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => {
-        el.style.display = 'none';
-      }, 2600);
+      showToast('Colori originali ripristinati');
     }
 
     /* ==========================================================================
-       5. IMPORTAZIONE / COPIA DIRETTA TRAMITE CODICE JSON (DIETA, VARIANTI, WORKOUT)
+       5. IMPORT / EXPORT JSON DIRETTO
     ========================================================================== */
     function openPasteJsonModal(context = 'auto') {
       pasteJsonContext = context;
@@ -2481,17 +2285,14 @@
       areaEl.value = '';
 
       if (context === 'workout') {
-        titleEl.textContent = '💪 Incolla Codice JSON Scheda Workout';
-        hintEl.innerHTML = 'Incolla qui il JSON della scheda allenamento (formato <code>{"name":"...","exercises":[...]}</code> oppure un array di schede) e premi <strong>Applica e Carica</strong>.';
-        areaEl.placeholder = '{\n  "name": "🔥 Circuito 20 Min",\n  "subtitle": "3 round",\n  "exercises": [\n    { "name": "Squat", "reps": "15 rip", "desc": "Schiena dritta" }\n  ]\n}';
+        titleEl.textContent = '💪 Incolla JSON Scheda Workout';
+        hintEl.innerHTML = 'Incolla qui il JSON della scheda allenamento (<code>{"name":"...","exercises":[...]}</code>) e premi <strong>Applica e Carica</strong>.';
       } else if (context === 'diet') {
-        titleEl.textContent = '🥗 Incolla Codice JSON Piano Alimentare';
-        hintEl.innerHTML = 'Incolla qui il JSON della dieta (o delle varianti) e premi <strong>Applica e Carica</strong>: verrà aggiunto ai tuoi piani e attivato subito.';
-        areaEl.placeholder = 'Incolla qui il testo JSON della dieta...';
+        titleEl.textContent = '🥗 Incolla JSON Piano Alimentare';
+        hintEl.innerHTML = 'Incolla qui il JSON della dieta o delle varianti e premi <strong>Applica e Carica</strong>.';
       } else {
         titleEl.textContent = '📥 Incolla Codice JSON Diretto';
-        hintEl.innerHTML = 'Incolla qui qualsiasi codice JSON (<strong>Dieta</strong>, <strong>Varianti</strong>, <strong>Scheda Workout</strong> o <strong>Backup</strong>): l\'app riconosce il formato automaticamente.';
-        areaEl.placeholder = 'Incolla qui il codice JSON...';
+        hintEl.innerHTML = 'Incolla qui qualsiasi codice JSON (<strong>Dieta</strong>, <strong>Varianti</strong> o <strong>Workout</strong>): riconoscimento automatico.';
       }
 
       document.getElementById('pasteJsonModal').classList.add('open');
@@ -2509,47 +2310,40 @@
           const text = await navigator.clipboard.readText();
           if (text) {
             document.getElementById('pasteJsonTextarea').value = text;
-            showToast('Testo incollato dagli appunti');
+            showToast('Incollato dagli appunti!');
             return;
           }
         }
-        errEl.textContent = 'Tieni premuto dentro il riquadro qui sopra e tocca "Incolla".';
+        errEl.textContent = 'Tieni premuto nel riquadro sopra e tocca "Incolla".';
         errEl.style.display = 'block';
       } catch (e) {
-        errEl.textContent = 'Accesso automatico agli appunti bloccato dal browser: tieni premuto dentro il riquadro sopra e tocca "Incolla".';
+        errEl.textContent = 'Tieni premuto nel riquadro sopra e tocca "Incolla".';
         errEl.style.display = 'block';
       }
     }
 
     function mergeImportedDietPlans(incomingPlans) {
       syncDietPlansStructure();
-      let lastImportedId = null;
-
+      let lastId = null;
       incomingPlans.forEach((plan, idx) => {
         if (!plan || typeof plan !== 'object') return;
-        const cleanPlan = JSON.parse(JSON.stringify(plan));
-        if (!cleanPlan.id) cleanPlan.id = 'diet_' + Date.now() + '_' + idx;
-        if (!cleanPlan.name) cleanPlan.name = '🥗 Piano Importato #' + (appState.dietPlans.length + 1);
-
-        const existingIdx = appState.dietPlans.findIndex(p => p.id === cleanPlan.id);
-        if (existingIdx >= 0) {
-          appState.dietPlans[existingIdx] = cleanPlan;
-        } else {
-          appState.dietPlans.push(cleanPlan);
-        }
-        lastImportedId = cleanPlan.id;
+        const clean = JSON.parse(JSON.stringify(plan));
+        if (!clean.id) clean.id = 'diet_' + Date.now() + '_' + idx;
+        if (!clean.name) clean.name = '🥗 Piano Importato #' + (appState.dietPlans.length + 1);
+        const existingIdx = appState.dietPlans.findIndex(p => p.id === clean.id);
+        if (existingIdx >= 0) appState.dietPlans[existingIdx] = clean;
+        else appState.dietPlans.push(clean);
+        lastId = clean.id;
       });
-
-      if (lastImportedId) {
-        appState.selectedDietPlanId = lastImportedId;
-        appState.dietPlan = appState.dietPlans.find(p => p.id === lastImportedId);
+      if (lastId) {
+        appState.selectedDietPlanId = lastId;
+        appState.dietPlan = appState.dietPlans.find(p => p.id === lastId);
       }
     }
 
     function mergeImportedWorkouts(incomingWorkouts) {
       if (!Array.isArray(appState.workouts)) appState.workouts = [];
       let lastId = null;
-
       incomingWorkouts.forEach((wk, idx) => {
         if (!wk || typeof wk !== 'object' || !Array.isArray(wk.exercises)) return;
         const cleanWk = {
@@ -2563,87 +2357,40 @@
           }))
         };
         const existingIdx = appState.workouts.findIndex(w => w.id === cleanWk.id);
-        if (existingIdx >= 0) {
-          appState.workouts[existingIdx] = cleanWk;
-        } else {
-          appState.workouts.push(cleanWk);
-        }
+        if (existingIdx >= 0) appState.workouts[existingIdx] = cleanWk;
+        else appState.workouts.push(cleanWk);
         lastId = cleanWk.id;
       });
-
-      if (lastId) {
-        appState.selectedWorkoutId = lastId;
-      }
+      if (lastId) appState.selectedWorkoutId = lastId;
     }
 
     function applyIncomingJsonPayload(parsed) {
-      if (!parsed || typeof parsed !== 'object') {
-        throw new Error('Formato JSON non riconosciuto.');
-      }
+      if (!parsed || typeof parsed !== 'object') throw new Error('Formato JSON non valido.');
+      let ok = false;
 
-      let importedSomething = false;
-
-      // Caso A: Array diretto (di schede workout oppure di piani dieta)
       if (Array.isArray(parsed)) {
-        if (parsed.length > 0 && Array.isArray(parsed[0].exercises)) {
-          mergeImportedWorkouts(parsed);
-          importedSomething = true;
-        } else if (parsed.length > 0 && (parsed[0].veg || parsed[0].omn)) {
-          mergeImportedDietPlans(parsed);
-          importedSomething = true;
-        }
+        if (parsed.length && Array.isArray(parsed[0].exercises)) { mergeImportedWorkouts(parsed); ok = true; }
+        else if (parsed.length && (parsed[0].veg || parsed[0].omn)) { mergeImportedDietPlans(parsed); ok = true; }
       } else {
-        // Caso B: Piani dieta (array dietPlans o singolo dietPlan o oggetto con veg/omn)
-        if (Array.isArray(parsed.dietPlans) && parsed.dietPlans.length > 0) {
-          mergeImportedDietPlans(parsed.dietPlans);
-          importedSomething = true;
-        } else if (parsed.dietPlan && typeof parsed.dietPlan === 'object' && (parsed.dietPlan.veg || parsed.dietPlan.omn)) {
-          mergeImportedDietPlans([parsed.dietPlan]);
-          importedSomething = true;
-        } else if (parsed.veg || parsed.omn) {
-          mergeImportedDietPlans([parsed]);
-          importedSomething = true;
-        }
+        if (Array.isArray(parsed.dietPlans) && parsed.dietPlans.length) { mergeImportedDietPlans(parsed.dietPlans); ok = true; }
+        else if (parsed.dietPlan && (parsed.dietPlan.veg || parsed.dietPlan.omn)) { mergeImportedDietPlans([parsed.dietPlan]); ok = true; }
+        else if (parsed.veg || parsed.omn) { mergeImportedDietPlans([parsed]); ok = true; }
 
-        // Caso C: Varianti pasti sostitutive
-        if (Array.isArray(parsed.customSwapMeals) && parsed.customSwapMeals.length > 0) {
+        if (Array.isArray(parsed.customSwapMeals) && parsed.customSwapMeals.length) {
           appState.customSwapMeals = JSON.parse(JSON.stringify(parsed.customSwapMeals));
-          importedSomething = true;
+          ok = true;
         }
+        if (Array.isArray(parsed.workouts) && parsed.workouts.length) { mergeImportedWorkouts(parsed.workouts); ok = true; }
+        else if (Array.isArray(parsed.exercises)) { mergeImportedWorkouts([parsed]); ok = true; }
 
-        // Caso D: Schede workout (array workouts o singola scheda con exercises)
-        if (Array.isArray(parsed.workouts) && parsed.workouts.length > 0) {
-          mergeImportedWorkouts(parsed.workouts);
-          importedSomething = true;
-        } else if (Array.isArray(parsed.exercises)) {
-          mergeImportedWorkouts([parsed]);
-          importedSomething = true;
-        }
-
-        // Caso E: Altri campi da backup completo
-        if (parsed.dietMode && ['veg', 'omn'].includes(parsed.dietMode)) {
-          appState.dietMode = parsed.dietMode;
-        }
-        if (Array.isArray(parsed.weights)) {
-          appState.weights = parsed.weights;
-          importedSomething = true;
-        }
-        if (typeof parsed.goalWeight === 'number') {
-          appState.goalWeight = parsed.goalWeight;
-        }
-        if (Array.isArray(parsed.calories)) {
-          appState.calories = parsed.calories;
-          importedSomething = true;
-        }
-        if (parsed.themeSettings && typeof parsed.themeSettings === 'object') {
-          appState.themeSettings = Object.assign({}, appState.themeSettings, parsed.themeSettings);
-          importedSomething = true;
-        }
+        if (parsed.dietMode && ['veg', 'omn'].includes(parsed.dietMode)) appState.dietMode = parsed.dietMode;
+        if (Array.isArray(parsed.weights)) { appState.weights = parsed.weights; ok = true; }
+        if (typeof parsed.goalWeight === 'number') appState.goalWeight = parsed.goalWeight;
+        if (Array.isArray(parsed.calories)) { appState.calories = parsed.calories; ok = true; }
+        if (parsed.themeSettings) { appState.themeSettings = Object.assign({}, appState.themeSettings, parsed.themeSettings); ok = true; }
       }
 
-      if (!importedSomething) {
-        throw new Error('Il JSON non contiene piani dieta, varianti o schede workout validi.');
-      }
+      if (!ok) throw new Error('Il JSON non contiene piani dieta, varianti o workout validi.');
 
       normalizeActivePlanModes();
       applyThemeSettings();
@@ -2658,24 +2405,19 @@
     function applyPastedJSON() {
       const errEl = document.getElementById('pasteJsonErrorBox');
       errEl.style.display = 'none';
-
       let raw = (document.getElementById('pasteJsonTextarea').value || '').trim();
       if (!raw) {
-        errEl.textContent = 'Incolla prima un codice JSON valido nel campo di testo.';
+        errEl.textContent = 'Incolla prima un codice JSON valido.';
         errEl.style.display = 'block';
         return;
       }
-
-      // Rimuove eventuali delimitatori markdown ```json ... ```
       raw = raw.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '').trim();
-
       try {
-        const parsed = JSON.parse(raw);
-        applyIncomingJsonPayload(parsed);
+        applyIncomingJsonPayload(JSON.parse(raw));
         closePasteJsonModal();
-        showToast('Codice JSON importato e attivato!');
+        showToast('JSON importato con successo!');
       } catch (err) {
-        errEl.textContent = 'JSON non valido: ' + err.message;
+        errEl.textContent = 'Errore JSON: ' + err.message;
         errEl.style.display = 'block';
       }
     }
@@ -2683,40 +2425,32 @@
     function copyWorkoutJSON() {
       const active = appState.workouts.find(w => w.id === appState.selectedWorkoutId) || appState.workouts[0];
       if (!active) return;
-      const jsonStr = JSON.stringify(active, null, 2);
-      navigator.clipboard.writeText(jsonStr).then(() => {
-        showToast('JSON scheda "' + active.name + '" copiato!');
-      }).catch(() => {
-        showToast('Impossibile copiare negli appunti');
-      });
+      navigator.clipboard.writeText(JSON.stringify(active, null, 2))
+        .then(() => showToast('JSON scheda copiato!'))
+        .catch(() => showToast('Copia non riuscita'));
     }
 
     function copyCurrentStateJSON() {
-      const exportObj = {
+      const payload = {
         dietMode: appState.dietMode,
         selectedDietPlanId: appState.selectedDietPlanId,
         dietPlans: appState.dietPlans,
         customSwapMeals: appState.customSwapMeals,
         workouts: appState.workouts
       };
-      navigator.clipboard.writeText(JSON.stringify(exportObj, null, 2)).then(() => {
-        showToast('JSON completo copiato negli appunti!');
-      }).catch(() => {
-        showToast('Impossibile copiare negli appunti');
-      });
+      navigator.clipboard.writeText(JSON.stringify(payload, null, 2))
+        .then(() => showToast('JSON completo copiato!'))
+        .catch(() => showToast('Copia non riuscita'));
     }
 
     /* ==========================================================================
-       6. NAVIGAZIONE TAB & SWIPE ORIZZONTALE SUL TELEFONO
+       6. NAVIGAZIONE & SWIPE
     ========================================================================== */
     function switchTab(tabName, swipeDirection = '') {
-      if (tabName === 'cloud') tabName = 'settings';
       if (!TABS_ORDER.includes(tabName)) return;
       currentTabName = tabName;
 
-      document.querySelectorAll('.view').forEach(v => {
-        v.classList.remove('active', 'slide-left', 'slide-right');
-      });
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active', 'slide-left', 'slide-right'));
       document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
 
       const targetView = document.getElementById('view-' + tabName);
@@ -2732,54 +2466,73 @@
       if (tabName === 'shop') renderShoppingView();
       if (tabName === 'workout') renderWorkoutView();
       if (tabName === 'stats') renderStatsView();
-      if (tabName === 'settings') {
-        renderThemeSettingsUI();
-        updateAuthUI();
-      }
+      if (tabName === 'settings') { renderThemeSettingsUI(); updateAuthUI(); }
     }
 
     function initTabSwipeGesture() {
-      const swipeArea = document.getElementById('mainContainer');
-      if (!swipeArea) return;
+      const area = document.getElementById('mainContainer');
+      if (!area) return;
+      let startX = 0, startY = 0, startTime = 0, ignore = false;
 
-      let touchStartX = 0;
-      let touchStartY = 0;
-      let touchStartTime = 0;
-      let isIgnoredTarget = false;
-
-      swipeArea.addEventListener('touchstart', (e) => {
+      area.addEventListener('touchstart', (e) => {
         if (e.touches.length !== 1) return;
-        const hasOpenModal = Array.from(document.querySelectorAll('.modal-backdrop')).some(m => m.classList.contains('open'));
+        const modalOpen = Array.from(document.querySelectorAll('.modal-backdrop')).some(m => m.classList.contains('open'));
         const tag = (e.target && e.target.tagName) ? e.target.tagName.toUpperCase() : '';
-        const isScrollStrip = e.target && e.target.closest && e.target.closest('.chip-scroll-strip');
-        isIgnoredTarget = hasOpenModal || Boolean(isScrollStrip) || ['INPUT', 'TEXTAREA', 'SELECT', 'OPTION'].includes(tag);
-
-        touchStartX = e.touches[0].clientX;
-        touchStartY = e.touches[0].clientY;
-        touchStartTime = Date.now();
+        ignore = modalOpen || Boolean(e.target.closest('.chip-scroll-strip')) || ['INPUT', 'TEXTAREA', 'SELECT'].includes(tag);
+        startX = e.touches[0].clientX;
+        startY = e.touches[0].clientY;
+        startTime = Date.now();
       }, { passive: true });
 
-      swipeArea.addEventListener('touchend', (e) => {
-        if (isIgnoredTarget || !e.changedTouches || e.changedTouches.length !== 1) return;
-
-        const deltaX = e.changedTouches[0].clientX - touchStartX;
-        const deltaY = e.changedTouches[0].clientY - touchStartY;
-        const elapsed = Date.now() - touchStartTime;
-
-        if (elapsed <= 650 && Math.abs(deltaX) >= 58 && Math.abs(deltaX) > Math.abs(deltaY) * 1.45) {
-          const currentIndex = TABS_ORDER.indexOf(currentTabName);
-          if (deltaX < 0 && currentIndex < TABS_ORDER.length - 1) {
-            switchTab(TABS_ORDER[currentIndex + 1], 'left');
-          } else if (deltaX > 0 && currentIndex > 0) {
-            switchTab(TABS_ORDER[currentIndex - 1], 'right');
-          }
+      area.addEventListener('touchend', (e) => {
+        if (ignore || !e.changedTouches || e.changedTouches.length !== 1) return;
+        const dx = e.changedTouches[0].clientX - startX;
+        const dy = e.changedTouches[0].clientY - startY;
+        if (Date.now() - startTime <= 600 && Math.abs(dx) >= 60 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+          const idx = TABS_ORDER.indexOf(currentTabName);
+          if (dx < 0 && idx < TABS_ORDER.length - 1) switchTab(TABS_ORDER[idx + 1], 'left');
+          else if (dx > 0 && idx > 0) switchTab(TABS_ORDER[idx - 1], 'right');
         }
       }, { passive: true });
     }
 
     /* ==========================================================================
-       7. RENDERING MENÙ SETTIMANALE, SWITCH DIETE & SOSTITUZIONI
+       7. MENÙ SETTIMANALE & VARIANTI
     ========================================================================== */
+    function syncDietPlansStructure() {
+      if (!Array.isArray(appState.dietPlans) || !appState.dietPlans.length) {
+        const base = appState.dietPlan || JSON.parse(JSON.stringify(DEFAULT_AUTUMN_DIET));
+        if (!base.id) base.id = 'autumn-default';
+        if (!base.name) base.name = '🍂 Piano Alimentare Autunnale';
+        appState.dietPlans = [base];
+      }
+      let active = appState.dietPlans.find(p => p.id === appState.selectedDietPlanId) || appState.dietPlans[0];
+      appState.selectedDietPlanId = active.id;
+      appState.dietPlan = active;
+      if (!Array.isArray(appState.customSwapMeals) || !appState.customSwapMeals.length) {
+        appState.customSwapMeals = JSON.parse(JSON.stringify(DEFAULT_SWAP_MEALS));
+      }
+    }
+
+    function getActiveDietPlan() {
+      syncDietPlansStructure();
+      return appState.dietPlan;
+    }
+
+    function getAvailablePlanModes() {
+      const plan = getActiveDietPlan();
+      return ['veg', 'omn'].filter(m => plan && plan[m] && DAYS_ORDER.some(d => Array.isArray(plan[m][d]) && plan[m][d].length));
+    }
+
+    function normalizeActivePlanModes() {
+      syncDietPlansStructure();
+      const avail = getAvailablePlanModes();
+      if (!avail.length) return;
+      if (!avail.includes(appState.dietMode)) appState.dietMode = avail[0];
+      if (avail.length === 1) appState.shopPlanScope = avail[0];
+      else if (!['veg', 'omn', 'both'].includes(appState.shopPlanScope)) appState.shopPlanScope = 'both';
+    }
+
     function selectDietPlan(planId) {
       const found = appState.dietPlans.find(p => p.id === planId);
       if (!found) return;
@@ -2789,7 +2542,7 @@
       saveState(true);
       renderMenuView();
       renderShoppingView();
-      showToast('Piano selezionato: ' + found.name);
+      showToast('Piano: ' + found.name);
     }
 
     function deleteCurrentDietPlan() {
@@ -2805,8 +2558,7 @@
     }
 
     function setDietMode(mode) {
-      const avail = getAvailablePlanModes();
-      if (!avail.includes(mode)) return;
+      if (!getAvailablePlanModes().includes(mode)) return;
       appState.dietMode = mode;
       saveState(true);
       renderMenuView();
@@ -2821,22 +2573,13 @@
     function renderDietPlanSelectors() {
       syncDietPlansStructure();
       const plans = appState.dietPlans;
-      const menuWrap = document.getElementById('dietPlanSelectorWrap');
-      const shopWrap = document.getElementById('shopDietPlanSelectorWrap');
-      const menuSel = document.getElementById('dietPlanSelect');
-      const shopSel = document.getElementById('shopDietPlanSelect');
-
-      if (plans.length > 1) {
-        const optsHtml = plans.map(p => `
-          <option value="${p.id}" ${p.id === appState.selectedDietPlanId ? 'selected' : ''}>${p.name}</option>
-        `).join('');
-        menuSel.innerHTML = optsHtml;
-        shopSel.innerHTML = optsHtml;
-        menuWrap.style.display = 'flex';
-        shopWrap.style.display = 'flex';
-      } else {
-        menuWrap.style.display = 'none';
-        shopWrap.style.display = 'none';
+      const show = plans.length > 1;
+      document.getElementById('dietPlanSelectorWrap').style.display = show ? 'flex' : 'none';
+      document.getElementById('shopDietPlanSelectorWrap').style.display = show ? 'flex' : 'none';
+      if (show) {
+        const html = plans.map(p => `<option value="${p.id}" ${p.id === appState.selectedDietPlanId ? 'selected' : ''}>${p.name}</option>`).join('');
+        document.getElementById('dietPlanSelect').innerHTML = html;
+        document.getElementById('shopDietPlanSelect').innerHTML = html;
       }
     }
 
@@ -2844,63 +2587,48 @@
       normalizeActivePlanModes();
       renderDietPlanSelectors();
 
-      const activePlan = getActiveDietPlan();
-      document.getElementById('menuCardTitle').textContent = activePlan.name || '🍂 Piano Alimentare Autunnale';
+      const plan = getActiveDietPlan();
+      document.getElementById('menuCardTitle').textContent = plan.name || '🍂 Piano Alimentare Autunnale';
 
       const avail = getAvailablePlanModes();
-      const hasVeg = avail.includes('veg');
-      const hasOmn = avail.includes('omn');
-
-      const subEl = document.getElementById('headerSubtitle');
-      const shortPlanName = (activePlan.name || 'Piano Autunnale').replace(/^[^\wÀ-ÿ]+\s*/, '');
-      if (hasVeg && hasOmn) {
-        subEl.textContent = `${shortPlanName} • Veg & Onnivoro`;
-      } else if (hasVeg) {
-        subEl.textContent = `${shortPlanName} • Vegetariano`;
-      } else if (hasOmn) {
-        subEl.textContent = `${shortPlanName} • Onnivoro`;
-      }
+      const shortName = (plan.name || 'Piano Autunnale').replace(/^[^\wÀ-ÿ]+\s*/, '');
+      document.getElementById('headerSubtitle').textContent = avail.length === 2
+        ? `${shortName} • Veg & Onnivoro`
+        : `${shortName} • ${avail[0] === 'veg' ? 'Vegetariano' : 'Onnivoro'}`;
 
       const modeSwitch = document.getElementById('menuModeSwitch');
-      const btnVeg = document.getElementById('btnModeVeg');
-      const btnOmn = document.getElementById('btnModeOmn');
-
-      if (hasVeg && hasOmn) {
+      if (avail.length === 2) {
         modeSwitch.style.display = 'grid';
-        btnVeg.style.display = 'block';
-        btnOmn.style.display = 'block';
-        btnVeg.classList.toggle('active', appState.dietMode === 'veg');
-        btnOmn.classList.toggle('active', appState.dietMode === 'omn');
+        document.getElementById('btnModeVeg').classList.toggle('active', appState.dietMode === 'veg');
+        document.getElementById('btnModeOmn').classList.toggle('active', appState.dietMode === 'omn');
       } else {
         modeSwitch.style.display = 'none';
       }
 
-      const strip = document.getElementById('menuDayStrip');
-      strip.innerHTML = DAYS_ORDER.map((d, idx) => `
-        <button type="button" class="day-pill ${d === appState.selectedDay ? 'active' : ''}" onclick="selectMenuDay('${d}')">
-          ${DAYS_SHORT[idx]}
-        </button>
+      document.getElementById('menuDayStrip').innerHTML = DAYS_ORDER.map((d, i) => `
+        <button type="button" class="day-pill ${d === appState.selectedDay ? 'active' : ''}" onclick="selectMenuDay('${d}')">${DAYS_SHORT[i]}</button>
       `).join('');
 
-      const meals = (activePlan[appState.dietMode] && activePlan[appState.dietMode][appState.selectedDay]) || [];
+      const meals = (plan[appState.dietMode] && plan[appState.dietMode][appState.selectedDay]) || [];
       const totalKcal = meals.reduce((acc, m) => acc + (Number(m.kcal) || 0), 0);
 
-      const container = document.getElementById('mealsContainer');
-      container.innerHTML = `
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; font-size:13px; color:var(--muted);">
-          <span><strong>${appState.selectedDay}</strong> • ${appState.dietMode === 'veg' ? '🌿 Vegetariano' : '🥩 Onnivoro'}</span>
+      document.getElementById('mealsContainer').innerHTML = `
+        <div class="summary-banner">
+          <div style="font-size:13px;">
+            <strong>${appState.selectedDay}</strong> • <span style="color:var(--muted);">${appState.dietMode === 'veg' ? '🌿 Vegetariano' : '🥩 Onnivoro'}</span>
+          </div>
           <span class="badge info">Totale: ~${totalKcal} kcal</span>
         </div>
       ` + meals.map((meal, idx) => `
-        <div class="meal-item">
+        <div class="meal-card">
           <div class="meal-top">
             <span class="meal-slot">${meal.slot}</span>
             <span class="meal-kcal">~${meal.kcal} kcal</span>
           </div>
           <div class="meal-title">${meal.title}</div>
           <div class="meal-actions">
-            <button type="button" class="btn btn-sm" onclick="toggleRecipe(${idx})">👨‍🍳 Procedimento</button>
-            ${(meal.slot === 'Pranzo' || meal.slot === 'Cena') ? `<button type="button" class="btn btn-sm" onclick="openSwapModal(${idx})">🔄 Sostituisci</button>` : ''}
+            <button type="button" class="btn btn-sm btn-ghost" onclick="toggleRecipe(${idx})">👨‍🍳 Procedimento</button>
+            ${(meal.slot === 'Pranzo' || meal.slot === 'Cena') ? `<button type="button" class="btn btn-sm btn-ghost" onclick="openSwapModal(${idx})">🔄 Sostituisci</button>` : ''}
           </div>
           <div class="recipe-box" id="recipe-box-${idx}">${(meal.recipe || 'Preparazione semplice al naturale.').replace(/\n/g, '<br>')}</div>
         </div>
@@ -2914,13 +2642,11 @@
 
     function openSwapModal(mealIdx) {
       syncDietPlansStructure();
-      swapTarget = { planId: appState.selectedDietPlanId, mode: appState.dietMode, day: appState.selectedDay, idx: mealIdx };
-      const list = document.getElementById('swapOptionsList');
-      const swapList = appState.customSwapMeals;
-      list.innerHTML = swapList.map((opt, i) => `
-        <div class="meal-item" style="margin-bottom:8px;">
+      swapTarget = { mode: appState.dietMode, day: appState.selectedDay, idx: mealIdx };
+      document.getElementById('swapOptionsList').innerHTML = appState.customSwapMeals.map((opt, i) => `
+        <div class="meal-card" style="margin-bottom:8px;">
           <div class="meal-top">
-            <span class="meal-slot">${opt.tag ? opt.tag + ' • ' : ''}Alternativa #${i + 1}</span>
+            <span class="meal-slot">${opt.tag ? opt.tag + ' • ' : ''}Variante #${i + 1}</span>
             <span class="meal-kcal">~${opt.kcal} kcal</span>
           </div>
           <div class="meal-title" style="font-size:13px;">${opt.title}</div>
@@ -2938,10 +2664,10 @@
     function applyMealSwap(swapIdx) {
       if (!swapTarget) return;
       const chosen = appState.customSwapMeals[swapIdx];
-      const activePlan = getActiveDietPlan();
-      const currentMeal = activePlan[swapTarget.mode][swapTarget.day][swapTarget.idx];
-      activePlan[swapTarget.mode][swapTarget.day][swapTarget.idx] = {
-        slot: currentMeal.slot,
+      const plan = getActiveDietPlan();
+      const cur = plan[swapTarget.mode][swapTarget.day][swapTarget.idx];
+      plan[swapTarget.mode][swapTarget.day][swapTarget.idx] = {
+        slot: cur.slot,
         kcal: chosen.kcal,
         title: chosen.title,
         recipe: chosen.recipe,
@@ -2955,28 +2681,21 @@
     }
 
     /* ==========================================================================
-       8. LISTA DELLA SPESA LOGICA PER CORSIE & UNITÀ D'ACQUISTO REALI
+       8. LISTA DELLA SPESA
     ========================================================================== */
     function setShopPlanScope(scope) {
       const avail = getAvailablePlanModes();
-      if (scope === 'both' && avail.length < 2) {
-        appState.shopPlanScope = avail[0] || 'veg';
-      } else if (scope !== 'both' && !avail.includes(scope)) {
-        return;
-      } else {
-        appState.shopPlanScope = scope;
-      }
+      if (scope === 'both' && avail.length < 2) appState.shopPlanScope = avail[0] || 'veg';
+      else if (scope !== 'both' && !avail.includes(scope)) return;
+      else appState.shopPlanScope = scope;
       saveState(false);
       renderShoppingView();
     }
 
     function toggleShopDay(day) {
       const idx = appState.shopSelectedDays.indexOf(day);
-      if (idx >= 0) {
-        appState.shopSelectedDays.splice(idx, 1);
-      } else {
-        appState.shopSelectedDays.push(day);
-      }
+      if (idx >= 0) appState.shopSelectedDays.splice(idx, 1);
+      else appState.shopSelectedDays.push(day);
       saveState(false);
       renderShoppingView();
     }
@@ -3014,73 +2733,35 @@
 
     function mapToSupermarketAisle(item) {
       const n = (item.name || '').toLowerCase();
-      const rawCat = item.cat || 'Dispensa';
-
-      if (rawCat === 'Ortofrutta') {
-        if (n.includes('banan') || n.includes('mel') || n.includes('per') || n.includes('kiwi') || n.includes('aranc') || n.includes('mandarin') || n.includes('cach')) {
-          return 'Frutta';
-        }
-        return 'Verdura';
+      const raw = item.cat || 'Dispensa';
+      if (raw === 'Ortofrutta') {
+        return (n.includes('banan') || n.includes('mel') || n.includes('per') || n.includes('kiwi') || n.includes('aranc') || n.includes('mandarin') || n.includes('cach')) ? 'Frutta' : 'Verdura';
       }
-      if (rawCat === 'Latticini') return 'Frigo';
-      if (n.includes('tonno') || n.includes('fagiol') || n.includes('ceci') || n.includes('pisell')) {
-        return 'Dispensa';
-      }
-      if (['Verdura', 'Frutta', 'Proteine', 'Frigo', 'Forno', 'Dispensa'].includes(rawCat)) {
-        return rawCat;
-      }
-      return 'Dispensa';
+      if (raw === 'Latticini') return 'Frigo';
+      if (n.includes('tonno') || n.includes('fagiol') || n.includes('ceci') || n.includes('pisell')) return 'Dispensa';
+      return ['Verdura', 'Frutta', 'Proteine', 'Frigo', 'Forno', 'Dispensa'].includes(raw) ? raw : 'Dispensa';
     }
 
     function formatSupermarketPurchase(item) {
       const n = (item.name || '').toLowerCase();
       const q = Number(item.qty) || 0;
       const u = item.unit || 'g';
-
-      let mainQty = q + ' ' + u;
-      let packHint = '';
+      let mainQty = q + ' ' + u, packHint = '';
 
       if (u === 'ml') {
         mainQty = q >= 1000 ? (q / 1000).toFixed(2).replace(/\.?0+$/, '') + ' L' : q + ' ml';
-        if (n.includes('latte')) {
-          const cartons = Math.ceil(q / 1000);
-          packHint = cartons === 1 ? '~1 cartone da 1 L' : `~${cartons} cartoni da 1 L`;
-        } else if (n.includes('albume')) {
-          const bottles = Math.ceil(q / 500);
-          packHint = bottles === 1 ? '1 bottiglia da 500 ml' : `${bottles} bottiglie da 500 ml`;
-        }
+        if (n.includes('latte')) packHint = `~${Math.ceil(q / 1000)} cartoni da 1 L`;
+        else if (n.includes('albume')) packHint = `${Math.ceil(q / 500)} bott. da 500 ml`;
       } else if (u === 'g') {
         mainQty = q >= 1000 ? (q / 1000).toFixed(2).replace(/\.?0+$/, '') + ' kg' : q + ' g';
-
-        if (n.includes('tonno')) {
-          const cans = Math.max(1, Math.round(q / 56));
-          packHint = cans === 1 ? '1 scatoletta (56 g sgocc.)' : `~${cans} scatolette da 56 g`;
-        } else if (n.includes('fagiol') || n.includes('ceci')) {
-          const cans = Math.max(1, Math.ceil(q / 240));
-          packHint = cans === 1 ? '1 lattina (240 g sgocc.)' : `~${cans} lattine da 240 g`;
-        } else if (n.includes('pisell')) {
-          const cans = Math.max(1, Math.ceil(q / 140));
-          packHint = cans === 1 ? '1 lattina piccola' : `~${cans} lattine piccole`;
-        } else if (n.includes('mozzarella')) {
-          const packs = Math.max(1, Math.round(q / 100));
-          packHint = packs === 1 ? '1 panetto da 100-125 g' : `${packs} panetti da 100-125 g`;
-        }
+        if (n.includes('tonno')) packHint = `~${Math.max(1, Math.round(q / 56))} scatolette (56 g)`;
+        else if (n.includes('fagiol') || n.includes('ceci')) packHint = `~${Math.max(1, Math.ceil(q / 240))} lattine (240 g)`;
+        else if (n.includes('pisell')) packHint = `~${Math.max(1, Math.ceil(q / 140))} lattine piccole`;
+        else if (n.includes('mozzarella')) packHint = `${Math.max(1, Math.round(q / 100))} panetti`;
       } else if (u === 'pz') {
-        if (n.includes('uova')) {
-          const boxes = Math.ceil(q / 6);
-          packHint = boxes === 1 ? '1 conf. da 6 uova' : `${boxes} conf. da 6 uova`;
-        } else if (n.includes('banan')) {
-          packHint = `~${(q * 0.15).toFixed(2).replace(/\.?0+$/, '')} kg (1 casco)`;
-        } else if (n.includes('mel')) {
-          packHint = `~${(q * 0.18).toFixed(2).replace(/\.?0+$/, '')} kg`;
-        } else if (n.includes('per')) {
-          packHint = `~${(q * 0.17).toFixed(2).replace(/\.?0+$/, '')} kg`;
-        } else if (n.includes('piadin')) {
-          const packs = Math.ceil(q / 3);
-          packHint = packs === 1 ? '1 conf. da 3-4 pz' : `${packs} conf. da 3-4 pz`;
-        }
+        if (n.includes('uova')) packHint = `${Math.ceil(q / 6)} conf. da 6 uova`;
+        else if (n.includes('piadin')) packHint = `${Math.ceil(q / 3)} conf. da 3-4 pz`;
       }
-
       return { mainQty, packHint };
     }
 
@@ -3088,76 +2769,60 @@
       normalizeActivePlanModes();
       renderDietPlanSelectors();
 
-      const activePlan = getActiveDietPlan();
+      const plan = getActiveDietPlan();
       const avail = getAvailablePlanModes();
-      const hasVeg = avail.includes('veg');
-      const hasOmn = avail.includes('omn');
+      const shopSwitch = document.getElementById('shopModeSwitch');
+      shopSwitch.style.display = avail.length === 2 ? 'grid' : 'none';
 
-      const shopModeSwitch = document.getElementById('shopModeSwitch');
-      const btnVeg = document.getElementById('btnShopModeVeg');
-      const btnOmn = document.getElementById('btnShopModeOmn');
-      const btnBoth = document.getElementById('btnShopModeBoth');
-      const scopeBadge = document.getElementById('shopActiveModeBadge');
-
-      if (hasVeg && hasOmn) {
-        shopModeSwitch.style.display = 'grid';
-        btnVeg.className = 'mode-btn' + (appState.shopPlanScope === 'veg' ? ' active' : '');
-        btnOmn.className = 'mode-btn' + (appState.shopPlanScope === 'omn' ? ' active' : '');
-        btnBoth.className = 'mode-btn' + (appState.shopPlanScope === 'both' ? ' active-accent' : '');
-      } else {
-        shopModeSwitch.style.display = 'none';
+      if (avail.length === 2) {
+        document.getElementById('btnShopModeVeg').className = 'seg-btn' + (appState.shopPlanScope === 'veg' ? ' active' : '');
+        document.getElementById('btnShopModeOmn').className = 'seg-btn' + (appState.shopPlanScope === 'omn' ? ' active' : '');
+        document.getElementById('btnShopModeBoth').className = 'seg-btn' + (appState.shopPlanScope === 'both' ? ' active-accent' : '');
       }
 
-      if (appState.shopPlanScope === 'both') {
-        scopeBadge.textContent = 'Veg + Onnivoro';
-      } else if (appState.shopPlanScope === 'veg') {
-        scopeBadge.textContent = '🌿 Solo Vegetariano';
-      } else {
-        scopeBadge.textContent = '🥩 Solo Onnivoro';
-      }
+      document.getElementById('shopActiveModeBadge').textContent = appState.shopPlanScope === 'both'
+        ? 'Veg + Onnivoro'
+        : (appState.shopPlanScope === 'veg' ? '🌿 Vegetariano' : '🥩 Onnivoro');
 
-      const grid = document.getElementById('shopDayGrid');
-      grid.innerHTML = DAYS_ORDER.map((d, i) => `
-        <button type="button" class="shop-day-chip ${appState.shopSelectedDays.includes(d) ? 'selected' : ''}" onclick="toggleShopDay('${d}')">
-          ${DAYS_SHORT[i]}
-        </button>
+      document.getElementById('shopDayGrid').innerHTML = DAYS_ORDER.map((d, i) => `
+        <button type="button" class="shop-day-chip ${appState.shopSelectedDays.includes(d) ? 'selected' : ''}" onclick="toggleShopDay('${d}')">${DAYS_SHORT[i]}</button>
       `).join('');
 
-      const modesToAggregate = appState.shopPlanScope === 'both' ? avail : [appState.shopPlanScope];
+      const modes = appState.shopPlanScope === 'both' ? avail : [appState.shopPlanScope];
       const aggregated = {};
 
       appState.shopSelectedDays.forEach(day => {
-        modesToAggregate.forEach(mode => {
-          const meals = (activePlan[mode] && activePlan[mode][day]) || [];
-          meals.forEach(meal => {
+        modes.forEach(m => {
+          ((plan[m] && plan[m][day]) || []).forEach(meal => {
             (meal.items || []).forEach(it => {
-              const aisle = mapToSupermarketAisle(it);
-              const key = it.name;
-              if (!aggregated[key]) {
-                aggregated[key] = { name: it.name, qty: 0, unit: it.unit, cat: aisle };
-              }
-              aggregated[key].qty += Number(it.qty) || 0;
+              if (!aggregated[it.name]) aggregated[it.name] = { name: it.name, qty: 0, unit: it.unit, cat: mapToSupermarketAisle(it) };
+              aggregated[it.name].qty += Number(it.qty) || 0;
             });
           });
         });
       });
 
-      const allAggregatedItems = Object.values(aggregated);
-      const totalCount = allAggregatedItems.length + appState.customShopItems.length;
+      const allItems = Object.values(aggregated);
+      const totalCount = allItems.length + appState.customShopItems.length;
       let checkedCount = 0;
 
-      allAggregatedItems.forEach(item => {
-        const cKey = 'item_' + appState.selectedDietPlanId + '_' + appState.shopPlanScope + '_' + item.name;
-        if (appState.shopChecked[cKey]) checkedCount++;
+      allItems.forEach(it => {
+        if (appState.shopChecked['item_' + appState.selectedDietPlanId + '_' + appState.shopPlanScope + '_' + it.name]) checkedCount++;
       });
-      appState.customShopItems.forEach(c => {
-        if (appState.shopChecked[c.id]) checkedCount++;
-      });
+      appState.customShopItems.forEach(c => { if (appState.shopChecked[c.id]) checkedCount++; });
 
       document.getElementById('shopProgressBadge').textContent = `${checkedCount}/${totalCount} presi`;
+      const pct = totalCount > 0 ? Math.round((checkedCount / totalCount) * 100) : 0;
+      document.getElementById('shopProgressFill').style.width = pct + '%';
 
-      const categoriesOrder = ['Verdura', 'Frutta', 'Proteine', 'Frigo', 'Forno', 'Dispensa'];
-      const catLabels = {
+      const container = document.getElementById('shoppingListContainer');
+      if (!totalCount) {
+        container.innerHTML = `<p style="color:var(--muted); font-size:13px; margin-top:14px;">Seleziona almeno un giorno per generare la lista.</p>`;
+        return;
+      }
+
+      const cats = ['Verdura', 'Frutta', 'Proteine', 'Frigo', 'Forno', 'Dispensa'];
+      const labels = {
         'Verdura': '🥬 Verdura Fresca (Ortofrutta)',
         'Frutta': '🍎 Frutta Fresca (Ortofrutta)',
         'Proteine': '🥩 Carne, Affettati & Alternativa Veg',
@@ -3166,37 +2831,25 @@
         'Dispensa': '🥫 Dispensa (Legumi, Pisellini & Frutta Secca)'
       };
 
-      const container = document.getElementById('shoppingListContainer');
-      if (totalCount === 0) {
-        container.innerHTML = `<p style="color:var(--muted); font-size:13px; margin-top:14px;">Seleziona almeno un giorno per generare la lista della spesa.</p>`;
-        return;
-      }
-
       let html = '';
-      categoriesOrder.forEach(cat => {
-        const list = allAggregatedItems
-          .filter(x => x.cat === cat)
-          .sort((a, b) => {
-            const aChecked = !!appState.shopChecked['item_' + appState.selectedDietPlanId + '_' + appState.shopPlanScope + '_' + a.name];
-            const bChecked = !!appState.shopChecked['item_' + appState.selectedDietPlanId + '_' + appState.shopPlanScope + '_' + b.name];
-            if (aChecked !== bChecked) return aChecked ? 1 : -1;
-            return a.name.localeCompare(b.name, 'it');
-          });
-
+      cats.forEach(cat => {
+        const list = allItems.filter(x => x.cat === cat).sort((a, b) => {
+          const ac = !!appState.shopChecked['item_' + appState.selectedDietPlanId + '_' + appState.shopPlanScope + '_' + a.name];
+          const bc = !!appState.shopChecked['item_' + appState.selectedDietPlanId + '_' + appState.shopPlanScope + '_' + b.name];
+          return ac !== bc ? (ac ? 1 : -1) : a.name.localeCompare(b.name, 'it');
+        });
         if (!list.length) return;
         html += `<div class="shop-cat">
-          <div class="shop-cat-title"><span>${catLabels[cat] || cat}</span><span>${list.length} ${list.length === 1 ? 'articolo' : 'articoli'}</span></div>
+          <div class="shop-cat-title"><span>${labels[cat]}</span><span>${list.length}</span></div>
           ${list.map(item => {
-            const cKey = 'item_' + appState.selectedDietPlanId + '_' + appState.shopPlanScope + '_' + item.name;
-            const isChecked = !!appState.shopChecked[cKey];
+            const key = 'item_' + appState.selectedDietPlanId + '_' + appState.shopPlanScope + '_' + item.name;
+            const checked = !!appState.shopChecked[key];
             const { mainQty, packHint } = formatSupermarketPurchase(item);
             return `
-              <div class="shop-row ${isChecked ? 'checked' : ''}" onclick="toggleShopCheck('${cKey.replace(/'/g, "\\'")}')">
+              <div class="shop-row ${checked ? 'checked' : ''}" onclick="toggleShopCheck('${key.replace(/'/g, "\\'")}')">
                 <div class="shop-left">
-                  <span class="shop-check">${isChecked ? '✓' : ''}</span>
-                  <div class="shop-name-wrap">
-                    <span class="shop-name">${item.name}</span>
-                  </div>
+                  <span class="shop-check">${checked ? '✓' : ''}</span>
+                  <span class="shop-name">${item.name}</span>
                 </div>
                 <div class="shop-qty-wrap">
                   <span class="shop-qty">${mainQty}</span>
@@ -3208,22 +2861,18 @@
         </div>`;
       });
 
-      if (appState.customShopItems.length > 0) {
+      if (appState.customShopItems.length) {
         html += `<div class="shop-cat">
-          <div class="shop-cat-title"><span>📝 Extra Aggiunti</span><span>${appState.customShopItems.length} ${appState.customShopItems.length === 1 ? 'articolo' : 'articoli'}</span></div>
+          <div class="shop-cat-title"><span>📝 Extra Aggiunti</span><span>${appState.customShopItems.length}</span></div>
           ${appState.customShopItems.map(c => {
-            const isChecked = !!appState.shopChecked[c.id];
+            const checked = !!appState.shopChecked[c.id];
             return `
-              <div class="shop-row ${isChecked ? 'checked' : ''}" onclick="toggleShopCheck('${c.id}')">
+              <div class="shop-row ${checked ? 'checked' : ''}" onclick="toggleShopCheck('${c.id}')">
                 <div class="shop-left">
-                  <span class="shop-check">${isChecked ? '✓' : ''}</span>
-                  <div class="shop-name-wrap">
-                    <span class="shop-name">${c.name}</span>
-                  </div>
+                  <span class="shop-check">${checked ? '✓' : ''}</span>
+                  <span class="shop-name">${c.name}</span>
                 </div>
-                <div class="shop-qty-wrap">
-                  <span class="shop-qty">Extra</span>
-                </div>
+                <span class="shop-qty">Extra</span>
               </div>
             `;
           }).join('')}
@@ -3234,11 +2883,52 @@
     }
 
     /* ==========================================================================
-       9. WORKOUT & HIIT
+       9. WORKOUT & TIMER HIIT
     ========================================================================== */
-    function selectWorkout(workoutId) {
-      if (!workoutId) return;
-      const found = appState.workouts.find(w => w.id === workoutId);
+    let workoutTimerSeconds = 40;
+    let workoutTimerPreset = 40;
+    let workoutTimerInterval = null;
+
+    function updateWorkoutTimerDisplay() {
+      const m = String(Math.floor(workoutTimerSeconds / 60)).padStart(2, '0');
+      const s = String(workoutTimerSeconds % 60).padStart(2, '0');
+      const el = document.getElementById('workoutTimerDisplay');
+      if (el) el.textContent = `${m}:${s}`;
+    }
+
+    function setWorkoutTimerPreset(sec) {
+      clearInterval(workoutTimerInterval);
+      workoutTimerInterval = null;
+      workoutTimerPreset = sec;
+      workoutTimerSeconds = sec;
+      document.getElementById('btnTimerToggle').textContent = '▶ Avvia';
+      updateWorkoutTimerDisplay();
+    }
+
+    function toggleWorkoutTimer() {
+      const btn = document.getElementById('btnTimerToggle');
+      if (workoutTimerInterval) {
+        clearInterval(workoutTimerInterval);
+        workoutTimerInterval = null;
+        btn.textContent = '▶ Riprendi';
+        return;
+      }
+      if (workoutTimerSeconds <= 0) workoutTimerSeconds = workoutTimerPreset;
+      btn.textContent = '⏸ Pausa';
+      workoutTimerInterval = setInterval(() => {
+        workoutTimerSeconds--;
+        updateWorkoutTimerDisplay();
+        if (workoutTimerSeconds <= 0) {
+          clearInterval(workoutTimerInterval);
+          workoutTimerInterval = null;
+          btn.textContent = '↻ Riavvia';
+          showToast('⏱️ Tempo scaduto!');
+        }
+      }, 1000);
+    }
+
+    function selectWorkout(id) {
+      const found = appState.workouts.find(w => w.id === id);
       if (!found) return;
       appState.selectedWorkoutId = found.id;
       saveState(true);
@@ -3246,41 +2936,30 @@
     }
 
     function renderWorkoutView() {
-      if (!Array.isArray(appState.workouts) || appState.workouts.length === 0) {
+      if (!Array.isArray(appState.workouts) || !appState.workouts.length) {
         appState.workouts = JSON.parse(JSON.stringify(DEFAULT_WORKOUTS));
       }
+      let active = appState.workouts.find(w => w.id === appState.selectedWorkoutId) || appState.workouts[0];
+      appState.selectedWorkoutId = active.id;
 
-      let active = appState.workouts.find(w => w.id === appState.selectedWorkoutId);
-      if (!active) {
-        active = appState.workouts[0];
-        appState.selectedWorkoutId = active.id;
-      }
-
-      const chipsWrap = document.getElementById('workoutQuickChips');
-      if (chipsWrap) {
-        if (appState.workouts.length > 1) {
-          chipsWrap.style.display = 'flex';
-          chipsWrap.innerHTML = appState.workouts.map(w => {
-            const shortLabel = w.name.split('(')[0].trim();
-            const isSelected = w.id === active.id;
-            return `<button type="button" class="quick-chip ${isSelected ? 'active' : ''}" onclick="selectWorkout('${w.id.replace(/'/g, "\\'")}')">${shortLabel}</button>`;
-          }).join('');
-        } else {
-          chipsWrap.style.display = 'none';
-        }
+      const chips = document.getElementById('workoutQuickChips');
+      if (appState.workouts.length > 1) {
+        chips.style.display = 'flex';
+        chips.innerHTML = appState.workouts.map(w => `
+          <button type="button" class="quick-chip ${w.id === active.id ? 'active' : ''}" onclick="selectWorkout('${w.id.replace(/'/g, "\\'")}')">${w.name.split('(')[0].trim()}</button>
+        `).join('');
+      } else {
+        chips.style.display = 'none';
       }
 
       const sel = document.getElementById('workoutSelect');
-      sel.innerHTML = appState.workouts.map(w => `
-        <option value="${w.id}">${w.name}</option>
-      `).join('');
+      sel.innerHTML = appState.workouts.map(w => `<option value="${w.id}">${w.name}</option>`).join('');
       sel.value = active.id;
 
-      const box = document.getElementById('workoutDetailsContainer');
-      box.innerHTML = `
+      document.getElementById('workoutDetailsContainer').innerHTML = `
         <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:12px; flex-wrap:wrap;">
           <span style="font-size:13px; color:var(--muted);">${active.subtitle || 'Scheda personalizzata'}</span>
-          ${appState.workouts.length > 1 ? `<button type="button" class="btn btn-sm btn-danger" onclick="deleteWorkout('${active.id.replace(/'/g, "\\'")}')">Elimina scheda</button>` : ''}
+          ${appState.workouts.length > 1 ? `<button type="button" class="btn btn-sm btn-danger" onclick="deleteWorkout('${active.id.replace(/'/g, "\\'")}')">Elimina</button>` : ''}
         </div>
       ` + (active.exercises || []).map((ex, i) => `
         <div class="exercise-card">
@@ -3293,28 +2972,16 @@
       `).join('');
     }
 
-    function openNewWorkoutModal() {
-      document.getElementById('newWorkoutModal').classList.add('open');
-    }
-
-    function closeNewWorkoutModal() {
-      document.getElementById('newWorkoutModal').classList.remove('open');
-    }
+    function openNewWorkoutModal() { document.getElementById('newWorkoutModal').classList.add('open'); }
+    function closeNewWorkoutModal() { document.getElementById('newWorkoutModal').classList.remove('open'); }
 
     function saveNewWorkout() {
       const name = (document.getElementById('newWorkoutName').value || '').trim();
-      const rawLines = (document.getElementById('newWorkoutExercises').value || '').trim();
-      if (!name || !rawLines) {
-        showToast('Inserisci titolo ed esercizi');
-        return;
-      }
-      const exercises = rawLines.split('\n').filter(Boolean).map(line => {
-        const parts = line.split('|').map(s => s.trim());
-        return {
-          name: parts[0] || 'Esercizio',
-          reps: parts[1] || '3 serie',
-          desc: parts[2] || 'Esecuzione controllata.'
-        };
+      const raw = (document.getElementById('newWorkoutExercises').value || '').trim();
+      if (!name || !raw) { showToast('Inserisci titolo ed esercizi'); return; }
+      const exercises = raw.split('\n').filter(Boolean).map(line => {
+        const p = line.split('|').map(s => s.trim());
+        return { name: p[0] || 'Esercizio', reps: p[1] || '3 serie', desc: p[2] || 'Esecuzione controllata.' };
       });
       const id = 'wk_' + Date.now();
       appState.workouts.push({ id, name, subtitle: 'Scheda personalizzata', exercises });
@@ -3324,7 +2991,7 @@
       closeNewWorkoutModal();
       saveState(true);
       renderWorkoutView();
-      showToast('Nuova scheda salvata!');
+      showToast('Scheda salvata!');
     }
 
     function deleteWorkout(id) {
@@ -3336,25 +3003,20 @@
     }
 
     /* ==========================================================================
-       10. STATISTICHE PESO & BILANCIO CALORICO (CON ELIMINAZIONE PESATE E CALORIE)
+       10. STATISTICHE PESO & BILANCIO CALORICO
     ========================================================================== */
     function logWeightEntry() {
       const val = parseFloat(document.getElementById('inputWeight').value);
-      if (isNaN(val) || val < 30 || val > 250) {
-        showToast('Inserisci un peso valido');
-        return;
-      }
-      const today = new Date().toISOString().slice(0, 10);
-      appState.weights.push({ date: today, val: Number(val.toFixed(1)) });
+      if (isNaN(val) || val < 30 || val > 250) { showToast('Inserisci un peso valido'); return; }
+      appState.weights.push({ date: new Date().toISOString().slice(0, 10), val: Number(val.toFixed(1)) });
       document.getElementById('inputWeight').value = '';
       saveState(true);
       renderStatsView();
-      showToast('Pesata registrata!');
+      showToast('Pesata salvata!');
     }
 
-    function deleteWeightEntry(originalIndex) {
-      if (originalIndex < 0 || originalIndex >= appState.weights.length) return;
-      appState.weights.splice(originalIndex, 1);
+    function deleteWeightEntry(idx) {
+      appState.weights.splice(idx, 1);
       saveState(true);
       renderStatsView();
       showToast('Pesata eliminata');
@@ -3362,61 +3024,53 @@
 
     function saveGoalWeight() {
       const val = parseFloat(document.getElementById('inputGoalWeight').value);
-      if (isNaN(val) || val < 30 || val > 250) {
-        showToast('Inserisci un obiettivo valido');
-        return;
-      }
+      if (isNaN(val) || val < 30 || val > 250) { showToast('Inserisci un obiettivo valido'); return; }
       appState.goalWeight = Number(val.toFixed(1));
       document.getElementById('inputGoalWeight').value = '';
       saveState(true);
       renderStatsView();
-      showToast('Peso obiettivo aggiornato');
+      showToast('Obiettivo aggiornato');
     }
 
     function logCalorieEntry() {
       const kcalIn = parseInt(document.getElementById('inputKcalIn').value, 10);
       const kcalOut = parseInt(document.getElementById('inputKcalOut').value, 10) || 0;
-      if (isNaN(kcalIn) || kcalIn <= 0) {
-        showToast('Inserisci le calorie assunte');
-        return;
-      }
-      const today = new Date().toISOString().slice(0, 10);
-      appState.calories.unshift({ date: today, kcalIn, kcalOut });
+      if (isNaN(kcalIn) || kcalIn <= 0) { showToast('Inserisci le calorie assunte'); return; }
+      appState.calories.unshift({ date: new Date().toISOString().slice(0, 10), kcalIn, kcalOut });
       document.getElementById('inputKcalIn').value = '';
       document.getElementById('inputKcalOut').value = '';
       saveState(true);
       renderStatsView();
-      showToast('Giornata calorica registrata');
+      showToast('Giornata registrata');
     }
 
-    function deleteCalorieEntry(index) {
-      if (index < 0 || index >= appState.calories.length) return;
-      appState.calories.splice(index, 1);
+    function deleteCalorieEntry(idx) {
+      appState.calories.splice(idx, 1);
       saveState(true);
       renderStatsView();
-      showToast('Voce bilancio calorico eliminata');
+      showToast('Voce eliminata');
     }
 
     function renderStatsView() {
-      const latestW = appState.weights.length ? appState.weights[appState.weights.length - 1].val : null;
-      document.getElementById('kpiCurrentWeight').textContent = latestW ? latestW.toFixed(1) : '--';
+      const latest = appState.weights.length ? appState.weights[appState.weights.length - 1].val : null;
+      document.getElementById('kpiCurrentWeight').textContent = latest ? latest.toFixed(1) : '--';
       document.getElementById('kpiGoalWeight').textContent = Number(appState.goalWeight).toFixed(1);
 
       const deltaEl = document.getElementById('weightDeltaBadge');
-      if (latestW !== null) {
-        const diff = (latestW - appState.goalWeight).toFixed(1);
-        deltaEl.textContent = diff > 0 ? `+${diff} kg dall'obiettivo` : `${diff} kg dall'obiettivo`;
+      if (latest !== null) {
+        const diff = (latest - appState.goalWeight).toFixed(1);
+        deltaEl.textContent = diff > 0 ? `+${diff} kg all'obiettivo` : `${diff} kg all'obiettivo`;
       } else {
         deltaEl.textContent = 'Nessuna pesata';
       }
 
-      const avgKcal = appState.calories.length
+      const avg = appState.calories.length
         ? Math.round(appState.calories.reduce((a, b) => a + b.kcalIn, 0) / appState.calories.length)
         : 0;
-      document.getElementById('kpiAvgKcal').textContent = avgKcal || '--';
+      document.getElementById('kpiAvgKcal').textContent = avg || '--';
 
-      const primaryColor = (appState.themeSettings && appState.themeSettings.primary) || '#10b981';
-      const accentColor = (appState.themeSettings && appState.themeSettings.accent) || '#38bdf8';
+      const primary = (appState.themeSettings && appState.themeSettings.primary) || '#10b981';
+      const accent = (appState.themeSettings && appState.themeSettings.accent) || '#38bdf8';
 
       const chartBox = document.getElementById('weightChartBox');
       const pts = appState.weights.slice(-10);
@@ -3424,53 +3078,58 @@
         const vals = pts.map(p => p.val).concat([appState.goalWeight]);
         const minV = Math.min(...vals) - 0.8;
         const maxV = Math.max(...vals) + 0.8;
-        const W = 320, H = 110;
-        const coords = pts.map((p, idx) => {
-          const x = 16 + (idx / (pts.length - 1)) * (W - 32);
-          const y = H - 16 - ((p.val - minV) / (maxV - minV || 1)) * (H - 32);
-          return `${x.toFixed(1)},${y.toFixed(1)}`;
-        }).join(' ');
-        const goalY = H - 16 - ((appState.goalWeight - minV) / (maxV - minV || 1)) * (H - 32);
+        const W = 320, H = 120;
+        const pointObjs = pts.map((p, i) => ({
+          x: 18 + (i / (pts.length - 1)) * (W - 36),
+          y: H - 18 - ((p.val - minV) / (maxV - minV || 1)) * (H - 36)
+        }));
+        const linePoints = pointObjs.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+        const areaPoints = `${pointObjs[0].x.toFixed(1)},${H - 12} ${linePoints} ${pointObjs[pointObjs.length - 1].x.toFixed(1)},${H - 12}`;
+        const goalY = H - 18 - ((appState.goalWeight - minV) / (maxV - minV || 1)) * (H - 36);
 
         chartBox.innerHTML = `
-          <svg viewBox="0 0 ${W} ${H}" style="width:100%; height:115px; display:block;">
-            <line x1="12" y1="${goalY.toFixed(1)}" x2="${W - 12}" y2="${goalY.toFixed(1)}" stroke="${accentColor}" stroke-dasharray="4 4" stroke-width="1.5" />
-            <polyline fill="none" stroke="${primaryColor}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="${coords}" />
+          <svg viewBox="0 0 ${W} ${H}" style="width:100%; height:125px; display:block;">
+            <defs>
+              <linearGradient id="weightGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="${primary}" stop-opacity="0.32" />
+                <stop offset="100%" stop-color="${primary}" stop-opacity="0.0" />
+              </linearGradient>
+            </defs>
+            <line x1="12" y1="${goalY.toFixed(1)}" x2="${W - 12}" y2="${goalY.toFixed(1)}" stroke="${accent}" stroke-dasharray="4 4" stroke-width="1.5" />
+            <polygon points="${areaPoints}" fill="url(#weightGrad)" />
+            <polyline fill="none" stroke="${primary}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="${linePoints}" />
+            ${pointObjs.map(p => `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="3.8" fill="${primary}" />`).join('')}
           </svg>
-          <div style="display:flex; justify-content:space-between; font-size:11px; color:var(--muted);">
-            <span style="color:${primaryColor}; font-weight:700;">● Andamento peso</span>
-            <span style="color:${accentColor}; font-weight:700;">● Obiettivo (${appState.goalWeight} kg)</span>
+          <div style="display:flex; justify-content:space-between; font-size:11px; margin-top:4px;">
+            <span style="color:${primary}; font-weight:700;">● Andamento peso</span>
+            <span style="color:${accent}; font-weight:700;">● Obiettivo (${appState.goalWeight} kg)</span>
           </div>
         `;
       } else {
         chartBox.innerHTML = `<div style="font-size:12px; color:var(--muted);">Registra almeno 2 pesate per visualizzare il grafico.</div>`;
       }
 
-      const reversedWeights = appState.weights
-        .map((item, idx) => ({ item, idx }))
-        .reverse()
-        .slice(0, 12);
-
-      document.getElementById('weightHistoryList').innerHTML = reversedWeights.length
-        ? reversedWeights.map(({ item, idx }) => `
+      const revW = appState.weights.map((item, idx) => ({ item, idx })).reverse().slice(0, 12);
+      document.getElementById('weightHistoryList').innerHTML = revW.length
+        ? revW.map(({ item, idx }) => `
             <div class="log-row">
               <span style="color:var(--muted);">${item.date}</span>
               <div class="log-row-right">
                 <strong>${Number(item.val).toFixed(1)} kg</strong>
-                <button type="button" class="btn-del-entry" onclick="deleteWeightEntry(${idx})" title="Elimina pesata" aria-label="Elimina pesata">✕</button>
+                <button type="button" class="btn-del-entry" onclick="deleteWeightEntry(${idx})">✕</button>
               </div>
             </div>
           `).join('')
         : `<div style="font-size:12px; color:var(--muted); padding:6px 2px;">Nessuna pesata salvata.</div>`;
 
-      const visibleCalories = appState.calories.slice(0, 12);
-      document.getElementById('calorieHistoryList').innerHTML = visibleCalories.length
-        ? visibleCalories.map((c, idx) => `
+      const visC = appState.calories.slice(0, 12);
+      document.getElementById('calorieHistoryList').innerHTML = visC.length
+        ? visC.map((c, idx) => `
             <div class="log-row">
               <span style="color:var(--muted);">${c.date}</span>
               <div class="log-row-right">
                 <span>In: <strong>${c.kcalIn}</strong> • Out: <strong style="color:var(--primary);">${c.kcalOut}</strong> kcal</span>
-                <button type="button" class="btn-del-entry" onclick="deleteCalorieEntry(${idx})" title="Elimina voce calorica" aria-label="Elimina voce calorica">✕</button>
+                <button type="button" class="btn-del-entry" onclick="deleteCalorieEntry(${idx})">✕</button>
               </div>
             </div>
           `).join('')
@@ -3478,41 +3137,35 @@
     }
 
     /* ==========================================================================
-       11. LOGIN GOOGLE, CLOUD SYNC & SPAZIO CONDIVISO VELOCE (NF-XXXXXX)
+       11. CLOUD SYNC & SPAZIO CONDIVISO
     ========================================================================== */
     function updateAuthUI() {
-      const signedOut = document.getElementById('authSignedOutBox');
-      const signedIn = document.getElementById('authSignedInBox');
       const dot = document.getElementById('syncDot');
       const lbl = document.getElementById('syncLabel');
-
       if (currentUser) {
-        signedOut.style.display = 'none';
-        signedIn.style.display = 'block';
+        document.getElementById('authSignedOutBox').style.display = 'none';
+        document.getElementById('authSignedInBox').style.display = 'block';
         document.getElementById('userDisplayName').textContent = currentUser.displayName || 'Utente Google';
         document.getElementById('userEmailLabel').textContent = currentUser.email || '';
         dot.className = appState.sharedSpaceCode ? 'sync-dot shared' : 'sync-dot online';
-        lbl.textContent = appState.sharedSpaceCode ? appState.sharedSpaceCode : 'Cloud OK';
+        lbl.textContent = appState.sharedSpaceCode || 'Cloud OK';
       } else {
-        signedOut.style.display = 'block';
-        signedIn.style.display = 'none';
+        document.getElementById('authSignedOutBox').style.display = 'block';
+        document.getElementById('authSignedInBox').style.display = 'none';
         dot.className = 'sync-dot';
         lbl.textContent = 'Locale';
       }
 
-      const sharedInactive = document.getElementById('sharedInactiveBox');
-      const sharedActive = document.getElementById('sharedActiveBox');
       const sharedBadge = document.getElementById('sharedBadge');
-
       if (appState.sharedSpaceCode) {
-        sharedInactive.style.display = 'none';
-        sharedActive.style.display = 'block';
+        document.getElementById('sharedInactiveBox').style.display = 'none';
+        document.getElementById('sharedActiveBox').style.display = 'block';
         document.getElementById('activeSpaceCodeText').textContent = appState.sharedSpaceCode;
         sharedBadge.textContent = 'Connesso';
         sharedBadge.className = 'badge info';
       } else {
-        sharedInactive.style.display = 'block';
-        sharedActive.style.display = 'none';
+        document.getElementById('sharedInactiveBox').style.display = 'block';
+        document.getElementById('sharedActiveBox').style.display = 'none';
         sharedBadge.textContent = 'Non collegato';
         sharedBadge.className = 'badge';
       }
@@ -3526,10 +3179,7 @@
     }
 
     async function signInWithGoogle() {
-      if (!fbAuth) {
-        showCloudAlert('SDK Firebase non ancora inizializzato. Ricarica la pagina.', true);
-        return;
-      }
+      if (!fbAuth) { showCloudAlert('SDK Firebase non inizializzato.', true); return; }
       const provider = new firebase.auth.GoogleAuthProvider();
       try {
         await fbAuth.signInWithPopup(provider);
@@ -3538,15 +3188,14 @@
         if (err && (err.code === 'auth/popup-blocked' || err.code === 'auth/cancelled-popup-request')) {
           fbAuth.signInWithRedirect(provider);
         } else {
-          showCloudAlert('Errore accesso Google (' + (err.code || 'errore') + '): ' + err.message, true);
+          showCloudAlert('Errore login: ' + err.message, true);
         }
       }
     }
 
     async function signOutGoogle() {
-      if (!fbAuth) return;
-      await fbAuth.signOut();
-      showToast('Disconnesso da Google');
+      if (fbAuth) await fbAuth.signOut();
+      showToast('Disconnesso');
     }
 
     async function pushUserCloudState(silent = false) {
@@ -3558,7 +3207,7 @@
         }, { merge: true });
         if (!silent) showToast('Dati salvati sul Cloud!');
       } catch (err) {
-        if (!silent) showCloudAlert('Errore salvataggio Cloud: ' + err.message, true);
+        if (!silent) showCloudAlert('Errore Cloud: ' + err.message, true);
       }
     }
 
@@ -3578,44 +3227,36 @@
             renderWorkoutView();
             renderStatsView();
             updateAuthUI();
-            showToast('Dati sincronizzati dal Cloud!');
+            showToast('Sincronizzato dal Cloud!');
           }
         }
-      } catch (err) {
-        console.warn('Pull cloud:', err);
-      }
+      } catch (e) {}
     }
 
     function generateCodeString() {
       const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
       let out = 'NF-';
-      for (let i = 0; i < 6; i++) {
-        out += chars.charAt(Math.floor(Math.random() * chars.length));
-      }
+      for (let i = 0; i < 6; i++) out += chars.charAt(Math.floor(Math.random() * chars.length));
       return out;
     }
 
     async function createNewSharedSpace() {
       const errBox = document.getElementById('sharedErrorBox');
       errBox.style.display = 'none';
-
       if (!currentUser || !fbDb) {
-        errBox.textContent = 'Effettua prima l\'accesso con Google qui sopra per creare uno spazio condiviso.';
+        errBox.textContent = 'Effettua prima l\'accesso con Google.';
         errBox.style.display = 'block';
         return;
       }
-
       const btn = document.getElementById('btnCreateSpace');
       btn.disabled = true;
-      btn.textContent = '⏳ Creazione istantanea...';
-
       const newCode = generateCodeString();
       appState.sharedSpaceCode = newCode;
       saveState(false);
       updateAuthUI();
 
       try {
-        const payload = {
+        await fbDb.collection('shared_spaces').doc(newCode).set({
           code: newCode,
           ownerUid: currentUser.uid,
           members: [currentUser.uid],
@@ -3627,71 +3268,54 @@
           shopChecked: JSON.stringify(appState.shopChecked),
           customShopItems: JSON.stringify(appState.customShopItems),
           updatedAt: Date.now()
-        };
-
-        await fbDb.collection('shared_spaces').doc(newCode).set(payload);
+        });
         subscribeToSharedSpace(newCode);
-        showToast('Spazio Condiviso ' + newCode + ' pronto!');
+        showToast('Spazio ' + newCode + ' pronto!');
       } catch (err) {
-        errBox.innerHTML = 'Errore Firestore: <strong>' + err.message + '</strong>.<br>Verifica di aver creato il database Firestore in Console Firebase e incollato le Regole di sicurezza.';
+        errBox.textContent = 'Errore Firestore: ' + err.message;
         errBox.style.display = 'block';
       } finally {
         btn.disabled = false;
-        btn.textContent = '➕ Genera Nuovo Codice Invito';
       }
     }
 
     async function joinExistingSharedSpace() {
       const errBox = document.getElementById('sharedErrorBox');
       errBox.style.display = 'none';
-
       if (!currentUser || !fbDb) {
-        errBox.textContent = 'Effettua prima l\'accesso con Google per unirti a uno spazio condiviso.';
+        errBox.textContent = 'Effettua prima l\'accesso con Google.';
         errBox.style.display = 'block';
         return;
       }
-
       const code = (document.getElementById('inputJoinCode').value || '').trim().toUpperCase();
-      if (!code || code.length < 5) {
-        errBox.textContent = 'Inserisci un codice invito valido (es. NF-A8K29P).';
+      if (code.length < 5) {
+        errBox.textContent = 'Inserisci un codice valido.';
         errBox.style.display = 'block';
         return;
       }
-
-      const btn = document.getElementById('btnJoinSpace');
-      btn.disabled = true;
-
       try {
         const docRef = fbDb.collection('shared_spaces').doc(code);
         const snap = await docRef.get();
         if (!snap.exists) {
-          errBox.textContent = 'Codice ' + code + ' non trovato. Controlla di averlo scritto correttamente.';
+          errBox.textContent = 'Codice non trovato.';
           errBox.style.display = 'block';
-          btn.disabled = false;
           return;
         }
-
-        await docRef.update({
-          members: firebase.firestore.FieldValue.arrayUnion(currentUser.uid)
-        });
-
+        await docRef.update({ members: firebase.firestore.FieldValue.arrayUnion(currentUser.uid) });
         appState.sharedSpaceCode = code;
         saveState(false);
         updateAuthUI();
         subscribeToSharedSpace(code);
-        showToast('Collegato allo spazio ' + code + '!');
+        showToast('Collegato a ' + code + '!');
       } catch (err) {
-        errBox.textContent = 'Impossibile unirsi: ' + err.message;
+        errBox.textContent = err.message;
         errBox.style.display = 'block';
-      } finally {
-        btn.disabled = false;
       }
     }
 
     function subscribeToSharedSpace(code) {
       if (!fbDb || !code) return;
       if (sharedUnsubscribe) sharedUnsubscribe();
-
       sharedUnsubscribe = fbDb.collection('shared_spaces').doc(code).onSnapshot((doc) => {
         if (!doc.exists) return;
         const data = doc.data();
@@ -3729,26 +3353,18 @@
     }
 
     function leaveSharedSpace() {
-      if (sharedUnsubscribe) {
-        sharedUnsubscribe();
-        sharedUnsubscribe = null;
-      }
+      if (sharedUnsubscribe) { sharedUnsubscribe(); sharedUnsubscribe = null; }
       appState.sharedSpaceCode = '';
       saveState(true);
       updateAuthUI();
-      showToast('Spazio condiviso scollegato');
+      showToast('Spazio scollegato');
     }
 
     function copyInviteCode() {
       if (!appState.sharedSpaceCode) return;
-      navigator.clipboard.writeText(appState.sharedSpaceCode).then(() => {
-        showToast('Codice ' + appState.sharedSpaceCode + ' copiato!');
-      });
+      navigator.clipboard.writeText(appState.sharedSpaceCode).then(() => showToast('Codice copiato!'));
     }
 
-    /* ==========================================================================
-       12. BACKUP FILE JSON, REGOLE FIRESTORE & RIPRISTINO PIANO AUTUNNALE
-    ========================================================================== */
     function exportBackupJSON() {
       const blob = new Blob([JSON.stringify(appState, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
@@ -3765,9 +3381,8 @@
       const reader = new FileReader();
       reader.onload = (e) => {
         try {
-          const imported = JSON.parse(e.target.result);
-          applyIncomingJsonPayload(imported);
-          showToast('File JSON importato con successo!');
+          applyIncomingJsonPayload(JSON.parse(e.target.result));
+          showToast('File JSON importato!');
         } catch (err) {
           showToast('File JSON non valido');
         }
@@ -3776,27 +3391,15 @@
     }
 
     function copyFirestoreRules() {
-      const rules = `rules_version = '2';
-service cloud.firestore {
-  match /databases/{database}/documents {
-    match /users/{userId} {
-      allow read, write: if request.auth != null && request.auth.uid == userId;
-    }
-    match /shared_spaces/{spaceCode} {
-      allow read, write: if request.auth != null;
-    }
-  }
-}`;
-      navigator.clipboard.writeText(rules).then(() => {
-        showToast('Regole Firestore copiate negli appunti!');
-      });
+      const rules = `rules_version = '2';\nservice cloud.firestore {\n  match /databases/{database}/documents {\n    match /users/{userId} {\n      allow read, write: if request.auth != null && request.auth.uid == userId;\n    }\n    match /shared_spaces/{spaceCode} {\n      allow read, write: if request.auth != null;\n    }\n  }\n}`;
+      navigator.clipboard.writeText(rules).then(() => showToast('Regole Firestore copiate!'));
     }
 
     function resetDefaultAutumnPlan() {
-      const freshDefault = JSON.parse(JSON.stringify(DEFAULT_AUTUMN_DIET));
-      appState.dietPlans = [freshDefault];
-      appState.selectedDietPlanId = freshDefault.id;
-      appState.dietPlan = freshDefault;
+      const fresh = JSON.parse(JSON.stringify(DEFAULT_AUTUMN_DIET));
+      appState.dietPlans = [fresh];
+      appState.selectedDietPlanId = fresh.id;
+      appState.dietPlan = fresh;
       appState.customSwapMeals = JSON.parse(JSON.stringify(DEFAULT_SWAP_MEALS));
       appState.shopChecked = {};
       normalizeActivePlanModes();
@@ -3808,13 +3411,10 @@ service cloud.firestore {
 
     if (window.matchMedia) {
       window.matchMedia('(prefers-color-scheme: light)').addEventListener('change', () => {
-        if (appState.themeSettings && appState.themeSettings.colorMode === 'auto') {
-          applyThemeSettings();
-        }
+        if (appState.themeSettings && appState.themeSettings.colorMode === 'auto') applyThemeSettings();
       });
     }
 
-    /* Avvio applicazione */
     loadLocalState();
     applyThemeSettings();
     renderMenuView();
