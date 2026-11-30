@@ -251,3 +251,2186 @@
       color: #062033;
     }
     .btn-danger {
+      background: var(--danger-soft);
+      border-color: rgba(239, 68, 68, 0.35);
+      color: #fca5a5;
+    }
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 12px;
+      border-radius: 8px;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    input[type="date"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: #0b1221;
+      color: var(--text);
+      font-size: 14px;
+      font-family: inherit;
+      outline: none;
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--primary);
+    }
+
+    /* Diet Mode Switch */
+    .mode-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: #0b1221;
+      padding: 5px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+    .mode-btn {
+      padding: 9px 10px;
+      border: none;
+      border-radius: 9px;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .mode-btn.active {
+      background: var(--primary);
+      color: #052e22;
+    }
+
+    /* Day Strip */
+    .day-strip {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 5px;
+      margin-bottom: 14px;
+    }
+    .day-pill {
+      padding: 8px 2px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      text-align: center;
+      cursor: pointer;
+    }
+    .day-pill.active {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* Meal Card */
+    .meal-item {
+      background: #0d1526;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 13px;
+      margin-bottom: 10px;
+    }
+    .meal-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .meal-slot {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-weight: 800;
+      color: var(--primary);
+    }
+    .meal-kcal {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      background: var(--bg-soft);
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .meal-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+    .meal-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .recipe-box {
+      display: none;
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(16, 185, 129, 0.08);
+      border-left: 3px solid var(--primary);
+      font-size: 13px;
+      color: #cbd5e1;
+    }
+    .recipe-box.open {
+      display: block;
+    }
+
+    /* Shopping List */
+    .day-filter-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    @media (min-width: 540px) {
+      .day-filter-grid { grid-template-columns: repeat(7, 1fr); }
+    }
+    .shop-day-chip {
+      padding: 7px 4px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: #0b1221;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      text-align: center;
+      cursor: pointer;
+    }
+    .shop-day-chip.selected {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .shop-cat {
+      margin-top: 14px;
+    }
+    .shop-cat-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--accent);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .shop-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #0d1526;
+      border: 1px solid var(--border);
+      margin-bottom: 6px;
+      cursor: pointer;
+    }
+    .shop-row.checked {
+      opacity: 0.52;
+      text-decoration: line-through;
+    }
+    .shop-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .shop-check {
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      border: 2px solid var(--primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 12px;
+      font-weight: 900;
+      color: #052e22;
+    }
+    .shop-row.checked .shop-check {
+      background: var(--primary);
+    }
+    .shop-name {
+      font-size: 13.5px;
+      font-weight: 600;
+      word-break: break-word;
+    }
+    .shop-qty {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--primary);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Workout */
+    .exercise-card {
+      background: #0d1526;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 8px;
+    }
+    .exercise-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 14px;
+    }
+    .exercise-desc {
+      margin-top: 6px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    /* Stats & Charts */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .kpi-box {
+      background: #0d1526;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      text-align: center;
+    }
+    .kpi-val {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+    .kpi-lbl {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      background: rgba(15, 23, 42, 0.96);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+    }
+    .nav-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 5px 2px;
+      font-size: 10.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .nav-btn .nav-ico {
+      font-size: 18px;
+      line-height: 1;
+    }
+    .nav-btn.active {
+      color: var(--primary);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.78);
+      z-index: 80;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open {
+      display: flex;
+    }
+    .modal-box {
+      width: 100%;
+      max-width: 480px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      max-height: 85vh;
+      overflow-y: auto;
+    }
+
+    .alert-box {
+      padding: 12px;
+      border-radius: 12px;
+      font-size: 13px;
+      margin-top: 10px;
+      border: 1px solid var(--border);
+      background: #0b1221;
+    }
+    .alert-box.error {
+      background: var(--danger-soft);
+      border-color: rgba(239, 68, 68, 0.4);
+      color: #fecaca;
+    }
+    .alert-box.success {
+      background: var(--primary-soft);
+      border-color: rgba(16, 185, 129, 0.4);
+      color: #a7f3d0;
+    }
+
+    .toast {
+      position: fixed;
+      top: 66px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 99;
+      background: #064e3b;
+      color: #ecfdf5;
+      border: 1px solid var(--primary);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: var(--shadow);
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="app-header">
+    <div class="brand">
+      <div class="brand-logo">NF</div>
+      <div>
+        <div class="brand-title">NutriFit Flow</div>
+        <div class="brand-sub" id="headerSubtitle">Piano Autunnale • Veg &amp; Onnivoro</div>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button class="sync-pill" onclick="switchTab('cloud')" id="syncPill" title="Stato Cloud & Condivisione">
+        <span class="sync-dot" id="syncDot"></span>
+        <span id="syncLabel">Locale</span>
+      </button>
+    </div>
+  </header>
+
+  <div id="toast" class="toast"></div>
+
+  <main class="container">
+
+    <!-- TAB 1: MENU SETTIMANALE -->
+    <section id="view-menu" class="view active">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">🍂 Piano Alimentare Autunnale</h2>
+          <span class="badge">Verdure ≤ 1 kg/sett</span>
+        </div>
+
+        <div class="mode-switch">
+          <button class="mode-btn active" id="btnModeVeg" onclick="setDietMode('veg')">🌿 Piano Vegetariano</button>
+          <button class="mode-btn" id="btnModeOmn" onclick="setDietMode('omn')">🥩 Piano Onnivoro</button>
+        </div>
+
+        <div class="day-strip" id="menuDayStrip"></div>
+
+        <div id="mealsContainer"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: LISTA DELLA SPESA -->
+    <section id="view-shop" class="view">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">🛒 Spesa Intelligente</h2>
+          <span class="badge info" id="shopActiveModeBadge">Piano Completo (Veg + Onn)</span>
+        </div>
+
+        <p style="margin:0 0 10px; font-size:13px; color:var(--muted);">
+          Seleziona i giorni da includere o usa il resoconto settimanale completo con tetto <strong>≤ 1 kg</strong> per ciascuna verdura.
+        </p>
+
+        <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px;">
+          <button class="btn btn-sm btn-primary" onclick="selectAllShopDays(true)">Tutta la settimana (7 gg)</button>
+          <button class="btn btn-sm" onclick="selectAllShopDays(false)">Azzera giorni</button>
+          <button class="btn btn-sm" onclick="toggleShopScope()" id="btnShopScope">Mostra: Solo piano attivo</button>
+          <button class="btn btn-sm btn-danger" onclick="clearCheckedShopping()">Pulisci spuntati</button>
+        </div>
+
+        <div class="day-filter-grid" id="shopDayGrid"></div>
+
+        <div style="display:flex; gap:8px; margin-top:8px;">
+          <input type="text" id="customShopItem" placeholder="Aggiungi articolo extra (es. Caffè 250 g)..." />
+          <button class="btn btn-primary" onclick="addCustomShopItem()">+</button>
+        </div>
+
+        <div id="shoppingListContainer"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: ALLENAMENTO & HIIT -->
+    <section id="view-workout" class="view">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">💪 Schede Allenamento &amp; HIIT</h2>
+          <button class="btn btn-sm btn-primary" onclick="openNewWorkoutModal()">+ Nuova Scheda</button>
+        </div>
+
+        <div style="margin-bottom:12px;">
+          <select id="workoutSelect" onchange="renderWorkoutView()"></select>
+        </div>
+
+        <div id="workoutDetailsContainer"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: CALORIE & PESO -->
+    <section id="view-stats" class="view">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">⚖️ Peso Corporeo &amp; Obiettivo</h2>
+          <span class="badge" id="weightDeltaBadge">—</span>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-box">
+            <div class="kpi-val" id="kpiCurrentWeight">--</div>
+            <div class="kpi-lbl">Attuale (kg)</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-val" id="kpiGoalWeight">70.0</div>
+            <div class="kpi-lbl">Obiettivo (kg)</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-val" id="kpiAvgKcal">1780</div>
+            <div class="kpi-lbl">Media Kcal/gg</div>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <input type="number" step="0.1" id="inputWeight" placeholder="Nuovo peso (es. 72.4)" />
+          <input type="number" step="0.1" id="inputGoalWeight" placeholder="Obiettivo (es. 70.0)" />
+        </div>
+        <div style="display:flex; gap:8px; margin-bottom:12px;">
+          <button class="btn btn-primary" style="flex:1;" onclick="logWeightEntry()">Salva Pesata</button>
+          <button class="btn" onclick="saveGoalWeight()">Imposta Obiettivo</button>
+        </div>
+
+        <div id="weightChartBox" style="background:#0b1221; border:1px solid var(--border); border-radius:12px; padding:10px;"></div>
+        <div id="weightHistoryList" style="margin-top:10px;"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">🔥 Diario Bilancio Calorico</h2>
+        </div>
+        <div class="form-row">
+          <input type="number" id="inputKcalIn" placeholder="Kcal assunte (es. 1750)" />
+          <input type="number" id="inputKcalOut" placeholder="Kcal bruciate (es. 320)" />
+        </div>
+        <button class="btn btn-accent" style="width:100%; margin-bottom:12px;" onclick="logCalorieEntry()">Registra Giornata</button>
+        <div id="calorieHistoryList"></div>
+      </div>
+    </section>
+
+    <!-- TAB 5: CLOUD, LOGIN GOOGLE & SPAZIO CONDIVISO -->
+    <section id="view-cloud" class="view">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">☁️ Account Google &amp; Cloud Sync</h2>
+          <span class="badge info">nutrifit-flow</span>
+        </div>
+
+        <div id="authSignedOutBox">
+          <p style="margin:0 0 12px; font-size:13.5px; color:var(--muted);">
+            Accedi con Google per sincronizzare automaticamente dieta, spesa, pesate e scheda allenamento tra telefono e PC.
+          </p>
+          <button class="btn btn-primary" style="width:100%;" onclick="signInWithGoogle()">
+            🔐 Accedi con Google
+          </button>
+        </div>
+
+        <div id="authSignedInBox" style="display:none;">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+            <div>
+              <div style="font-weight:800; font-size:14px;" id="userDisplayName">Utente Google</div>
+              <div style="font-size:12px; color:var(--muted);" id="userEmailLabel">—</div>
+            </div>
+            <div style="display:flex; gap:6px;">
+              <button class="btn btn-sm btn-primary" onclick="pushUserCloudState()">⬆️ Salva ora</button>
+              <button class="btn btn-sm btn-danger" onclick="signOutGoogle()">Esci</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="cloudStatusAlert" class="alert-box" style="display:none;"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">🤝 Spazio Condiviso (Spesa &amp; Dieta)</h2>
+          <span class="badge" id="sharedBadge">Non collegato</span>
+        </div>
+
+        <p style="margin:0 0 12px; font-size:13px; color:var(--muted);">
+          Condividi in tempo reale la lista della spesa e il piano alimentare con un'altra persona tramite codice invito <strong>NF-XXXXXX</strong>.
+        </p>
+
+        <div id="sharedInactiveBox">
+          <button class="btn btn-primary" id="btnCreateSpace" style="width:100%; margin-bottom:10px;" onclick="createNewSharedSpace()">
+            ➕ Genera Nuovo Codice Invito
+          </button>
+
+          <div style="display:flex; gap:8px;">
+            <input type="text" id="inputJoinCode" placeholder="Codice invito (es. NF-A8K2)" style="text-transform:uppercase;" />
+            <button class="btn btn-accent" id="btnJoinSpace" onclick="joinExistingSharedSpace()">Unisciti</button>
+          </div>
+        </div>
+
+        <div id="sharedActiveBox" style="display:none;">
+          <div style="background:#0b1221; border:1px solid var(--accent); border-radius:12px; padding:12px; margin-bottom:10px;">
+            <div style="font-size:11px; color:var(--muted); text-transform:uppercase; font-weight:700;">Codice Spazio Attivo</div>
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:4px;">
+              <span style="font-size:20px; font-weight:900; letter-spacing:0.08em; color:var(--accent);" id="activeSpaceCodeText">NF-XXXX</span>
+              <button class="btn btn-sm btn-accent" onclick="copyInviteCode()">📋 Copia Codice</button>
+            </div>
+          </div>
+          <button class="btn btn-sm btn-danger" onclick="leaveSharedSpace()">Disconnetti Spazio Condiviso</button>
+        </div>
+
+        <div id="sharedErrorBox" class="alert-box error" style="display:none;"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">💾 Backup &amp; Regole Firestore</h2>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-sm" onclick="exportBackupJSON()">⬇️ Esporta Backup JSON</button>
+          <button class="btn btn-sm" onclick="document.getElementById('importFileInput').click()">⬆️ Importa JSON</button>
+          <button class="btn btn-sm" onclick="copyFirestoreRules()">📋 Copia Regole Firestore</button>
+          <button class="btn btn-sm btn-danger" onclick="resetDefaultAutumnPlan()">🔄 Ripristina Piano Autunnale</button>
+          <input type="file" id="importFileInput" accept=".json" style="display:none;" onchange="importBackupJSON(event)" />
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Modal Sostituzioni Piatto -->
+  <div class="modal-backdrop" id="swapModal">
+    <div class="modal-box">
+      <div class="card-header">
+        <h3 class="card-title">🔄 Sostituisci Piatto</h3>
+        <button class="btn btn-sm" onclick="closeSwapModal()">✕</button>
+      </div>
+      <p style="font-size:13px; color:var(--muted); margin-top:0;">
+        Scegli uno dei 6 piatti unici bilanciati compatibili con la spesa settimanale:
+      </p>
+      <div id="swapOptionsList"></div>
+    </div>
+  </div>
+
+  <!-- Modal Nuova Scheda Allenamento -->
+  <div class="modal-backdrop" id="newWorkoutModal">
+    <div class="modal-box">
+      <div class="card-header">
+        <h3 class="card-title">➕ Nuova Scheda Allenamento</h3>
+        <button class="btn btn-sm" onclick="closeNewWorkoutModal()">✕</button>
+      </div>
+      <div style="margin-bottom:8px;">
+        <input type="text" id="newWorkoutName" placeholder="Titolo scheda (es. Total Body 35 Min)" />
+      </div>
+      <div style="margin-bottom:10px;">
+        <textarea id="newWorkoutExercises" rows="5" placeholder="Un esercizio per riga nel formato:&#10;Squat a corpo libero | 4x15 | Schiena dritta, scendi parallelo al pavimento&#10;Plank isometria | 3x45 sec | Addome contratto e glutei attivi"></textarea>
+      </div>
+      <button class="btn btn-primary" style="width:100%;" onclick="saveNewWorkout()">Salva Scheda</button>
+    </div>
+  </div>
+
+  <!-- Navigazione Inferiore -->
+  <nav class="bottom-nav">
+    <button class="nav-btn active" id="nav-menu" onclick="switchTab('menu')">
+      <span class="nav-ico">🥗</span>
+      <span>Menù</span>
+    </button>
+    <button class="nav-btn" id="nav-shop" onclick="switchTab('shop')">
+      <span class="nav-ico">🛒</span>
+      <span>Spesa</span>
+    </button>
+    <button class="nav-btn" id="nav-workout" onclick="switchTab('workout')">
+      <span class="nav-ico">💪</span>
+      <span>Workout</span>
+    </button>
+    <button class="nav-btn" id="nav-stats" onclick="switchTab('stats')">
+      <span class="nav-ico">📊</span>
+      <span>Peso/Kcal</span>
+    </button>
+    <button class="nav-btn" id="nav-cloud" onclick="switchTab('cloud')">
+      <span class="nav-ico">☁️</span>
+      <span>Cloud</span>
+    </button>
+  </nav>
+
+  <script>
+    /* ==========================================================================
+       1. REGISTRAZIONE SERVICE WORKER REALE (PER PWABUILDER & OFFLINE)
+    ========================================================================== */
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch((err) => {
+          console.warn('Service Worker non registrato:', err);
+        });
+      });
+    }
+
+    /* ==========================================================================
+       2. CONFIGURAZIONE FIREBASE INTEGRATA (PROGETTO: nutrifit-flow)
+    ========================================================================== */
+    const DEFAULT_FIREBASE_CONFIG = {
+      apiKey: "AIzaSyAzIkKN1AF7cU_9Xf1EHOKdmuwFXGOGRv4",
+      authDomain: "nutrifit-flow.firebaseapp.com",
+      projectId: "nutrifit-flow",
+      storageBucket: "nutrifit-flow.firebasestorage.app",
+      messagingSenderId: "991650183117",
+      appId: "1:991650183117:web:3b91d716d9ae99954c3684",
+      measurementId: "G-WTH54H26HK"
+    };
+
+    let fbApp = null;
+    let fbAuth = null;
+    let fbDb = null;
+    let currentUser = null;
+    let sharedUnsubscribe = null;
+
+    function initFirebaseServices() {
+      try {
+        if (!window.firebase) return;
+        fbApp = firebase.apps.length ? firebase.app() : firebase.initializeApp(DEFAULT_FIREBASE_CONFIG);
+        fbAuth = firebase.auth();
+        fbDb = firebase.firestore();
+
+        // Evita blocchi offline su reti mobili/WebSocket
+        try {
+          fbDb.settings({
+            experimentalAutoDetectLongPolling: true,
+            useFetchStreams: false
+          });
+        } catch (e) {}
+
+        // Gestione rientro da signInWithRedirect
+        fbAuth.getRedirectResult().catch((err) => {
+          if (err && err.code) {
+            showCloudAlert('Errore login redirect: ' + err.message, true);
+          }
+        });
+
+        fbAuth.onAuthStateChanged((user) => {
+          currentUser = user || null;
+          updateAuthUI();
+          if (currentUser) {
+            pullUserCloudState();
+            if (appState.sharedSpaceCode) {
+              subscribeToSharedSpace(appState.sharedSpaceCode);
+            }
+          } else if (sharedUnsubscribe) {
+            sharedUnsubscribe();
+            sharedUnsubscribe = null;
+          }
+        });
+      } catch (err) {
+        console.error('Errore init Firebase:', err);
+      }
+    }
+
+    /* ==========================================================================
+       3. DATI PREDEFINITI: PIANO ALIMENTARE AUTUNNALE (VEG & ONNIVORO, <= 1 KG)
+    ========================================================================== */
+    const DAYS_ORDER = ['Lunedì', 'Martedì', 'Mercoledì', 'Giovedì', 'Venerdì', 'Sabato', 'Domenica'];
+    const DAYS_SHORT = ['Lun', 'Mar', 'Mer', 'Gio', 'Ven', 'Sab', 'Dom'];
+
+    const DEFAULT_AUTUMN_DIET = {
+      veg: {
+        'Lunedì': [
+          {
+            slot: 'Colazione',
+            kcal: 360,
+            title: '200 ml di Latte (o bevanda vegetale) + 1 Banana + 20 g di Noci',
+            recipe: '1. Versa 200 ml di latte o bevanda vegetale in tazza (caldo o freddo).\n2. Affetta 1 banana matura e accompagna con 20 g di gherigli di noce.',
+            items: [{ name: 'Latte / bevanda vegetale', qty: 200, unit: 'ml', cat: 'Latticini' }, { name: 'Banane', qty: 1, unit: 'pz', cat: 'Ortofrutta' }, { name: 'Noci sgusciate', qty: 20, unit: 'g', cat: 'Dispensa' }]
+          },
+          {
+            slot: 'Spuntino Mattina',
+            kcal: 80,
+            title: '1 Mela',
+            recipe: '1. Lava accuratamente 1 mela di stagione e consumala con la buccia.',
+            items: [{ name: 'Mele', qty: 1, unit: 'pz', cat: 'Ortofrutta' }]
+          },
+          {
+            slot: 'Pranzo',
+            kcal: 510,
+            title: '75 g di Pane integrale + 80 g di Affettato vegano + 150 g di Zucchine e Carote al forno + 1 tsp Olio EVO',
+            recipe: '1. Taglia zucchine e carote (150 g totali) a bastoncini, condisci con 1 cucchiaino di Olio EVO e cuoci in forno o friggitrice ad aria a 190°C per 18 minuti.\n2. Tosta leggermente 75 g di pane integrale e farcisci con 80 g di affettato vegano.',
+            items: [{ name: 'Pane integrale', qty: 75, unit: 'g', cat: 'Forno' }, { name: 'Affettato vegano', qty: 80, unit: 'g', cat: 'Proteine' }, { name: 'Zucchine', qty: 75, unit: 'g', cat: 'Ortofrutta' }, { name: 'Carote', qty: 75, unit: 'g', cat: 'Ortofrutta' }]
+          },
+          {
+            slot: 'Spuntino Pomeriggio',
+            kcal: 65,
+            title: '10 g di Noci',
+            recipe: '1. Porziona 10 g di noci sgusciate (circa 2-3 gherigli).',
+            items: [{ name: 'Noci sgusciate', qty: 10, unit: 'g', cat: 'Dispensa' }]
+          },
+          {
+            slot: 'Cena',
+            kcal: 495,
+            title: '100 g di Primo Sale + 50 g di Pane di segale tostato + 150 g di Broccoli o Cavolfiore al vapore + 1 tsp Olio EVO',
+            recipe: '1. Cuoci 150 g di cimette di broccoli o cavolfiore al vapore per 8-10 minuti finché restano croccanti.\n2. Condisci con 1 cucchiaino di Olio EVO a crudo e servi con 100 g di Primo Sale e 50 g di pane di segale tostato.',
+            items: [{ name: 'Primo Sale', qty: 100, unit: 'g', cat: 'Latticini' }, { name: 'Pane di segale', qty: 50, unit: 'g', cat: 'Forno' }, { name: 'Broccoli o Cavolfiore', qty: 150, unit: 'g', cat: 'Ortofrutta' }]
+          }
+        ],
+        'Martedì': [
+          {
+            slot: 'Colazione',
+            kcal: 355,
+            title: '200 ml di Latte + 4 fette biscottate integrali + 20 g di Crema di mandorle/nocciole 100%',
+            recipe: '1. Spalma 20 g di crema 100% mandorle o nocciole sulle 4 fette biscottate integrali.\n2. Accompagna con 200 ml di latte caldo o freddo.',
+            items: [{ name: 'Latte / bevanda vegetale', qty: 200, unit: 'ml', cat: 'Latticini' }, { name: 'Fette biscottate integrali', qty: 4, unit: 'fette', cat: 'Forno' }, { name: 'Crema 100% mandorle/nocciole', qty: 20, unit: 'g', cat: 'Dispensa' }]
+          },
+          {
+            slot: 'Spuntino Mattina',
+            kcal: 85,
+            title: '1 Pera',
+            recipe: '1. Lava 1 pera matura e consumala fresca.',
+            items: [{ name: 'Pere', qty: 1, unit: 'pz', cat: 'Ortofrutta' }]
+          },
+          {
+            slot: 'Pranzo',
+            kcal: 515,
+            title: 'Couscous (70 g) + 80 g di Ricotta fresca + 150 g di Cetrioli e Carote a bastoncino + 1 tsp Olio EVO',
+            recipe: '1. Idrata 70 g di couscous con acqua bollente salata (rapporto 1:1) coprendo per 5 minuti, poi sgrana con 1 cucchiaino di Olio EVO.\n2. Unisci 80 g di ricotta fresca e servi con 150 g di cetrioli e carote tagliati a bastoncino.',
+            items: [{ name: 'Couscous', qty: 70, unit: 'g', cat: 'Forno' }, { name: 'Ricotta fresca', qty: 80, unit: 'g', cat: 'Latticini' }, { name: 'Cetrioli', qty: 75, unit: 'g', cat: 'Ortofrutta' }, { name: 'Carote', qty: 75, unit: 'g', cat: 'Ortofrutta' }]
+          },
+          {
+            slot: 'Spuntino Pomeriggio',
+            kcal: 60,
+            title: '10 g di Mandorle',
+            recipe: '1. Porziona 10 g di mandorle naturali non salate.',
+            items: [{ name: 'Mandorle / Anacardi', qty: 10, unit: 'g', cat: 'Dispensa' }]
+          },
+          {
+            slot: 'Cena',
+            kcal: 505,
+            title: '90 g di Scamorza affumicata alla piastra + 50 g di Pane di segale tostato + 150 g di Porri e Carote al vapore + 1 tsp Olio EVO',
+            recipe: '1. Taglia porri e carote (150 g totali) a rondelle e cuoci al vapore per 10 minuti.\n2. Scalda una padella antiaderente e piastra 90 g di scamorza affumicata a fette per 1 minuto per lato.\n3. Condisci le verdure con 1 tsp di Olio EVO e accompagna con 50 g di pane di segale tostato.',
+            items: [{ name: 'Scamorza affumicata', qty: 90, unit: 'g', cat: 'Latticini' }, { name: 'Pane di segale', qty: 50, unit: 'g', cat: 'Forno' }, { name: 'Porri', qty: 75, unit: 'g', cat: 'Ortofrutta' }, { name: 'Carote', qty: 75, unit: 'g', cat: 'Ortofrutta' }]
+          }
+        ],
+        'Mercoledì': [
+          {
+            slot: 'Colazione',
+            kcal: 410,
+            title: 'Porridge: 50 g di Fiocchi d\'avena cotti in 200 ml di Latte + 100 g di Frutti di bosco/Cachi + 15 g di Mandorle',
+            recipe: '1. Cuoci 50 g di fiocchi d\'avena in 200 ml di latte a fuoco dolce per 4-5 minuti mescolando fino a consistenza cremosa.\n2. Guarnisci con 100 g di frutti di bosco o polpa di cachi e 15 g di mandorle.',
+            items: [{ name: 'Fiocchi d\'avena', qty: 50, unit: 'g', cat: 'Forno' }, { name: 'Latte / bevanda vegetale', qty: 200, unit: 'ml', cat: 'Latticini' }, { name: 'Frutti di bosco / Cachi', qty: 100, unit: 'g', cat: 'Ortofrutta' }, { name: 'Mandorle / Anacardi', qty: 15, unit: 'g', cat: 'Dispensa' }]
+          },
+          {
+            slot: 'Spuntino Mattina',
+            kcal: 80,
+            title: '1 Mela',
+            recipe: '1. Lava 1 mela e consumala come spuntino.',
+            items: [{ name: 'Mele', qty: 1, unit: 'pz', cat: 'Ortofrutta' }]
+          },
+          {
+            slot: 'Pranzo',
+            kcal: 520,
+            title: 'Patate (200 g) + 130 g di Tagliata vegana / Straccetti vegetali piastrati + 150 g di Cavolo cappuccio stufato + 1 tsp Olio EVO',
+            recipe: '1. Taglia 200 g di patate a cubetti e lessale o cuocile in forno/friggitrice ad aria.\n2. Affetta finemente 150 g di cavolo cappuccio e stufalo in padella con un goccio d\'acqua e 1 tsp di Olio EVO per 12 minuti.\n3. Rosola 130 g di tagliata vegana sulla piastra calda per 3-4 minuti.',
+            items: [{ name: 'Patate', qty: 200, unit: 'g', cat: 'Ortofrutta' }, { name: 'Tagliata vegana / Straccetti', qty: 130, unit: 'g', cat: 'Proteine' }, { name: 'Cavolo cappuccio', qty: 150, unit: 'g', cat: 'Ortofrutta' }]
+          },
+          {
+            slot: 'Spuntino Pomeriggio',
+            kcal: 85,
+            title: '15 g di Semi di zucca',
+            recipe: '1. Consuma 15 g di semi di zucca decorticati al naturale.',
+            items: [{ name: 'Semi di zucca', qty: 15, unit: 'g', cat: 'Dispensa' }]
+          },
+          {
+            slot: 'Cena',
+            kcal: 440,
+            title: 'Vellutata di Fagioli cannellini (150 g) con 25 g di Pane a cubetti tostato + 150 g di Spinaci o Bietole al vapore/padella',
+            recipe: '1. Frulla 150 g di fagioli cannellini scolati con un mestolo di brodo vegetale caldo e rosmarino fino a ottenere una crema liscia.\n2. Salta 150 g di spinaci o bietole in padella e servi la vellutata con 25 g di pane tostato a cubetti.',
+            items: [{ name: 'Fagioli cannellini', qty: 150, unit: 'g', cat: 'Dispensa' }, { name: 'Pane integrale', qty: 25, unit: 'g', cat: 'Forno' }, { name: 'Spinaci o Bietole', qty: 150, unit: 'g', cat: 'Ortofrutta' }]
+          }
+        ],
+        'Giovedì': [
+          {
+            slot: 'Colazione',
+            kcal: 365,
+            title: '200 ml di Latte caldo + 40 g di Muesli integrale + 1 Pera a cubetti scaldata con cannella',
+            recipe: '1. Taglia 1 pera a cubetti e scaldala in un pentolino o microonde per 2 minuti con una spolverata di cannella.\n2. Versala in una tazza con 200 ml di latte caldo e 40 g di muesli integrale.',
+            items: [{ name: 'Latte / bevanda vegetale', qty: 200, unit: 'ml', cat: 'Latticini' }, { name: 'Muesli integrale', qty: 40, unit: 'g', cat: 'Forno' }, { name: 'Pere', qty: 1, unit: 'pz', cat: 'Ortofrutta' }]
+          },
+          {
+            slot: 'Spuntino Mattina',
+            kcal: 80,
+            title: '1 Mela',
+            recipe: '1. Consuma 1 mela fresca.',
+            items: [{ name: 'Mele', qty: 1, unit: 'pz', cat: 'Ortofrutta' }]
+          },
+          {
+            slot: 'Pranzo',
+            kcal: 530,
+            title: 'Riso basmati (70 g) con 100 g di Straccetti di pollo vegano e 150 g di Porri e Zucchine a cubetti + 1 tsp Olio EVO',
+            recipe: '1. Cuoci 70 g di riso basmati per assorbimento (10-12 minuti).\n2. In padella antiaderente rosola 150 g di porri e zucchine a cubetti con 1 tsp di Olio EVO, poi aggiungi 100 g di straccetti vegani e salta insieme al riso.',
+            items: [{ name: 'Riso basmati / integrale', qty: 70, unit: 'g', cat: 'Forno' }, { name: 'Straccetti di pollo vegano', qty: 100, unit: 'g', cat: 'Proteine' }, { name: 'Porri', qty: 75, unit: 'g', cat: 'Ortofrutta' }, { name: 'Zucchine', qty: 75, unit: 'g', cat: 'Ortofrutta' }]
+          },
+          {
+            slot: 'Spuntino Pomeriggio',
+            kcal: 85,
+            title: '15 g di Semi di zucca',
+            recipe: '1. Consuma 15 g di semi di zucca.',
+            items: [{ name: 'Semi di zucca', qty: 15, unit: 'g', cat: 'Dispensa' }]
+          },
+          {
+            slot: 'Cena',
+            kcal: 430,
+            title: 'Minestrone autunnale caldo (300 g verdure) + 45 g di Crostini integrali + 15 g di Grana/Parmigiano grattugiato',
+            recipe: '1. Cuoci 300 g di mix verdure per minestrone (carote, sedano, porri, cavolo) in acqua o brodo vegetale per 20-25 minuti.\n2. Impiatta ben caldo completando con 15 g di Grana/Parmigiano grattugiato e 45 g di crostini integrali.',
+            items: [{ name: 'Mix verdure per minestrone', qty: 300, unit: 'g', cat: 'Ortofrutta' }, { name: 'Crostini integrali', qty: 45, unit: 'g', cat: 'Forno' }, { name: 'Grana / Parmigiano', qty: 15, unit: 'g', cat: 'Latticini' }]
+          }
+        ],
+        'Venerdì': [
+          {
+            slot: 'Colazione',
+            kcal: 365,
+            title: '200 ml di Latte + 40 g di Biscotti integrali + 1 Pera',
+            recipe: '1. Accompagna 40 g di biscotti integrali con 200 ml di latte e 1 pera fresca.',
+            items: [{ name: 'Latte / bevanda vegetale', qty: 200, unit: 'ml', cat: 'Latticini' }, { name: 'Biscotti integrali', qty: 40, unit: 'g', cat: 'Forno' }, { name: 'Pere', qty: 1, unit: 'pz', cat: 'Ortofrutta' }]
+          },
+          {
+            slot: 'Spuntino Mattina',
+            kcal: 105,
+            title: '1 Banana',
+            recipe: '1. Consuma 1 banana come spuntino energetico.',
+            items: [{ name: 'Banane', qty: 1, unit: 'pz', cat: 'Ortofrutta' }]
+          },
+          {
+            slot: 'Pranzo',
+            kcal: 515,
+            title: 'Couscous (70 g) + 130 g di Fagioli neri + 150 g di Spinaci o Bietole stufate + 1 tsp Olio EVO',
+            recipe: '1. Reidrata 70 g di couscous con acqua calda per 5 minuti e sgrana con 1 tsp di Olio EVO.\n2. Stufa in padella 150 g di spinaci o bietole con 130 g di fagioli neri ben sciacquati, poi unisci al couscous.',
+            items: [{ name: 'Couscous', qty: 70, unit: 'g', cat: 'Forno' }, { name: 'Fagioli neri', qty: 130, unit: 'g', cat: 'Dispensa' }, { name: 'Spinaci o Bietole', qty: 150, unit: 'g', cat: 'Ortofrutta' }]
+          },
+          {
+            slot: 'Spuntino Pomeriggio',
+            kcal: 78,
+            title: '12 g di Noci',
+            recipe: '1. Porziona 12 g di noci sgusciate.',
+            items: [{ name: 'Noci sgusciate', qty: 12, unit: 'g', cat: 'Dispensa' }]
+          },
+          {
+            slot: 'Cena',
+            kcal: 495,
+            title: '100 g di Mozzarella (vaccina) + 150 g di Broccoli o Cavolfiore al vapore + 50 g di Pane integrale tostato + 1 tsp Olio EVO',
+            recipe: '1. Cuoci 150 g di broccoli o cavolfiore al vapore per 8-10 minuti e condisci con 1 tsp di Olio EVO.\n2. Servi con 100 g di mozzarella vaccina sgocciolata e 50 g di pane integrale tostato.',
+            items: [{ name: 'Mozzarella vaccina', qty: 100, unit: 'g', cat: 'Latticini' }, { name: 'Broccoli o Cavolfiore', qty: 150, unit: 'g', cat: 'Ortofrutta' }, { name: 'Pane integrale', qty: 50, unit: 'g', cat: 'Forno' }]
+          }
+        ],
+        'Sabato': [
+          {
+            slot: 'Colazione',
+            kcal: 430,
+            title: 'Pancake (100 g albume + 50 g farina d\'avena) con 15 g di Crema di mandorle/nocciole 100% + 1 Banana',
+            recipe: '1. Mescola 100 g di albume con 50 g di farina d\'avena fino a ottenere una pastella liscia.\n2. Cuoci i pancake su padella antiaderente calda 2 minuti per lato, guarnisci con 15 g di crema 100% frutta secca e 1 banana a rondelle.',
+            items: [{ name: 'Albume d\'uovo', qty: 100, unit: 'ml', cat: 'Latticini' }, { name: 'Farina d\'avena', qty: 50, unit: 'g', cat: 'Forno' }, { name: 'Crema 100% mandorle/nocciole', qty: 15, unit: 'g', cat: 'Dispensa' }, { name: 'Banane', qty: 1, unit: 'pz', cat: 'Ortofrutta' }]
+          },
+          {
+            slot: 'Spuntino Mattina',
+            kcal: 85,
+            title: '1 Pera',
+            recipe: '1. Consuma 1 pera fresca.',
+            items: [{ name: 'Pere', qty: 1, unit: 'pz', cat: 'Ortofrutta' }]
+          },
+          {
+            slot: 'Pranzo',
+            kcal: 515,
+            title: '1 Piadina integrale (50 g) con 100 g di Mozzarella (vaccina) + 150 g di Zucchine e Melanzane al forno/piastra + 1 tsp Olio EVO',
+            recipe: '1. Griglia o cuoci al forno 150 g di zucchine e melanzane a fette con 1 tsp di Olio EVO.\n2. Scalda la piadina integrale da 50 g, farcisci con 100 g di mozzarella a fette e le verdure grigliate.',
+            items: [{ name: 'Piadine integrali', qty: 1, unit: 'pz', cat: 'Forno' }, { name: 'Mozzarella vaccina', qty: 100, unit: 'g', cat: 'Latticini' }, { name: 'Zucchine', qty: 75, unit: 'g', cat: 'Ortofrutta' }, { name: 'Melanzane', qty: 75, unit: 'g', cat: 'Ortofrutta' }]
+          },
+          {
+            slot: 'Spuntino Pomeriggio',
+            kcal: 130,
+            title: '20 g di Noci',
+            recipe: '1. Porziona 20 g di noci sgusciate.',
+            items: [{ name: 'Noci sgusciate', qty: 20, unit: 'g', cat: 'Dispensa' }]
+          },
+          {
+            slot: 'Cena',
+            kcal: 490,
+            title: '1 Burger vegano (125 g) alla piastra + 45 g di Pane integrale tostato + 150 g di Finocchi crudi e Carote',
+            recipe: '1. Cuoci il burger vegano alla piastra calda per 4 minuti per lato.\n2. Tosta 45 g di pane integrale e servi con un\'insalata croccante di 150 g di finocchi crudi affettati sottili e carote.',
+            items: [{ name: 'Burger vegano', qty: 125, unit: 'g', cat: 'Proteine' }, { name: 'Pane integrale', qty: 45, unit: 'g', cat: 'Forno' }, { name: 'Finocchi freschi', qty: 100, unit: 'g', cat: 'Ortofrutta' }, { name: 'Carote', qty: 50, unit: 'g', cat: 'Ortofrutta' }]
+          }
+        ],
+        'Domenica': [
+          {
+            slot: 'Colazione',
+            kcal: 345,
+            title: '200 ml di Latte + 35 g di Muesli integrale + 1 Mela a fettine',
+            recipe: '1. Versa 200 ml di latte in una tazza con 35 g di muesli integrale e 1 mela tagliata a fettine sottili.',
+            items: [{ name: 'Latte / bevanda vegetale', qty: 200, unit: 'ml', cat: 'Latticini' }, { name: 'Muesli integrale', qty: 35, unit: 'g', cat: 'Forno' }, { name: 'Mele', qty: 1, unit: 'pz', cat: 'Ortofrutta' }]
+          },
+          {
+            slot: 'Spuntino Mattina',
+            kcal: 85,
+            title: '1 Pera',
+            recipe: '1. Consuma 1 pera fresca.',
+            items: [{ name: 'Pere', qty: 1, unit: 'pz', cat: 'Ortofrutta' }]
+          },
+          {
+            slot: 'Pranzo',
+            kcal: 535,
+            title: '70 g di Pasta integrale con Sugo cremoso alle noci/anacardi e salvia + 150 g di Spinaci o Cavolo cappuccio ripassati + 1 tsp Olio EVO',
+            recipe: '1. Lessa 70 g di pasta integrale al dente.\n2. Frulla 20 g di noci/anacardi con un mestolo d\'acqua di cottura, salvia e 1 tsp di Olio EVO per creare una crema vellutata.\n3. Ripassa 150 g di spinaci o cavolo cappuccio in padella e servi insieme.',
+            items: [{ name: 'Pasta integrale', qty: 70, unit: 'g', cat: 'Forno' }, { name: 'Noci sgusciate', qty: 20, unit: 'g', cat: 'Dispensa' }, { name: 'Spinaci o Bietole', qty: 75, unit: 'g', cat: 'Ortofrutta' }, { name: 'Cavolo cappuccio', qty: 75, unit: 'g', cat: 'Ortofrutta' }]
+          },
+          {
+            slot: 'Spuntino Pomeriggio',
+            kcal: 95,
+            title: '15 g di Noci/Mandorle',
+            recipe: '1. Porziona 15 g tra noci e mandorle.',
+            items: [{ name: 'Mandorle / Anacardi', qty: 15, unit: 'g', cat: 'Dispensa' }]
+          },
+          {
+            slot: 'Cena',
+            kcal: 500,
+            title: '50 g di Crostini integrali in tazza di brodo vegetale + 90 g di Scamorza affumicata alla piastra + 150 g di Carote e Porri al vapore',
+            recipe: '1. Scalda una tazza di brodo vegetale e servi con 50 g di crostini integrali.\n2. Piastra 90 g di scamorza affumicata e accompagna con 150 g di carote e porri cotti al vapore.',
+            items: [{ name: 'Crostini integrali', qty: 50, unit: 'g', cat: 'Forno' }, { name: 'Scamorza affumicata', qty: 90, unit: 'g', cat: 'Latticini' }, { name: 'Carote', qty: 75, unit: 'g', cat: 'Ortofrutta' }, { name: 'Porri', qty: 75, unit: 'g', cat: 'Ortofrutta' }]
+          }
+        ]
+      },
+
+      omn: {
+        'Lunedì': [
+          {
+            slot: 'Colazione',
+            kcal: 360,
+            title: '200 ml di Latte (o bevanda vegetale) + 1 Banana + 20 g di Noci',
+            recipe: '1. Versa 200 ml di latte in tazza e accompagna con 1 banana e 20 g di noci sgusciate.',
+            items: [{ name: 'Latte / bevanda vegetale', qty: 200, unit: 'ml', cat: 'Latticini' }, { name: 'Banane', qty: 1, unit: 'pz', cat: 'Ortofrutta' }, { name: 'Noci sgusciate', qty: 20, unit: 'g', cat: 'Dispensa' }]
+          },
+          {
+            slot: 'Spuntino Mattina',
+            kcal: 80,
+            title: '1 Mela',
+            recipe: '1. Lava 1 mela fresca.',
+            items: [{ name: 'Mele', qty: 1, unit: 'pz', cat: 'Ortofrutta' }]
+          },
+          {
+            slot: 'Pranzo',
+            kcal: 495,
+            title: '75 g di Pane integrale + 80 g di Fesa di tacchino + 150 g di Zucchine e Carote al forno + 1 tsp Olio EVO',
+            recipe: '1. Cuoci 150 g di zucchine e carote a bastoncini in forno a 190°C per 18 minuti con 1 tsp di Olio EVO.\n2. Farcisci 75 g di pane integrale con 80 g di fesa di tacchino.',
+            items: [{ name: 'Pane integrale', qty: 75, unit: 'g', cat: 'Forno' }, { name: 'Fesa di tacchino (affettato)', qty: 80, unit: 'g', cat: 'Proteine' }, { name: 'Zucchine', qty: 75, unit: 'g', cat: 'Ortofrutta' }, { name: 'Carote', qty: 75, unit: 'g', cat: 'Ortofrutta' }]
+          },
+          {
+            slot: 'Spuntino Pomeriggio',
+            kcal: 65,
+            title: '10 g di Noci',
+            recipe: '1. Porziona 10 g di noci sgusciate.',
+            items: [{ name: 'Noci sgusciate', qty: 10, unit: 'g', cat: 'Dispensa' }]
+          },
+          {
+            slot: 'Cena',
+            kcal: 515,
+            title: '100 g di Mozzarella di Bufala + 50 g di Pane di segale tostato + 150 g di Broccoli o Cavolfiore al vapore + 1 tsp Olio EVO',
+            recipe: '1. Cuoci 150 g di broccoli o cavolfiore al vapore per 8-10 minuti e condisci con 1 tsp di Olio EVO.\n2. Servi con 100 g di Mozzarella di Bufala e 50 g di pane di segale tostato.',
+            items: [{ name: 'Mozzarella di Bufala', qty: 100, unit: 'g', cat: 'Latticini' }, { name: 'Pane di segale', qty: 50, unit: 'g', cat: 'Forno' }, { name: 'Broccoli o Cavolfiore', qty: 150, unit: 'g', cat: 'Ortofrutta' }]
+          }
+        ],
+        'Martedì': [
+          {
+            slot: 'Colazione',
+            kcal: 355,
+            title: '200 ml di Latte + 4 fette biscottate integrali + 20 g di Crema di mandorle/nocciole 100%',
+            recipe: '1. Spalma 20 g di crema 100% mandorle/nocciole sulle 4 fette biscottate integrali e accompagna con 200 ml di latte.',
+            items: [{ name: 'Latte / bevanda vegetale', qty: 200, unit: 'ml', cat: 'Latticini' }, { name: 'Fette biscottate integrali', qty: 4, unit: 'fette', cat: 'Forno' }, { name: 'Crema 100% mandorle/nocciole', qty: 20, unit: 'g', cat: 'Dispensa' }]
+          },
+          {
+            slot: 'Spuntino Mattina',
+            kcal: 85,
+            title: '1 Pera',
+            recipe: '1. Lava 1 pera fresca.',
+            items: [{ name: 'Pere', qty: 1, unit: 'pz', cat: 'Ortofrutta' }]
+          },
+          {
+            slot: 'Pranzo',
+            kcal: 495,
+            title: 'Couscous (70 g) + 56 g di Tonno al naturale + 150 g di Cetrioli e Carote a bastoncino + 1 tsp Olio EVO',
+            recipe: '1. Reidrata 70 g di couscous con acqua calda per 5 minuti e sgrana con 1 tsp di Olio EVO.\n2. Unisci 56 g di tonno al naturale sgocciolato e accompagna con 150 g di cetrioli e carote a bastoncino.',
+            items: [{ name: 'Couscous', qty: 70, unit: 'g', cat: 'Forno' }, { name: 'Tonno al naturale', qty: 56, unit: 'g', cat: 'Proteine' }, { name: 'Cetrioli', qty: 75, unit: 'g', cat: 'Ortofrutta' }, { name: 'Carote', qty: 75, unit: 'g', cat: 'Ortofrutta' }]
+          },
+          {
+            slot: 'Spuntino Pomeriggio',
+            kcal: 60,
+            title: '10 g di Mandorle',
+            recipe: '1. Porziona 10 g di mandorle naturali.',
+            items: [{ name: 'Mandorle / Anacardi', qty: 10, unit: 'g', cat: 'Dispensa' }]
+          },
+          {
+            slot: 'Cena',
+            kcal: 510,
+            title: '1 Piadina integrale (50 g) con 70 g di Prosciutto cotto magro e 40 g di Scamorza affumicata fusa + 150 g di Porri e Carote al vapore + 1 tsp Olio EVO',
+            recipe: '1. Cuoci 150 g di porri e carote al vapore per 10 minuti e condisci con 1 tsp di Olio EVO.\n2. Scalda la piadina integrale da 50 g in padella, farcisci con 70 g di prosciutto cotto magro e 40 g di scamorza affumicata lasciandola fondere.',
+            items: [{ name: 'Piadine integrali', qty: 1, unit: 'pz', cat: 'Forno' }, { name: 'Prosciutto cotto magro', qty: 70, unit: 'g', cat: 'Proteine' }, { name: 'Scamorza affumicata', qty: 40, unit: 'g', cat: 'Latticini' }, { name: 'Porri', qty: 75, unit: 'g', cat: 'Ortofrutta' }, { name: 'Carote', qty: 75, unit: 'g', cat: 'Ortofrutta' }]
+          }
+        ],
+        'Mercoledì': [
+          {
+            slot: 'Colazione',
+            kcal: 410,
+            title: 'Porridge: 50 g di Fiocchi d\'avena cotti in 200 ml di Latte + 100 g di Frutti di bosco/Cachi + 15 g di Mandorle',
+            recipe: '1. Cuoci 50 g di fiocchi d\'avena in 200 ml di latte per 4-5 minuti e completa con 100 g di frutti di bosco/cachi e 15 g di mandorle.',
+            items: [{ name: 'Fiocchi d\'avena', qty: 50, unit: 'g', cat: 'Forno' }, { name: 'Latte / bevanda vegetale', qty: 200, unit: 'ml', cat: 'Latticini' }, { name: 'Frutti di bosco / Cachi', qty: 100, unit: 'g', cat: 'Ortofrutta' }, { name: 'Mandorle / Anacardi', qty: 15, unit: 'g', cat: 'Dispensa' }]
+          },
+          {
+            slot: 'Spuntino Mattina',
+            kcal: 80,
+            title: '1 Mela',
+            recipe: '1. Consuma 1 mela fresca.',
+            items: [{ name: 'Mele', qty: 1, unit: 'pz', cat: 'Ortofrutta' }]
+          },
+          {
+            slot: 'Pranzo',
+            kcal: 510,
+            title: 'Patate (200 g) + 150 g di Petto di pollo ai ferri + 150 g di Cavolo cappuccio stufato + 1 tsp Olio EVO',
+            recipe: '1. Cuoci 200 g di patate a cubetti al forno o lesse.\n2. Stufa in padella 150 g di cavolo cappuccio tagliato fine con un goccio d\'acqua e 1 tsp di Olio EVO.\n3. Cuoci 150 g di petto di pollo alla piastra con erbe aromatiche.',
+            items: [{ name: 'Patate', qty: 200, unit: 'g', cat: 'Ortofrutta' }, { name: 'Petto di pollo (fresco)', qty: 150, unit: 'g', cat: 'Proteine' }, { name: 'Cavolo cappuccio', qty: 150, unit: 'g', cat: 'Ortofrutta' }]
+          },
+          {
+            slot: 'Spuntino Pomeriggio',
+            kcal: 85,
+            title: '15 g di Semi di zucca',
+            recipe: '1. Porziona 15 g di semi di zucca.',
+            items: [{ name: 'Semi di zucca', qty: 15, unit: 'g', cat: 'Dispensa' }]
+          },
+          {
+            slot: 'Cena',
+            kcal: 425,
+            title: '40 g di Tonno + 100 g di Mais scaldate con 25 g di Pane + 150 g di Spinaci o Bietole al vapore/padella',
+            recipe: '1. Salta 150 g di spinaci o bietole in padella e scalda 100 g di mais sgocciolato.\n2. Servi con 40 g di tonno al naturale e 25 g di pane tostato.',
+            items: [{ name: 'Tonno al naturale', qty: 40, unit: 'g', cat: 'Proteine' }, { name: 'Mais in scatola', qty: 100, unit: 'g', cat: 'Dispensa' }, { name: 'Pane integrale', qty: 25, unit: 'g', cat: 'Forno' }, { name: 'Spinaci o Bietole', qty: 150, unit: 'g', cat: 'Ortofrutta' }]
+          }
+        ],
+        'Giovedì': [
+          {
+            slot: 'Colazione',
+            kcal: 365,
+            title: '200 ml di Latte caldo + 40 g di Muesli integrale + 1 Pera a cubetti scaldata con cannella',
+            recipe: '1. Scalda 1 pera a cubetti con cannella e servila con 200 ml di latte caldo e 40 g di muesli integrale.',
+            items: [{ name: 'Latte / bevanda vegetale', qty: 200, unit: 'ml', cat: 'Latticini' }, { name: 'Muesli integrale', qty: 40, unit: 'g', cat: 'Forno' }, { name: 'Pere', qty: 1, unit: 'pz', cat: 'Ortofrutta' }]
+          },
+          {
+            slot: 'Spuntino Mattina',
+            kcal: 80,
+            title: '1 Mela',
+            recipe: '1. Consuma 1 mela fresca.',
+            items: [{ name: 'Mele', qty: 1, unit: 'pz', cat: 'Ortofrutta' }]
+          },
+          {
+            slot: 'Pranzo',
+            kcal: 525,
+            title: 'Riso basmati (70 g) con 130 g di Petto di pollo a bocconcini ripassato con 150 g di Porri e Zucchine + 1 tsp Olio EVO',
+            recipe: '1. Cuoci 70 g di riso basmati.\n2. Rosola 130 g di petto di pollo a bocconcini in padella con 1 tsp di Olio EVO, poi aggiungi 150 g di porri e zucchine a rondelle e porta a cottura.',
+            items: [{ name: 'Riso basmati / integrale', qty: 70, unit: 'g', cat: 'Forno' }, { name: 'Petto di pollo (fresco)', qty: 130, unit: 'g', cat: 'Proteine' }, { name: 'Porri', qty: 75, unit: 'g', cat: 'Ortofrutta' }, { name: 'Zucchine', qty: 75, unit: 'g', cat: 'Ortofrutta' }]
+          },
+          {
+            slot: 'Spuntino Pomeriggio',
+            kcal: 85,
+            title: '15 g di Semi di zucca',
+            recipe: '1. Porziona 15 g di semi di zucca.',
+            items: [{ name: 'Semi di zucca', qty: 15, unit: 'g', cat: 'Dispensa' }]
+          },
+          {
+            slot: 'Cena',
+            kcal: 495,
+            title: 'Minestrone autunnale caldo (300 g verdure) + 45 g di Crostini integrali + 50 g di Scamorza affumicata a cubetti fusa',
+            recipe: '1. Cuoci 300 g di mix verdure per minestrone per 20-25 minuti.\n2. Versa nel piatto caldo, aggiungi 50 g di scamorza affumicata a cubetti lasciandola fondere e servi con 45 g di crostini integrali.',
+            items: [{ name: 'Mix verdure per minestrone', qty: 300, unit: 'g', cat: 'Ortofrutta' }, { name: 'Crostini integrali', qty: 45, unit: 'g', cat: 'Forno' }, { name: 'Scamorza affumicata', qty: 50, unit: 'g', cat: 'Latticini' }]
+          }
+        ],
+        'Venerdì': [
+          {
+            slot: 'Colazione',
+            kcal: 365,
+            title: '200 ml di Latte + 40 g di Biscotti integrali + 1 Pera',
+            recipe: '1. Accompagna 40 g di biscotti integrali con 200 ml di latte e 1 pera.',
+            items: [{ name: 'Latte / bevanda vegetale', qty: 200, unit: 'ml', cat: 'Latticini' }, { name: 'Biscotti integrali', qty: 40, unit: 'g', cat: 'Forno' }, { name: 'Pere', qty: 1, unit: 'pz', cat: 'Ortofrutta' }]
+          },
+          {
+            slot: 'Spuntino Mattina',
+            kcal: 105,
+            title: '1 Banana',
+            recipe: '1. Consuma 1 banana fresca.',
+            items: [{ name: 'Banane', qty: 1, unit: 'pz', cat: 'Ortofrutta' }]
+          },
+          {
+            slot: 'Pranzo',
+            kcal: 495,
+            title: 'Couscous (70 g) + 56 g di Tonno al naturale + 150 g di Spinaci o Bietole stufate + 1 tsp Olio EVO',
+            recipe: '1. Reidrata 70 g di couscous con acqua calda e sgrana con 1 tsp di Olio EVO.\n2. Stufa in padella 150 g di spinaci o bietole e servi con 56 g di tonno al naturale.',
+            items: [{ name: 'Couscous', qty: 70, unit: 'g', cat: 'Forno' }, { name: 'Tonno al naturale', qty: 56, unit: 'g', cat: 'Proteine' }, { name: 'Spinaci o Bietole', qty: 150, unit: 'g', cat: 'Ortofrutta' }]
+          },
+          {
+            slot: 'Spuntino Pomeriggio',
+            kcal: 78,
+            title: '12 g di Noci',
+            recipe: '1. Porziona 12 g di noci sgusciate.',
+            items: [{ name: 'Noci sgusciate', qty: 12, unit: 'g', cat: 'Dispensa' }]
+          },
+          {
+            slot: 'Cena',
+            kcal: 515,
+            title: '100 g di Mozzarella di Bufala + 150 g di Broccoli o Cavolfiore al vapore + 50 g di Pane integrale tostato + 1 tsp Olio EVO',
+            recipe: '1. Cuoci 150 g di broccoli o cavolfiore al vapore per 8-10 minuti e condisci con 1 tsp di Olio EVO.\n2. Servi con 100 g di Mozzarella di Bufala e 50 g di pane integrale tostato.',
+            items: [{ name: 'Mozzarella di Bufala', qty: 100, unit: 'g', cat: 'Latticini' }, { name: 'Broccoli o Cavolfiore', qty: 150, unit: 'g', cat: 'Ortofrutta' }, { name: 'Pane integrale', qty: 50, unit: 'g', cat: 'Forno' }]
+          }
+        ],
+        'Sabato': [
+          {
+            slot: 'Colazione',
+            kcal: 430,
+            title: 'Pancake (100 g albume + 50 g farina d\'avena) con 15 g di Crema di mandorle/nocciole 100% + 1 Banana',
+            recipe: '1. Mescola 100 g di albume e 50 g di farina d\'avena, cuoci in padella antiaderente e farcisci con 15 g di crema 100% frutta secca e 1 banana.',
+            items: [{ name: 'Albume d\'uovo', qty: 100, unit: 'ml', cat: 'Latticini' }, { name: 'Farina d\'avena', qty: 50, unit: 'g', cat: 'Forno' }, { name: 'Crema 100% mandorle/nocciole', qty: 15, unit: 'g', cat: 'Dispensa' }, { name: 'Banane', qty: 1, unit: 'pz', cat: 'Ortofrutta' }]
+          },
+          {
+            slot: 'Spuntino Mattina',
+            kcal: 85,
+            title: '1 Pera',
+            recipe: '1. Consuma 1 pera fresca.',
+            items: [{ name: 'Pere', qty: 1, unit: 'pz', cat: 'Ortofrutta' }]
+          },
+          {
+            slot: 'Pranzo',
+            kcal: 495,
+            title: '1 Piadina integrale (50 g) con 150 g di Petto di tacchino piastrato + 150 g di Zucchine e Melanzane al forno/piastra + 1 tsp Olio EVO',
+            recipe: '1. Griglia 150 g di petto di tacchino a fettine e 150 g di zucchine e melanzane con 1 tsp di Olio EVO.\n2. Scalda la piadina integrale da 50 g e farcisci.',
+            items: [{ name: 'Piadine integrali', qty: 1, unit: 'pz', cat: 'Forno' }, { name: 'Petto di tacchino (fresco)', qty: 150, unit: 'g', cat: 'Proteine' }, { name: 'Zucchine', qty: 75, unit: 'g', cat: 'Ortofrutta' }, { name: 'Melanzane', qty: 75, unit: 'g', cat: 'Ortofrutta' }]
+          },
+          {
+            slot: 'Spuntino Pomeriggio',
+            kcal: 130,
+            title: '20 g di Noci',
+            recipe: '1. Porziona 20 g di noci sgusciate.',
+            items: [{ name: 'Noci sgusciate', qty: 20, unit: 'g', cat: 'Dispensa' }]
+          },
+          {
+            slot: 'Cena',
+            kcal: 510,
+            title: '1 Hamburger di carne magra (150 g) + 45 g di Pane integrale tostato + 150 g di Finocchi crudi e Carote',
+            recipe: '1. Cuoci 150 g di hamburger di carne magra alla piastra per 4-5 minuti per lato.\n2. Tosta 45 g di pane integrale e accompagna con 150 g di finocchi crudi e carote.',
+            items: [{ name: 'Hamburger di carne magra', qty: 150, unit: 'g', cat: 'Proteine' }, { name: 'Pane integrale', qty: 45, unit: 'g', cat: 'Forno' }, { name: 'Finocchi freschi', qty: 100, unit: 'g', cat: 'Ortofrutta' }, { name: 'Carote', qty: 50, unit: 'g', cat: 'Ortofrutta' }]
+          }
+        ],
+        'Domenica': [
+          {
+            slot: 'Colazione',
+            kcal: 345,
+            title: '200 ml di Latte + 35 g di Muesli integrale + 1 Mela a fettine',
+            recipe: '1. Versa 200 ml di latte con 35 g di muesli integrale e 1 mela a fettine.',
+            items: [{ name: 'Latte / bevanda vegetale', qty: 200, unit: 'ml', cat: 'Latticini' }, { name: 'Muesli integrale', qty: 35, unit: 'g', cat: 'Forno' }, { name: 'Mele', qty: 1, unit: 'pz', cat: 'Ortofrutta' }]
+          },
+          {
+            slot: 'Spuntino Mattina',
+            kcal: 85,
+            title: '1 Pera',
+            recipe: '1. Consuma 1 pera fresca.',
+            items: [{ name: 'Pere', qty: 1, unit: 'pz', cat: 'Ortofrutta' }]
+          },
+          {
+            slot: 'Pranzo',
+            kcal: 520,
+            title: '70 g di Pasta integrale con 100 g di Ragù magro di carne fatto in casa + 150 g di Spinaci o Cavolo cappuccio ripassati + 1 tsp Olio EVO',
+            recipe: '1. Lessa 70 g di pasta integrale e condisci con 100 g di ragù magro caldo.\n2. Ripassa in padella 150 g di spinaci o cavolo cappuccio con 1 tsp di Olio EVO.',
+            items: [{ name: 'Pasta integrale', qty: 70, unit: 'g', cat: 'Forno' }, { name: 'Ragù magro di carne', qty: 100, unit: 'g', cat: 'Proteine' }, { name: 'Spinaci o Bietole', qty: 75, unit: 'g', cat: 'Ortofrutta' }, { name: 'Cavolo cappuccio', qty: 75, unit: 'g', cat: 'Ortofrutta' }]
+          },
+          {
+            slot: 'Spuntino Pomeriggio',
+            kcal: 95,
+            title: '15 g di Noci/Mandorle',
+            recipe: '1. Porziona 15 g tra noci e mandorle.',
+            items: [{ name: 'Mandorle / Anacardi', qty: 15, unit: 'g', cat: 'Dispensa' }]
+          },
+          {
+            slot: 'Cena',
+            kcal: 470,
+            title: '50 g di Crostini integrali + 56 g di Tonno al naturale scaldato + 150 g di Carote e Porri al vapore',
+            recipe: '1. Cuoci 150 g di carote e porri al vapore.\n2. Servi con 56 g di tonno al naturale tiepido e 50 g di crostini integrali.',
+            items: [{ name: 'Crostini integrali', qty: 50, unit: 'g', cat: 'Forno' }, { name: 'Tonno al naturale', qty: 56, unit: 'g', cat: 'Proteine' }, { name: 'Carote', qty: 75, unit: 'g', cat: 'Ortofrutta' }, { name: 'Porri', qty: 75, unit: 'g', cat: 'Ortofrutta' }]
+          }
+        ]
+      }
+    };
+
+    /* 6 Piatti Unici Sostitutivi Bilanciati */
+    const SWAP_MEALS = [
+      {
+        title: '70 g di Riso basmati + 150 g di Ceci in scatola + 150 g di Zucchine e Carote saltate + 1 tsp Olio EVO',
+        kcal: 510,
+        recipe: '1. Salta 150 g di zucchine e carote a cubetti con 150 g di ceci scolati e 1 tsp di Olio EVO.\n2. Unisci 70 g di riso basmati lessato e insaporisci con salsa di soia o rosmarino.',
+        items: [{ name: 'Riso basmati / integrale', qty: 70, unit: 'g', cat: 'Forno' }, { name: 'Ceci in scatola', qty: 150, unit: 'g', cat: 'Dispensa' }, { name: 'Zucchine', qty: 75, unit: 'g', cat: 'Ortofrutta' }, { name: 'Carote', qty: 75, unit: 'g', cat: 'Ortofrutta' }]
+      },
+      {
+        title: '70 g di Pasta integrale + 100 g di Piselli + 80 g di Ricotta fresca + 150 g di Spinaci + 1 tsp Olio EVO',
+        kcal: 505,
+        recipe: '1. Cuoci 70 g di pasta integrale insieme a 100 g di piselli e 150 g di spinaci negli ultimi minuti.\n2. Manteca fuori dal fuoco con 80 g di ricotta fresca e 1 tsp di Olio EVO.',
+        items: [{ name: 'Pasta integrale', qty: 70, unit: 'g', cat: 'Forno' }, { name: 'Piselli in scatola', qty: 100, unit: 'g', cat: 'Dispensa' }, { name: 'Ricotta fresca', qty: 80, unit: 'g', cat: 'Latticini' }, { name: 'Spinaci o Bietole', qty: 150, unit: 'g', cat: 'Ortofrutta' }]
+      },
+      {
+        title: '1 Piadina integrale (50 g) + 100 g di Albume strapazzato + 40 g di Scamorza + 150 g di Cavolo cappuccio + 1 tsp Olio EVO',
+        kcal: 495,
+        recipe: '1. Strapazza 100 g di albume in padella antiaderente con 40 g di scamorza a cubetti.\n2. Farcisci la piadina integrale da 50 g e accompagna con 150 g di cavolo cappuccio.',
+        items: [{ name: 'Piadine integrali', qty: 1, unit: 'pz', cat: 'Forno' }, { name: 'Albume d\'uovo', qty: 100, unit: 'ml', cat: 'Latticini' }, { name: 'Scamorza affumicata', qty: 40, unit: 'g', cat: 'Latticini' }, { name: 'Cavolo cappuccio', qty: 150, unit: 'g', cat: 'Ortofrutta' }]
+      },
+      {
+        title: '70 g di Couscous + 130 g di Petto di pollo a straccetti + 150 g di Melanzane e Zucchine + 1 tsp Olio EVO',
+        kcal: 515,
+        recipe: '1. Reidrata 70 g di couscous.\n2. Cuoci in padella 130 g di straccetti di pollo con 150 g di melanzane e zucchine a dadini e 1 tsp di Olio EVO.',
+        items: [{ name: 'Couscous', qty: 70, unit: 'g', cat: 'Forno' }, { name: 'Petto di pollo (fresco)', qty: 130, unit: 'g', cat: 'Proteine' }, { name: 'Melanzane', qty: 75, unit: 'g', cat: 'Ortofrutta' }, { name: 'Zucchine', qty: 75, unit: 'g', cat: 'Ortofrutta' }]
+      },
+      {
+        title: '200 g di Patate lesse + 112 g di Tonno al naturale + 150 g di Finocchi e Carote + 1 tsp Olio EVO',
+        kcal: 485,
+        recipe: '1. Lessa 200 g di patate a cubetti, lascia intiepidire e unisci 112 g di tonno al naturale sgocciolato.\n2. Servi con 150 g di finocchi crudi e carote conditi con 1 tsp di Olio EVO e limone.',
+        items: [{ name: 'Patate', qty: 200, unit: 'g', cat: 'Ortofrutta' }, { name: 'Tonno al naturale', qty: 112, unit: 'g', cat: 'Proteine' }, { name: 'Finocchi freschi', qty: 100, unit: 'g', cat: 'Ortofrutta' }, { name: 'Carote', qty: 50, unit: 'g', cat: 'Ortofrutta' }]
+      },
+      {
+        title: '50 g di Pane di segale tostato + 130 g di Fagioli cannellini ripassati + 150 g di Broccoli al vapore + 1 tsp Olio EVO',
+        kcal: 470,
+        recipe: '1. Ripassa 130 g di fagioli cannellini in padella con rosmarino e 1 tsp di Olio EVO.\n2. Servi su 50 g di pane di segale tostato con 150 g di broccoli al vapore.',
+        items: [{ name: 'Pane di segale', qty: 50, unit: 'g', cat: 'Forno' }, { name: 'Fagioli cannellini', qty: 130, unit: 'g', cat: 'Dispensa' }, { name: 'Broccoli o Cavolfiore', qty: 150, unit: 'g', cat: 'Ortofrutta' }]
+      }
+    ];
+
+    /* Schede Allenamento Predefinite (inclusa HIIT 30 Minuti) */
+    const DEFAULT_WORKOUTS = [
+      {
+        id: 'hiit-30',
+        name: '🔥 HIIT 30 Minuti Bruciagrassi (Casa / Zero Attrezzi)',
+        subtitle: '5 round • 40 sec lavoro + 20 sec recupero per esercizio • 60 sec pausa tra i round',
+        exercises: [
+          { name: 'Jumping Jacks', reps: '40 sec ON / 20 sec OFF', desc: 'Salta divaricando gambe e portando le braccia sopra la testa. Atterra morbido sugli avampiedi.' },
+          { name: 'Squat + Calcio Frontale', reps: '40 sec ON / 20 sec OFF', desc: 'Esegui uno squat profondo mantenendo il peso sui talloni e, risalendo, sferra un calcio frontale alternando le gambe.' },
+          { name: 'Mountain Climbers', reps: '40 sec ON / 20 sec OFF', desc: 'In posizione di plank sulle mani, porta velocemente le ginocchia al petto in modo alternato mantenendo il bacino basso.' },
+          { name: 'Affondi Alternati Indietro', reps: '40 sec ON / 20 sec OFF', desc: 'Fai un passo indietro scendendo con il ginocchio posteriore verso il pavimento, busto eretto e addome contratto.' },
+          { name: 'Push-Up (Piegamenti o su ginocchia)', reps: '40 sec ON / 20 sec OFF', desc: 'Mani leggermente più larghe delle spalle, gomiti a 45° rispetto al busto, scendi controllato e spingi con decisione.' },
+          { name: 'Plank Shoulder Taps', reps: '40 sec ON / 20 sec OFF', desc: 'In plank alto, tocca la spalla opposta con una mano senza far oscillare i fianchi.' }
+        ]
+      },
+      {
+        id: 'tonificazione-full',
+        name: '🏋️ Tonificazione Total Body & Core (40 Min)',
+        subtitle: '3-4 serie per esercizio • Recupero 60 secondi',
+        exercises: [
+          { name: 'Goblet Squat (con zaino o manubrio)', reps: '4 serie × 12-15 rip', desc: 'Tieni il carico al petto, scendi lentamente in 3 secondi e risali spingendo sui talloni.' },
+          { name: 'Glute Bridge a terra (Ponte glutei)', reps: '4 serie × 15 rip', desc: 'Sdraiato supino, spingi il bacino verso l\'alto contraendo forte i glutei in cima per 2 secondi.' },
+          { name: 'Rematore con elastico o manubri', reps: '3 serie × 12 rip/lato', desc: 'Schiena piatta inclinata a 45°, tira il gomito verso il fianco avvicinando la scapola alla colonna.' },
+          { name: 'Dead Bug (Addome profondo)', reps: '3 serie × 10 rip/lato', desc: 'Zona lombare sempre incollata al tappetino mentre distendi lentamente braccio e gamba opposti.' }
+        ]
+      }
+    ];
+
+    /* ==========================================================================
+       4. STATO APPLICAZIONE & PERSISTENZA
+    ========================================================================== */
+    const STORAGE_KEY = 'nutrifit_flow_state_v4';
+
+    let appState = {
+      dietMode: 'veg',
+      selectedDay: 'Lunedì',
+      dietPlan: JSON.parse(JSON.stringify(DEFAULT_AUTUMN_DIET)),
+      shopSelectedDays: [...DAYS_ORDER],
+      shopShowBothPlans: true,
+      shopChecked: {},
+      customShopItems: [],
+      workouts: JSON.parse(JSON.stringify(DEFAULT_WORKOUTS)),
+      selectedWorkoutId: 'hiit-30',
+      weights: [
+        { date: '2026-11-15', val: 73.2 },
+        { date: '2026-11-22', val: 72.7 },
+        { date: '2026-11-29', val: 72.3 }
+      ],
+      goalWeight: 70.0,
+      calories: [
+        { date: '2026-11-28', kcalIn: 1740, kcalOut: 310 },
+        { date: '2026-11-29', kcalIn: 1690, kcalOut: 350 }
+      ],
+      sharedSpaceCode: '',
+      updatedAt: Date.now()
+    };
+
+    let swapTarget = null;
+
+    function loadLocalState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          appState = Object.assign({}, appState, parsed);
+          if (!appState.dietPlan || !appState.dietPlan.veg || !appState.dietPlan.omn) {
+            appState.dietPlan = JSON.parse(JSON.stringify(DEFAULT_AUTUMN_DIET));
+          }
+          if (!Array.isArray(appState.workouts) || appState.workouts.length === 0) {
+            appState.workouts = JSON.parse(JSON.stringify(DEFAULT_WORKOUTS));
+          }
+        }
+      } catch (e) {
+        console.warn('Errore lettura localStorage:', e);
+      }
+    }
+
+    function saveState(syncCloud = true) {
+      appState.updatedAt = Date.now();
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {}
+
+      if (syncCloud) {
+        if (currentUser && fbDb) {
+          pushUserCloudState(true);
+        }
+        if (appState.sharedSpaceCode && fbDb) {
+          pushSharedSpaceStateToCloud();
+        }
+      }
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.style.display = 'block';
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        el.style.display = 'none';
+      }, 2600);
+    }
+
+    /* ==========================================================================
+       5. NAVIGAZIONE TAB
+    ========================================================================== */
+    function switchTab(tabName) {
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+
+      const targetView = document.getElementById('view-' + tabName);
+      const targetNav = document.getElementById('nav-' + tabName);
+      if (targetView) targetView.classList.add('active');
+      if (targetNav) targetNav.classList.add('active');
+
+      if (tabName === 'menu') renderMenuView();
+      if (tabName === 'shop') renderShoppingView();
+      if (tabName === 'workout') renderWorkoutView();
+      if (tabName === 'stats') renderStatsView();
+      if (tabName === 'cloud') updateAuthUI();
+    }
+
+    /* ==========================================================================
+       6. RENDERING MENÙ SETTIMANALE & SOSTITUZIONI
+    ========================================================================== */
+    function setDietMode(mode) {
+      appState.dietMode = mode;
+      document.getElementById('btnModeVeg').classList.toggle('active', mode === 'veg');
+      document.getElementById('btnModeOmn').classList.toggle('active', mode === 'omn');
+      saveState(true);
+      renderMenuView();
+      renderShoppingView();
+    }
+
+    function selectMenuDay(day) {
+      appState.selectedDay = day;
+      renderMenuView();
+    }
+
+    function renderMenuView() {
+      document.getElementById('btnModeVeg').classList.toggle('active', appState.dietMode === 'veg');
+      document.getElementById('btnModeOmn').classList.toggle('active', appState.dietMode === 'omn');
+
+      const strip = document.getElementById('menuDayStrip');
+      strip.innerHTML = DAYS_ORDER.map((d, idx) => `
+        <button class="day-pill ${d === appState.selectedDay ? 'active' : ''}" onclick="selectMenuDay('${d}')">
+          ${DAYS_SHORT[idx]}
+        </button>
+      `).join('');
+
+      const meals = (appState.dietPlan[appState.dietMode] && appState.dietPlan[appState.dietMode][appState.selectedDay]) || [];
+      const totalKcal = meals.reduce((acc, m) => acc + (Number(m.kcal) || 0), 0);
+
+      const container = document.getElementById('mealsContainer');
+      container.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; font-size:13px; color:var(--muted);">
+          <span><strong>${appState.selectedDay}</strong> • ${appState.dietMode === 'veg' ? '🌿 Vegetariano' : '🥩 Onnivoro'}</span>
+          <span class="badge info">Totale: ~${totalKcal} kcal</span>
+        </div>
+      ` + meals.map((meal, idx) => `
+        <div class="meal-item">
+          <div class="meal-top">
+            <span class="meal-slot">${meal.slot}</span>
+            <span class="meal-kcal">~${meal.kcal} kcal</span>
+          </div>
+          <div class="meal-title">${meal.title}</div>
+          <div class="meal-actions">
+            <button class="btn btn-sm" onclick="toggleRecipe(${idx})">👨‍🍳 Procedimento</button>
+            ${(meal.slot === 'Pranzo' || meal.slot === 'Cena') ? `<button class="btn btn-sm" onclick="openSwapModal(${idx})">🔄 Sostituisci</button>` : ''}
+          </div>
+          <div class="recipe-box" id="recipe-box-${idx}">${(meal.recipe || 'Preparazione semplice al naturale.').replace(/\n/g, '<br>')}</div>
+        </div>
+      `).join('');
+    }
+
+    function toggleRecipe(idx) {
+      const box = document.getElementById('recipe-box-' + idx);
+      if (box) box.classList.toggle('open');
+    }
+
+    function openSwapModal(mealIdx) {
+      swapTarget = { mode: appState.dietMode, day: appState.selectedDay, idx: mealIdx };
+      const list = document.getElementById('swapOptionsList');
+      list.innerHTML = SWAP_MEALS.map((opt, i) => `
+        <div class="meal-item" style="margin-bottom:8px;">
+          <div class="meal-top">
+            <span class="meal-slot">Alternativa #${i + 1}</span>
+            <span class="meal-kcal">~${opt.kcal} kcal</span>
+          </div>
+          <div class="meal-title" style="font-size:13px;">${opt.title}</div>
+          <button class="btn btn-sm btn-primary" onclick="applyMealSwap(${i})">Scegli questo piatto</button>
+        </div>
+      `).join('');
+      document.getElementById('swapModal').classList.add('open');
+    }
+
+    function closeSwapModal() {
+      document.getElementById('swapModal').classList.remove('open');
+      swapTarget = null;
+    }
+
+    function applyMealSwap(swapIdx) {
+      if (!swapTarget) return;
+      const chosen = SWAP_MEALS[swapIdx];
+      const currentMeal = appState.dietPlan[swapTarget.mode][swapTarget.day][swapTarget.idx];
+      appState.dietPlan[swapTarget.mode][swapTarget.day][swapTarget.idx] = {
+        slot: currentMeal.slot,
+        kcal: chosen.kcal,
+        title: chosen.title,
+        recipe: chosen.recipe,
+        items: JSON.parse(JSON.stringify(chosen.items))
+      };
+      closeSwapModal();
+      saveState(true);
+      renderMenuView();
+      renderShoppingView();
+      showToast('Piatto sostituito e spesa aggiornata!');
+    }
+
+    /* ==========================================================================
+       7. LISTA DELLA SPESA MULTI-GIORNO (LIMITE <= 1 KG PER VERDURA)
+    ========================================================================== */
+    const CONTROLLED_VEGGIES = [
+      'Zucchine', 'Carote', 'Broccoli o Cavolfiore', 'Porri',
+      'Spinaci o Bietole', 'Cavolo cappuccio', 'Cetrioli',
+      'Finocchi freschi', 'Melanzane'
+    ];
+
+    function toggleShopDay(day) {
+      const idx = appState.shopSelectedDays.indexOf(day);
+      if (idx >= 0) {
+        appState.shopSelectedDays.splice(idx, 1);
+      } else {
+        appState.shopSelectedDays.push(day);
+      }
+      saveState(false);
+      renderShoppingView();
+    }
+
+    function selectAllShopDays(all) {
+      appState.shopSelectedDays = all ? [...DAYS_ORDER] : [];
+      saveState(false);
+      renderShoppingView();
+    }
+
+    function toggleShopScope() {
+      appState.shopShowBothPlans = !appState.shopShowBothPlans;
+      saveState(false);
+      renderShoppingView();
+    }
+
+    function addCustomShopItem() {
+      const inp = document.getElementById('customShopItem');
+      const val = (inp.value || '').trim();
+      if (!val) return;
+      appState.customShopItems.push({ id: 'cust_' + Date.now(), name: val });
+      inp.value = '';
+      saveState(true);
+      renderShoppingView();
+      showToast('Aggiunto alla spesa');
+    }
+
+    function toggleShopCheck(key) {
+      appState.shopChecked[key] = !appState.shopChecked[key];
+      saveState(true);
+      renderShoppingView();
+    }
+
+    function clearCheckedShopping() {
+      appState.shopChecked = {};
+      appState.customShopItems = [];
+      saveState(true);
+      renderShoppingView();
+      showToast('Spunte azzerate');
+    }
+
+    function renderShoppingView() {
+      const grid = document.getElementById('shopDayGrid');
+      grid.innerHTML = DAYS_ORDER.map((d, i) => `
+        <button class="shop-day-chip ${appState.shopSelectedDays.includes(d) ? 'selected' : ''}" onclick="toggleShopDay('${d}')">
+          ${DAYS_SHORT[i]}
+        </button>
+      `).join('');
+
+      const scopeBtn = document.getElementById('btnShopScope');
+      const scopeBadge = document.getElementById('shopActiveModeBadge');
+      if (appState.shopShowBothPlans) {
+        scopeBtn.textContent = 'Mostra: Solo piano attivo';
+        scopeBadge.textContent = 'Veg + Onnivoro (≤ 1 kg verdura)';
+      } else {
+        scopeBtn.textContent = 'Mostra: Entrambi i piani';
+        scopeBadge.textContent = appState.dietMode === 'veg' ? 'Solo Vegetariano' : 'Solo Onnivoro';
+      }
+
+      const modesToAggregate = appState.shopShowBothPlans ? ['veg', 'omn'] : [appState.dietMode];
+      const aggregated = {};
+
+      appState.shopSelectedDays.forEach(day => {
+        modesToAggregate.forEach(mode => {
+          const meals = (appState.dietPlan[mode] && appState.dietPlan[mode][day]) || [];
+          meals.forEach(meal => {
+            (meal.items || []).forEach(it => {
+              const key = it.name;
+              if (!aggregated[key]) {
+                aggregated[key] = { name: it.name, qty: 0, unit: it.unit, cat: it.cat || 'Dispensa' };
+              }
+              aggregated[key].qty += Number(it.qty) || 0;
+            });
+          });
+        });
+      });
+
+      // Applicazione rigorosa del tetto <= 1000 g per ciascuna verdura controllata
+      Object.values(aggregated).forEach(entry => {
+        if (CONTROLLED_VEGGIES.includes(entry.name) && entry.unit === 'g') {
+          if (entry.qty > 1000) entry.qty = 1000;
+          entry.isControlledVeggie = true;
+        }
+      });
+
+      const categoriesOrder = ['Ortofrutta', 'Latticini', 'Proteine', 'Forno', 'Dispensa'];
+      const catLabels = {
+        'Ortofrutta': '🍎 Ortofrutta (Verdure ≤ 1 kg & Frutta)',
+        'Latticini': '🥛 Latticini, Formaggi & Albume',
+        'Proteine': '🥩 Carne, Pesce & Proteine Vegane',
+        'Forno': '🌾 Pane, Cereali & Prodotti da Forno',
+        'Dispensa': '🥫 Legumi, Frutta Secca & Dispensa'
+      };
+
+      const container = document.getElementById('shoppingListContainer');
+      if (appState.shopSelectedDays.length === 0 && appState.customShopItems.length === 0) {
+        container.innerHTML = `<p style="color:var(--muted); font-size:13px; margin-top:14px;">Seleziona almeno un giorno per calcolare la spesa.</p>`;
+        return;
+      }
+
+      let html = '';
+      categoriesOrder.forEach(cat => {
+        const list = Object.values(aggregated).filter(x => x.cat === cat);
+        if (!list.length) return;
+        html += `<div class="shop-cat">
+          <div class="shop-cat-title"><span>${catLabels[cat] || cat}</span><span>${list.length} voci</span></div>
+          ${list.map(item => {
+            const cKey = 'item_' + item.name;
+            const isChecked = !!appState.shopChecked[cKey];
+            const formattedQty = item.unit === 'ml' && item.qty >= 1000
+              ? (item.qty / 1000).toFixed(1) + ' L'
+              : item.qty + ' ' + item.unit;
+            return `
+              <div class="shop-row ${isChecked ? 'checked' : ''}" onclick="toggleShopCheck('${cKey.replace(/'/g, "\\'")}')">
+                <div class="shop-left">
+                  <span class="shop-check">${isChecked ? '✓' : ''}</span>
+                  <span class="shop-name">${item.name} ${item.isControlledVeggie ? '<span class="badge" style="font-size:10px; padding:1px 6px;">≤1kg</span>' : ''}</span>
+                </div>
+                <span class="shop-qty">${formattedQty}</span>
+              </div>
+            `;
+          }).join('')}
+        </div>`;
+      });
+
+      if (appState.customShopItems.length > 0) {
+        html += `<div class="shop-cat">
+          <div class="shop-cat-title"><span>📝 Extra Aggiunti</span><span>${appState.customShopItems.length} voci</span></div>
+          ${appState.customShopItems.map(c => {
+            const isChecked = !!appState.shopChecked[c.id];
+            return `
+              <div class="shop-row ${isChecked ? 'checked' : ''}" onclick="toggleShopCheck('${c.id}')">
+                <div class="shop-left">
+                  <span class="shop-check">${isChecked ? '✓' : ''}</span>
+                  <span class="shop-name">${c.name}</span>
+                </div>
+                <span class="shop-qty">Extra</span>
+              </div>
+            `;
+          }).join('')}
+        </div>`;
+      }
+
+      container.innerHTML = html;
+    }
+
+    /* ==========================================================================
+       8. WORKOUT & HIIT
+    ========================================================================== */
+    function renderWorkoutView() {
+      const sel = document.getElementById('workoutSelect');
+      sel.innerHTML = appState.workouts.map(w => `
+        <option value="${w.id}" ${w.id === appState.selectedWorkoutId ? 'selected' : ''}>${w.name}</option>
+      `).join('');
+
+      const active = appState.workouts.find(w => w.id === sel.value) || appState.workouts[0];
+      if (!active) return;
+      appState.selectedWorkoutId = active.id;
+
+      const box = document.getElementById('workoutDetailsContainer');
+      box.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:12px; flex-wrap:wrap;">
+          <span style="font-size:13px; color:var(--muted);">${active.subtitle || 'Scheda personalizzata'}</span>
+          ${appState.workouts.length > 1 ? `<button class="btn btn-sm btn-danger" onclick="deleteWorkout('${active.id}')">Elimina scheda</button>` : ''}
+        </div>
+      ` + (active.exercises || []).map((ex, i) => `
+        <div class="exercise-card">
+          <div class="exercise-head">
+            <span>${i + 1}. ${ex.name}</span>
+            <span class="badge info">${ex.reps}</span>
+          </div>
+          <div class="exercise-desc">${ex.desc}</div>
+        </div>
+      `).join('');
+    }
+
+    function openNewWorkoutModal() {
+      document.getElementById('newWorkoutModal').classList.add('open');
+    }
+
+    function closeNewWorkoutModal() {
+      document.getElementById('newWorkoutModal').classList.remove('open');
+    }
+
+    function saveNewWorkout() {
+      const name = (document.getElementById('newWorkoutName').value || '').trim();
+      const rawLines = (document.getElementById('newWorkoutExercises').value || '').trim();
+      if (!name || !rawLines) {
+        showToast('Inserisci titolo ed esercizi');
+        return;
+      }
+      const exercises = rawLines.split('\n').filter(Boolean).map(line => {
+        const parts = line.split('|').map(s => s.trim());
+        return {
+          name: parts[0] || 'Esercizio',
+          reps: parts[1] || '3 serie',
+          desc: parts[2] || 'Esecuzione controllata.'
+        };
+      });
+      const id = 'wk_' + Date.now();
+      appState.workouts.push({ id, name, subtitle: 'Scheda personalizzata', exercises });
+      appState.selectedWorkoutId = id;
+      document.getElementById('newWorkoutName').value = '';
+      document.getElementById('newWorkoutExercises').value = '';
+      closeNewWorkoutModal();
+      saveState(true);
+      renderWorkoutView();
+      showToast('Nuova scheda salvata!');
+    }
+
+    function deleteWorkout(id) {
+      appState.workouts = appState.workouts.filter(w => w.id !== id);
+      appState.selectedWorkoutId = appState.workouts[0] ? appState.workouts[0].id : '';
+      saveState(true);
+      renderWorkoutView();
+      showToast('Scheda eliminata');
+    }
+
+    /* ==========================================================================
+       9. STATISTICHE PESO & BILANCIO CALORICO
+    ========================================================================== */
+    function logWeightEntry() {
+      const val = parseFloat(document.getElementById('inputWeight').value);
+      if (isNaN(val) || val < 30 || val > 250) {
+        showToast('Inserisci un peso valido');
+        return;
+      }
+      const today = new Date().toISOString().slice(0, 10);
+      appState.weights.push({ date: today, val: Number(val.toFixed(1)) });
+      document.getElementById('inputWeight').value = '';
+      saveState(true);
+      renderStatsView();
+      showToast('Pesata registrata!');
+    }
+
+    function saveGoalWeight() {
+      const val = parseFloat(document.getElementById('inputGoalWeight').value);
+      if (isNaN(val) || val < 30 || val > 250) {
+        showToast('Inserisci un obiettivo valido');
+        return;
+      }
+      appState.goalWeight = Number(val.toFixed(1));
+      document.getElementById('inputGoalWeight').value = '';
+      saveState(true);
+      renderStatsView();
+      showToast('Peso obiettivo aggiornato');
+    }
+
+    function logCalorieEntry() {
+      const kcalIn = parseInt(document.getElementById('inputKcalIn').value, 10);
+      const kcalOut = parseInt(document.getElementById('inputKcalOut').value, 10) || 0;
+      if (isNaN(kcalIn) || kcalIn <= 0) {
+        showToast('Inserisci le calorie assunte');
+        return;
+      }
+      const today = new Date().toISOString().slice(0, 10);
+      appState.calories.unshift({ date: today, kcalIn, kcalOut });
+      document.getElementById('inputKcalIn').value = '';
+      document.getElementById('inputKcalOut').value = '';
+      saveState(true);
+      renderStatsView();
+      showToast('Giornata calorica registrata');
+    }
+
+    function renderStatsView() {
+      const latestW = appState.weights.length ? appState.weights[appState.weights.length - 1].val : null;
+      document.getElementById('kpiCurrentWeight').textContent = latestW ? latestW.toFixed(1) : '--';
+      document.getElementById('kpiGoalWeight').textContent = Number(appState.goalWeight).toFixed(1);
+
+      const deltaEl = document.getElementById('weightDeltaBadge');
+      if (latestW !== null) {
+        const diff = (latestW - appState.goalWeight).toFixed(1);
+        deltaEl.textContent = diff > 0 ? `+${diff} kg dall'obiettivo` : `${diff} kg dall'obiettivo`;
+      }
+
+      const avgKcal = appState.calories.length
+        ? Math.round(appState.calories.reduce((a, b) => a + b.kcalIn, 0) / appState.calories.length)
+        : 1750;
+      document.getElementById('kpiAvgKcal').textContent = avgKcal;
+
+      // Grafico SVG peso
+      const chartBox = document.getElementById('weightChartBox');
+      const pts = appState.weights.slice(-10);
+      if (pts.length >= 2) {
+        const vals = pts.map(p => p.val).concat([appState.goalWeight]);
+        const minV = Math.min(...vals) - 0.8;
+        const maxV = Math.max(...vals) + 0.8;
+        const W = 320, H = 110;
+        const coords = pts.map((p, idx) => {
+          const x = 16 + (idx / (pts.length - 1)) * (W - 32);
+          const y = H - 16 - ((p.val - minV) / (maxV - minV || 1)) * (H - 32);
+          return `${x.toFixed(1)},${y.toFixed(1)}`;
+        }).join(' ');
+        const goalY = H - 16 - ((appState.goalWeight - minV) / (maxV - minV || 1)) * (H - 32);
+
+        chartBox.innerHTML = `
+          <svg viewBox="0 0 ${W} ${H}" style="width:100%; height:115px; display:block;">
+            <line x1="12" y1="${goalY.toFixed(1)}" x2="${W - 12}" y2="${goalY.toFixed(1)}" stroke="#38bdf8" stroke-dasharray="4 4" stroke-width="1.5" />
+            <polyline fill="none" stroke="#10b981" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="${coords}" />
+          </svg>
+          <div style="display:flex; justify-content:space-between; font-size:11px; color:var(--muted);">
+            <span>🟢 Andamento peso</span>
+            <span>🔵 Obiettivo (${appState.goalWeight} kg)</span>
+          </div>
+        `;
+      } else {
+        chartBox.innerHTML = `<div style="font-size:12px; color:var(--muted);">Registra almeno 2 pesate per visualizzare il grafico.</div>`;
+      }
+
+      document.getElementById('weightHistoryList').innerHTML = appState.weights.slice().reverse().slice(0, 5).map(w => `
+        <div style="display:flex; justify-content:space-between; padding:7px 10px; border-bottom:1px solid var(--border); font-size:13px;">
+          <span style="color:var(--muted);">${w.date}</span>
+          <strong>${w.val.toFixed(1)} kg</strong>
+        </div>
+      `).join('');
+
+      document.getElementById('calorieHistoryList').innerHTML = appState.calories.slice(0, 5).map(c => `
+        <div style="display:flex; justify-content:space-between; padding:8px 10px; border-bottom:1px solid var(--border); font-size:13px;">
+          <span style="color:var(--muted);">${c.date}</span>
+          <span>Assunte: <strong>${c.kcalIn}</strong> kcal • Bruciate: <strong style="color:var(--primary);">${c.kcalOut}</strong> kcal</span>
+        </div>
+      `).join('');
+    }
+
+    /* ==========================================================================
+       10. LOGIN GOOGLE, CLOUD SYNC & SPAZIO CONDIVISO VELOCE (NF-XXXXXX)
+    ========================================================================== */
+    function updateAuthUI() {
+      const signedOut = document.getElementById('authSignedOutBox');
+      const signedIn = document.getElementById('authSignedInBox');
+      const dot = document.getElementById('syncDot');
+      const lbl = document.getElementById('syncLabel');
+
+      if (currentUser) {
+        signedOut.style.display = 'none';
+        signedIn.style.display = 'block';
+        document.getElementById('userDisplayName').textContent = currentUser.displayName || 'Utente Google';
+        document.getElementById('userEmailLabel').textContent = currentUser.email || '';
+        dot.className = appState.sharedSpaceCode ? 'sync-dot shared' : 'sync-dot online';
+        lbl.textContent = appState.sharedSpaceCode ? appState.sharedSpaceCode : 'Cloud OK';
+      } else {
+        signedOut.style.display = 'block';
+        signedIn.style.display = 'none';
+        dot.className = 'sync-dot';
+        lbl.textContent = 'Locale';
+      }
+
+      const sharedInactive = document.getElementById('sharedInactiveBox');
+      const sharedActive = document.getElementById('sharedActiveBox');
+      const sharedBadge = document.getElementById('sharedBadge');
+
+      if (appState.sharedSpaceCode) {
+        sharedInactive.style.display = 'none';
+        sharedActive.style.display = 'block';
+        document.getElementById('activeSpaceCodeText').textContent = appState.sharedSpaceCode;
+        sharedBadge.textContent = 'Connesso';
+        sharedBadge.className = 'badge info';
+      } else {
+        sharedInactive.style.display = 'block';
+        sharedActive.style.display = 'none';
+        sharedBadge.textContent = 'Non collegato';
+        sharedBadge.className = 'badge';
+      }
+    }
+
+    function showCloudAlert(msg, isError = false) {
+      const el = document.getElementById('cloudStatusAlert');
+      el.textContent = msg;
+      el.className = 'alert-box ' + (isError ? 'error' : 'success');
+      el.style.display = 'block';
+    }
+
+    async function signInWithGoogle() {
+      if (!fbAuth) {
+        showCloudAlert('SDK Firebase non ancora inizializzato. Ricarica la pagina.', true);
+        return;
+      }
+      const provider = new firebase.auth.GoogleAuthProvider();
+      try {
+        await fbAuth.signInWithPopup(provider);
+        showToast('Accesso Google effettuato!');
+      } catch (err) {
+        if (err && (err.code === 'auth/popup-blocked' || err.code === 'auth/cancelled-popup-request')) {
+          fbAuth.signInWithRedirect(provider);
+        } else {
+          showCloudAlert('Errore accesso Google (' + (err.code || 'errore') + '): ' + err.message, true);
+        }
+      }
+    }
+
+    async function signOutGoogle() {
+      if (!fbAuth) return;
+      await fbAuth.signOut();
+      showToast('Disconnesso da Google');
+    }
+
+    async function pushUserCloudState(silent = false) {
+      if (!currentUser || !fbDb) return;
+      try {
+        await fbDb.collection('users').doc(currentUser.uid).set({
+          appState: JSON.stringify(appState),
+          updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+        }, { merge: true });
+        if (!silent) showToast('Dati salvati sul Cloud!');
+      } catch (err) {
+        if (!silent) showCloudAlert('Errore salvataggio Cloud: ' + err.message, true);
+      }
+    }
+
+    async function pullUserCloudState() {
+      if (!currentUser || !fbDb) return;
+      try {
+        const snap = await fbDb.collection('users').doc(currentUser.uid).get();
+        if (snap.exists && snap.data().appState) {
+          const remote = JSON.parse(snap.data().appState);
+          if ((remote.updatedAt || 0) > (appState.updatedAt || 0)) {
+            appState = Object.assign({}, appState, remote);
+            saveState(false);
+            renderMenuView();
+            renderShoppingView();
+            renderWorkoutView();
+            renderStatsView();
+            updateAuthUI();
+            showToast('Dati sincronizzati dal Cloud!');
+          }
+        }
+      } catch (err) {
+        console.warn('Pull cloud:', err);
+      }
+    }
+
+    function generateCodeString() {
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      let out = 'NF-';
+      for (let i = 0; i < 6; i++) {
+        out += chars.charAt(Math.floor(Math.random() * chars.length));
+      }
+      return out;
+    }
+
+    async function createNewSharedSpace() {
+      const errBox = document.getElementById('sharedErrorBox');
+      errBox.style.display = 'none';
+
+      if (!currentUser || !fbDb) {
+        errBox.textContent = 'Effettua prima l\'accesso con Google qui sopra per creare uno spazio condiviso.';
+        errBox.style.display = 'block';
+        return;
+      }
+
+      const btn = document.getElementById('btnCreateSpace');
+      btn.disabled = true;
+      btn.textContent = '⏳ Creazione istantanea...';
+
+      const newCode = generateCodeString();
+      appState.sharedSpaceCode = newCode;
+      saveState(false);
+      updateAuthUI();
+
+      try {
+        const payload = {
+          code: newCode,
+          ownerUid: currentUser.uid,
+          members: [currentUser.uid],
+          dietMode: appState.dietMode,
+          dietPlan: JSON.stringify(appState.dietPlan),
+          shopChecked: JSON.stringify(appState.shopChecked),
+          customShopItems: JSON.stringify(appState.customShopItems),
+          updatedAt: Date.now()
+        };
+
+        await fbDb.collection('shared_spaces').doc(newCode).set(payload);
+        subscribeToSharedSpace(newCode);
+        showToast('Spazio Condiviso ' + newCode + ' pronto!');
+      } catch (err) {
+        errBox.innerHTML = 'Errore Firestore: <strong>' + err.message + '</strong>.<br>Verifica di aver creato il database Firestore in Console Firebase e incollato le Regole di sicurezza.';
+        errBox.style.display = 'block';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '➕ Genera Nuovo Codice Invito';
+      }
+    }
+
+    async function joinExistingSharedSpace() {
+      const errBox = document.getElementById('sharedErrorBox');
+      errBox.style.display = 'none';
+
+      if (!currentUser || !fbDb) {
+        errBox.textContent = 'Effettua prima l\'accesso con Google per unirti a uno spazio condiviso.';
+        errBox.style.display = 'block';
+        return;
+      }
+
+      const code = (document.getElementById('inputJoinCode').value || '').trim().toUpperCase();
+      if (!code || code.length < 5) {
+        errBox.textContent = 'Inserisci un codice invito valido (es. NF-A8K29P).';
+        errBox.style.display = 'block';
+        return;
+      }
+
+      const btn = document.getElementById('btnJoinSpace');
+      btn.disabled = true;
+
+      try {
+        const docRef = fbDb.collection('shared_spaces').doc(code);
+        const snap = await docRef.get();
+        if (!snap.exists) {
+          errBox.textContent = 'Codice ' + code + ' non trovato. Controlla di averlo scritto correttamente.';
+          errBox.style.display = 'block';
+          btn.disabled = false;
+          return;
+        }
+
+        await docRef.update({
+          members: firebase.firestore.FieldValue.arrayUnion(currentUser.uid)
+        });
+
+        appState.sharedSpaceCode = code;
+        saveState(false);
+        updateAuthUI();
+        subscribeToSharedSpace(code);
+        showToast('Collegato allo spazio ' + code + '!');
+      } catch (err) {
+        errBox.textContent = 'Impossibile unirsi: ' + err.message;
+        errBox.style.display = 'block';
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    function subscribeToSharedSpace(code) {
+      if (!fbDb || !code) return;
+      if (sharedUnsubscribe) sharedUnsubscribe();
+
+      sharedUnsubscribe = fbDb.collection('shared_spaces').doc(code).onSnapshot((doc) => {
+        if (!doc.exists) return;
+        const data = doc.data();
+        if ((data.updatedAt || 0) > (appState.updatedAt || 0)) {
+          if (data.dietMode) appState.dietMode = data.dietMode;
+          if (data.dietPlan) appState.dietPlan = JSON.parse(data.dietPlan);
+          if (data.shopChecked) appState.shopChecked = JSON.parse(data.shopChecked);
+          if (data.customShopItems) appState.customShopItems = JSON.parse(data.customShopItems);
+          appState.updatedAt = data.updatedAt;
+          saveState(false);
+          renderMenuView();
+          renderShoppingView();
+        }
+      });
+    }
+
+    async function pushSharedSpaceStateToCloud() {
+      if (!fbDb || !currentUser || !appState.sharedSpaceCode) return;
+      try {
+        await fbDb.collection('shared_spaces').doc(appState.sharedSpaceCode).set({
+          dietMode: appState.dietMode,
+          dietPlan: JSON.stringify(appState.dietPlan),
+          shopChecked: JSON.stringify(appState.shopChecked),
+          customShopItems: JSON.stringify(appState.customShopItems),
+          updatedAt: appState.updatedAt
+        }, { merge: true });
+      } catch (e) {}
+    }
+
+    function leaveSharedSpace() {
+      if (sharedUnsubscribe) {
+        sharedUnsubscribe();
+        sharedUnsubscribe = null;
+      }
+      appState.sharedSpaceCode = '';
+      saveState(true);
+      updateAuthUI();
+      showToast('Spazio condiviso scollegato');
+    }
+
+    function copyInviteCode() {
+      if (!appState.sharedSpaceCode) return;
+      navigator.clipboard.writeText(appState.sharedSpaceCode).then(() => {
+        showToast('Codice ' + appState.sharedSpaceCode + ' copiato!');
+      });
+    }
+
+    /* ==========================================================================
+       11. BACKUP JSON, REGOLE FIRESTORE & RIPRISTINO PIANO AUTUNNALE
+    ========================================================================== */
+    function exportBackupJSON() {
+      const blob = new Blob([JSON.stringify(appState, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'nutrifit-flow-backup.json';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function importBackupJSON(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const imported = JSON.parse(e.target.result);
+          appState = Object.assign({}, appState, imported);
+          saveState(true);
+          renderMenuView();
+          renderShoppingView();
+          renderWorkoutView();
+          renderStatsView();
+          updateAuthUI();
+          showToast('Backup importato con successo!');
+        } catch (err) {
+          showToast('File JSON non valido');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function copyFirestoreRules() {
+      const rules = `rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{userId} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+    match /shared_spaces/{spaceCode} {
+      allow read, write: if request.auth != null;
+    }
+  }
+}`;
+      navigator.clipboard.writeText(rules).then(() => {
+        showToast('Regole Firestore copiate negli appunti!');
+      });
+    }
+
+    function resetDefaultAutumnPlan() {
+      appState.dietPlan = JSON.parse(JSON.stringify(DEFAULT_AUTUMN_DIET));
+      appState.shopChecked = {};
+      saveState(true);
+      renderMenuView();
+      renderShoppingView();
+      showToast('Piano Autunnale ripristinato!');
+    }
+
+    /* Avvio applicazione */
+    loadLocalState();
+    renderMenuView();
+    renderShoppingView();
+    renderWorkoutView();
+    renderStatsView();
+    updateAuthUI();
+    initFirebaseServices();
+  </script>
+</body>
+</html>
