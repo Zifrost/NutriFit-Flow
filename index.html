@@ -700,7 +700,7 @@
     .nav-btn .nav-ico { font-size: 18px; line-height: 1; }
     .nav-btn.active { color: var(--primary); background: var(--primary-soft); }
 
-    /* ================= MODALS & CONFIRM BOX ================= */
+    /* ================= MODALS & CONFIRM BOX (CENTRATI AL MEZZO) ================= */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -709,12 +709,9 @@
       -webkit-backdrop-filter: blur(4px);
       z-index: 80;
       display: none;
-      align-items: flex-end;
+      align-items: center;
       justify-content: center;
-      padding: 12px 12px calc(12px + var(--safe-bottom));
-    }
-    @media (min-width: 540px) {
-      .modal-backdrop { align-items: center; padding: 16px; }
+      padding: calc(16px + var(--safe-top)) calc(14px + var(--safe-right)) calc(16px + var(--safe-bottom)) calc(14px + var(--safe-left));
     }
     .modal-backdrop.open { display: flex; }
 
@@ -726,9 +723,14 @@
       border-radius: var(--radius);
       padding: 16px;
       box-shadow: var(--shadow);
-      max-height: 86dvh;
+      max-height: 84dvh;
       overflow-y: auto;
-      animation: fadeUp 0.18s ease-out;
+      animation: popCenter 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes popCenter {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
     }
 
     .confirm-target-box {
@@ -1110,7 +1112,7 @@
     </div>
   </div>
 
-  <!-- MODAL: GUIDA AI & PROMPT PRONTI PER CREARE JSON -->
+  <!-- MODAL: GUIDA AI & PROMPT PRONTI PER CREARE PIANI -->
   <div class="modal-backdrop" id="aiJsonGuideModal" onclick="if(event.target===this) closeModal('aiJsonGuideModal')">
     <div class="modal-box">
       <div class="card-header">
@@ -1144,7 +1146,7 @@
     </div>
   </div>
 
-  <!-- MODAL: IMPORTA CODICE JSON -->
+  <!-- MODAL: IMPORTA CODICE -->
   <div class="modal-backdrop" id="pasteJsonModal" onclick="if(event.target===this) closeModal('pasteJsonModal')">
     <div class="modal-box">
       <div class="card-header">
@@ -1227,7 +1229,7 @@
         demo_diet_name: '⚠️ Piano Alimentare Fac-Simile (Demo)',
         demo_diet_warn_title: '⚠️ AVVISO: Piano Alimentare Fac-Simile (Non Sicuro)',
         demo_diet_warn_body: 'Questo menù è solo un <strong>esempio dimostrativo</strong> per mostrare le funzioni dell\'app. Non è bilanciato né sicuro come piano nutrizionale reale: importa il tuo piano personalizzato da <strong>Settings</strong>.',
-        demo_diet_warn_btn: '📥 Importa il tuo Piano JSON',
+        demo_diet_warn_btn: '📥 Importa qui il tuo piano',
         meal_total: 'Totale',
         meal_registered: 'Registrato',
         meal_recipe: '👨‍🍳 Procedimento',
@@ -1263,7 +1265,7 @@
         demo_wk_sub: 'Scheda dimostrativa basic • Esempio per mostrare le funzioni dell\'app',
         demo_wk_warn_title: '⚠️ AVVISO: Scheda Workout Fac-Simile (Non Sicura)',
         demo_wk_warn_body: 'Questa scheda contiene solo <strong>esercizi dimostrativi basic</strong> per mostrare le funzioni dell\'app. Non è calibrata né sicura per le tue condizioni fisiche: carica la tua scheda personalizzata da <strong>Settings</strong>.',
-        demo_wk_warn_btn: '📥 Importa la tua Scheda JSON',
+        demo_wk_warn_btn: '📥 Importa qui la tua scheda',
         timer_label: 'Timer Serie / HIIT',
         timer_start: '▶ Avvia',
         timer_resume: '▶ Riprendi',
@@ -1296,8 +1298,8 @@
         stats_cal_out_full: 'Kcal Bruciate',
         stats_cal_chart_empty: 'Aggiungi i pasti dal Menù o gli allenamenti dal Workout per vedere il grafico calorico.',
         set_plans_title: '📚 Piani &amp; Schede Workout',
-        set_ai_guide: '🤖 Guida JSON AI',
-        set_import_json: '📥 Importa JSON',
+        set_ai_guide: '🤖 Guida creazione piani e workout',
+        set_import_json: '📥 Importa qui',
         set_diet_box: '🥗 Piano Alimentare Attivo',
         set_wk_box: '💪 Scheda Workout Attiva',
         set_del_diet_tip: 'Elimina piano alimentare selezionato',
@@ -1344,21 +1346,21 @@
         modal_del_desc_last_wk: 'Sei sicuro di voler eliminare questa scheda? Essendo l\'unica salvata, verrà ricaricata la <strong>Scheda Workout Fac-Simile (Demo)</strong>.',
         btn_cancel: 'Annulla',
         btn_delete: '🗑️ Elimina',
-        modal_ai_title: '🤖 Come creare il JSON con l\'AI',
-        modal_ai_intro: 'Usa Gemini, ChatGPT o Claude per generare una <strong>Dieta</strong> (con stima prezzi medi al dettaglio per ogni prodotto) o una <strong>Scheda Workout settimanale</strong> (con stima kcal bruciate giornaliere) pronta da incollare in <em>📥 Importa JSON</em>.',
-        ai_s1_title: '✨ 1. Partendo da 0 con una AI',
+        modal_ai_title: '🤖 Guida alla creazione piani alimentari e workout',
+        modal_ai_intro: 'Usa Gemini, ChatGPT o Claude per creare il tuo <strong>Piano Alimentare</strong> o la tua <strong>Scheda Workout</strong>, poi incolla il risultato in <em>📥 Importa qui</em>.',
+        ai_s1_title: '✨ 1. Crea da zero con l\'AI',
         ai_s1_badge: 'Prompt pronto',
-        ai_s1_steps: '<li>Copia il prompt qui sotto e incollalo nella chat AI.</li><li>Modifica il testo tra parentesi quadre con i tuoi obiettivi (es. kcal, intolleranze, giorni di allenamento).</li><li>Copia il codice JSON generato e incollalo in <strong>📥 Importa JSON</strong>.</li>',
-        ai_s1_copy: '📋 Copia Prompt "Crea da 0"',
-        ai_s2_title: '📸 2. Da Immagine / Foto a JSON',
-        ai_s2_badge: 'Foto → JSON',
-        ai_s2_steps: '<li>Nella chat AI carica la foto o lo screenshot della dieta o della scheda palestra.</li><li>Incolla insieme all\'immagine il prompt qui sotto e invia.</li><li>Copia il codice JSON estratto dall\'AI e caricalo in <strong>📥 Importa JSON</strong>.</li>',
-        ai_s2_copy: '📋 Copia Prompt "Da Immagine a JSON"',
-        ai_have_json: '📥 Ho già il JSON — Apri Importa',
-        modal_paste_title: '📥 Importa Codice JSON',
-        modal_paste_desc: 'Incolla qui il codice JSON di una <strong>Dieta</strong> o di una <strong>Scheda Workout</strong>: riconoscimento automatico.',
-        modal_paste_ph: 'Incolla qui il testo JSON...',
-        modal_paste_apply: '✅ Applica e Carica',
+        ai_s1_steps: '<li>Copia il testo qui sotto e incollalo nella chat AI.</li><li>Modifica la parte tra parentesi quadre con i tuoi obiettivi (es. kcal, intolleranze, giorni di allenamento).</li><li>Copia il codice generato dall\'AI e incollalo in <strong>📥 Importa qui</strong>.</li>',
+        ai_s1_copy: '📋 Copia Prompt "Crea da zero"',
+        ai_s2_title: '📸 2. Trasforma una foto o foglio in piano',
+        ai_s2_badge: 'Foto → Piano',
+        ai_s2_steps: '<li>Nella chat AI carica la foto o lo screenshot della tua dieta o scheda palestra.</li><li>Incolla insieme all\'immagine il testo qui sotto e invia.</li><li>Copia il codice generato dall\'AI e caricalo in <strong>📥 Importa qui</strong>.</li>',
+        ai_s2_copy: '📋 Copia Prompt "Da Foto a Piano"',
+        ai_have_json: '📥 Ho già il codice — Vai a Importa qui',
+        modal_paste_title: '📥 Importa qui il tuo piano o scheda',
+        modal_paste_desc: 'Incolla qui il codice generato dall\'AI per caricare subito il tuo <strong>Piano Alimentare</strong> o la tua <strong>Scheda Workout</strong>.',
+        modal_paste_ph: 'Incolla qui il codice...',
+        modal_paste_apply: '✅ Carica nell\'App',
         modal_paste_clip: '📋 Incolla',
         modal_swap_title: '🔄 Sostituisci Piatto',
         swap_variant: 'Variante',
@@ -1373,11 +1375,11 @@
         toast_prompt_copied: 'Prompt copiato!',
         toast_pasted: 'Incollato!',
         toast_paste_hint: 'Tieni premuto nel riquadro sopra e tocca "Incolla".',
-        toast_json_ok: 'JSON importato con successo!',
-        err_json_empty: 'Incolla prima un codice JSON.',
-        err_json_invalid: 'JSON non valido.',
-        err_json_no_data: 'Il JSON non contiene piani dieta o workout validi.',
-        err_json_prefix: 'Errore JSON: ',
+        toast_json_ok: 'Caricato con successo!',
+        err_json_empty: 'Incolla prima il codice.',
+        err_json_invalid: 'Codice non valido.',
+        err_json_no_data: 'Il codice non contiene piani alimentari o workout validi.',
+        err_json_prefix: 'Errore nel codice: ',
         toast_no_meal_kcal: 'Nessuna caloria indicata per questo pasto',
         toast_meal_added: '✅ +{kcal} kcal aggiunti a oggi!',
         toast_meal_removed: '↩️ Rimossi {kcal} kcal da oggi',
@@ -1529,7 +1531,7 @@ Usa ESATTAMENTE questa struttura JSON:
         demo_diet_name: '⚠️ Sample Meal Plan (Demo)',
         demo_diet_warn_title: '⚠️ NOTICE: Sample Meal Plan (Not Medical Advice)',
         demo_diet_warn_body: 'This menu is just a <strong>demo example</strong> to showcase app features. It is not balanced as a real nutrition plan: import your custom plan from <strong>Settings</strong>.',
-        demo_diet_warn_btn: '📥 Import your JSON Plan',
+        demo_diet_warn_btn: '📥 Import your plan here',
         meal_total: 'Total',
         meal_registered: 'Logged',
         meal_recipe: '👨‍🍳 Instructions',
@@ -1565,7 +1567,7 @@ Usa ESATTAMENTE questa struttura JSON:
         demo_wk_sub: 'Basic demo routine • Example to showcase app features',
         demo_wk_warn_title: '⚠️ NOTICE: Sample Workout Routine (Demo Only)',
         demo_wk_warn_body: 'This routine contains only <strong>basic demo exercises</strong> to showcase app features. It is not tailored to your physical condition: import your custom routine from <strong>Settings</strong>.',
-        demo_wk_warn_btn: '📥 Import your JSON Routine',
+        demo_wk_warn_btn: '📥 Import your routine here',
         timer_label: 'Set / HIIT Timer',
         timer_start: '▶ Start',
         timer_resume: '▶ Resume',
@@ -1598,8 +1600,8 @@ Usa ESATTAMENTE questa struttura JSON:
         stats_cal_out_full: 'Kcal Burned',
         stats_cal_chart_empty: 'Log meals from Menu or sessions from Workout to view the calorie chart.',
         set_plans_title: '📚 Meal Plans &amp; Workouts',
-        set_ai_guide: '🤖 AI JSON Guide',
-        set_import_json: '📥 Import JSON',
+        set_ai_guide: '🤖 Guide to creating plans & workouts',
+        set_import_json: '📥 Import here',
         set_diet_box: '🥗 Active Meal Plan',
         set_wk_box: '💪 Active Workout Routine',
         set_del_diet_tip: 'Delete selected meal plan',
@@ -1646,21 +1648,21 @@ Usa ESATTAMENTE questa struttura JSON:
         modal_del_desc_last_wk: 'Are you sure you want to delete this routine? Since it is the only one saved, the <strong>Sample Workout Routine (Demo)</strong> will be restored.',
         btn_cancel: 'Cancel',
         btn_delete: '🗑️ Delete',
-        modal_ai_title: '🤖 How to generate JSON with AI',
-        modal_ai_intro: 'Use Gemini, ChatGPT, or Claude to generate a <strong>Meal Plan</strong> (with average supermarket price estimates) or a <strong>Weekly Workout Routine</strong> (with daily burned kcal estimates) ready for <em>📥 Import JSON</em>.',
+        modal_ai_title: '🤖 Guide to creating meal plans & workouts',
+        modal_ai_intro: 'Use Gemini, ChatGPT, or Claude to build your <strong>Meal Plan</strong> or <strong>Workout Routine</strong>, then paste the result into <em>📥 Import here</em>.',
         ai_s1_title: '✨ 1. Create from scratch with AI',
         ai_s1_badge: 'Ready prompt',
-        ai_s1_steps: '<li>Copy the prompt below and paste it into your AI chat.</li><li>Edit the bracketed text with your goals (e.g. kcal, allergies, workout days).</li><li>Copy the generated JSON and paste it into <strong>📥 Import JSON</strong>.</li>',
+        ai_s1_steps: '<li>Copy the prompt below and paste it into your AI chat.</li><li>Edit the bracketed text with your goals (e.g. kcal, allergies, workout days).</li><li>Copy the generated code and paste it into <strong>📥 Import here</strong>.</li>',
         ai_s1_copy: '📋 Copy "Create from scratch" Prompt',
-        ai_s2_title: '📸 2. From Image / Photo to JSON',
-        ai_s2_badge: 'Photo → JSON',
-        ai_s2_steps: '<li>Upload a photo or screenshot of your diet or workout sheet in the AI chat.</li><li>Paste the prompt below along with the image and send.</li><li>Copy the extracted JSON code and load it in <strong>📥 Import JSON</strong>.</li>',
-        ai_s2_copy: '📋 Copy "Image to JSON" Prompt',
-        ai_have_json: '📥 I already have the JSON — Open Import',
-        modal_paste_title: '📥 Import JSON Code',
-        modal_paste_desc: 'Paste the JSON code of a <strong>Meal Plan</strong> or a <strong>Workout Routine</strong> here: automatic detection.',
-        modal_paste_ph: 'Paste JSON text here...',
-        modal_paste_apply: '✅ Apply & Load',
+        ai_s2_title: '📸 2. Turn a photo or sheet into a plan',
+        ai_s2_badge: 'Photo → Plan',
+        ai_s2_steps: '<li>Upload a photo or screenshot of your diet or workout sheet in the AI chat.</li><li>Paste the prompt below along with the image and send.</li><li>Copy the generated code and load it in <strong>📥 Import here</strong>.</li>',
+        ai_s2_copy: '📋 Copy "Photo to Plan" Prompt',
+        ai_have_json: '📥 I already have the code — Open Import here',
+        modal_paste_title: '📥 Import your plan or routine here',
+        modal_paste_desc: 'Paste the code generated by AI here to load your <strong>Meal Plan</strong> or <strong>Workout Routine</strong> right away.',
+        modal_paste_ph: 'Paste code here...',
+        modal_paste_apply: '✅ Load into App',
         modal_paste_clip: '📋 Paste',
         modal_swap_title: '🔄 Swap Meal',
         swap_variant: 'Option',
@@ -1675,11 +1677,11 @@ Usa ESATTAMENTE questa struttura JSON:
         toast_prompt_copied: 'Prompt copied!',
         toast_pasted: 'Pasted!',
         toast_paste_hint: 'Long-press the box above and tap "Paste".',
-        toast_json_ok: 'JSON imported successfully!',
-        err_json_empty: 'Please paste a JSON code first.',
-        err_json_invalid: 'Invalid JSON syntax.',
-        err_json_no_data: 'The JSON does not contain valid meal plans or workouts.',
-        err_json_prefix: 'JSON Error: ',
+        toast_json_ok: 'Loaded successfully!',
+        err_json_empty: 'Please paste the code first.',
+        err_json_invalid: 'Invalid code format.',
+        err_json_no_data: 'The code does not contain valid meal plans or workouts.',
+        err_json_prefix: 'Code Error: ',
         toast_no_meal_kcal: 'No calories specified for this meal',
         toast_meal_added: '✅ +{kcal} kcal added to today!',
         toast_meal_removed: '↩️ Removed {kcal} kcal from today',
@@ -1831,7 +1833,7 @@ Use THIS EXACT JSON structure (keep the Italian day keys Lunedì..Domenica and c
         demo_diet_name: '⚠️ Plan Alimentaire Exemple (Démo)',
         demo_diet_warn_title: '⚠️ AVIS : Plan Alimentaire Exemple (Non Médical)',
         demo_diet_warn_body: 'Ce menu est uniquement un <strong>exemple de démonstration</strong> pour présenter les fonctions de l\'application. Importez votre programme personnalisé depuis <strong>Réglages</strong>.',
-        demo_diet_warn_btn: '📥 Importer votre Plan JSON',
+        demo_diet_warn_btn: '📥 Importer ici votre plan',
         meal_total: 'Total',
         meal_registered: 'Enregistré',
         meal_recipe: '👨‍🍳 Préparation',
@@ -1867,7 +1869,7 @@ Use THIS EXACT JSON structure (keep the Italian day keys Lunedì..Domenica and c
         demo_wk_sub: 'Programme basique de démonstration • Exemple des fonctions',
         demo_wk_warn_title: '⚠️ AVIS : Programme Workout Exemple (Démo)',
         demo_wk_warn_body: 'Ce programme contient uniquement des <strong>exercices de démonstration basiques</strong>. Il n\'est pas adapté à votre condition physique : importez votre programme depuis <strong>Réglages</strong>.',
-        demo_wk_warn_btn: '📥 Importer votre Programme JSON',
+        demo_wk_warn_btn: '📥 Importer ici votre programme',
         timer_label: 'Minuteur Série / HIIT',
         timer_start: '▶ Démarrer',
         timer_resume: '▶ Reprendre',
@@ -1900,8 +1902,8 @@ Use THIS EXACT JSON structure (keep the Italian day keys Lunedì..Domenica and c
         stats_cal_out_full: 'Kcal Brûlées',
         stats_cal_chart_empty: 'Ajoutez des repas depuis le Menu ou des séances depuis Workout pour voir le graphique.',
         set_plans_title: '📚 Plans &amp; Programmes Workout',
-        set_ai_guide: '🤖 Guide JSON IA',
-        set_import_json: '📥 Importer JSON',
+        set_ai_guide: '🤖 Guide création plans et workouts',
+        set_import_json: '📥 Importer ici',
         set_diet_box: '🥗 Plan Alimentaire Actif',
         set_wk_box: '💪 Programme Workout Actif',
         set_del_diet_tip: 'Supprimer le plan alimentaire sélectionné',
@@ -1948,21 +1950,21 @@ Use THIS EXACT JSON structure (keep the Italian day keys Lunedì..Domenica and c
         modal_del_desc_last_wk: 'Voulez-vous vraiment supprimer ce programme ? Comme c\'est le seul enregistré, le <strong>Programme Workout Exemple (Démo)</strong> sera restauré.',
         btn_cancel: 'Annuler',
         btn_delete: '🗑️ Supprimer',
-        modal_ai_title: '🤖 Créer le JSON avec l\'IA',
-        modal_ai_intro: 'Utilisez Gemini, ChatGPT ou Claude pour générer un <strong>Plan Alimentaire</strong> (avec estimation des prix moyens en supermarché) ou un <strong>Programme Workout</strong> prêt à coller dans <em>📥 Importer JSON</em>.',
+        modal_ai_title: '🤖 Guide de création des plans et workouts',
+        modal_ai_intro: 'Utilisez Gemini, ChatGPT ou Claude pour créer votre <strong>Plan Alimentaire</strong> ou votre <strong>Programme Workout</strong>, puis collez le résultat dans <em>📥 Importer ici</em>.',
         ai_s1_title: '✨ 1. Créer à partir de zéro avec l\'IA',
         ai_s1_badge: 'Prompt prêt',
-        ai_s1_steps: '<li>Copiez le prompt ci-dessous et collez-le dans votre chat IA.</li><li>Modifiez le texte entre crochets selon vos objectifs (kcal, allergies, jours d\'entraînement).</li><li>Copiez le code JSON généré et collez-le dans <strong>📥 Importer JSON</strong>.</li>',
+        ai_s1_steps: '<li>Copiez le texte ci-dessous et collez-le dans votre chat IA.</li><li>Modifiez la partie entre crochets selon vos objectifs (kcal, allergies, jours d\'entraînement).</li><li>Copiez le code généré par l\'IA et collez-le dans <strong>📥 Importer ici</strong>.</li>',
         ai_s1_copy: '📋 Copier le Prompt "Créer de zéro"',
-        ai_s2_title: '📸 2. D\'une Image / Photo vers JSON',
-        ai_s2_badge: 'Photo → JSON',
-        ai_s2_steps: '<li>Importez la photo ou capture d\'écran de votre régime ou programme sportif dans le chat IA.</li><li>Collez le prompt ci-dessous avec l\'image et envoyez.</li><li>Copiez le code JSON extrait et chargez-le dans <strong>📥 Importer JSON</strong>.</li>',
-        ai_s2_copy: '📋 Copier le Prompt "Image vers JSON"',
-        ai_have_json: '📥 J\'ai déjà le JSON — Ouvrir l\'Import',
-        modal_paste_title: '📥 Importer le Code JSON',
-        modal_paste_desc: 'Collez ici le code JSON d\'un <strong>Plan Alimentaire</strong> ou d\'un <strong>Programme Workout</strong> : détection automatique.',
-        modal_paste_ph: 'Collez le texte JSON ici...',
-        modal_paste_apply: '✅ Appliquer et Charger',
+        ai_s2_title: '📸 2. Transformer une photo ou fiche en plan',
+        ai_s2_badge: 'Photo → Plan',
+        ai_s2_steps: '<li>Importez la photo ou capture d\'écran de votre régime ou programme sportif dans le chat IA.</li><li>Collez le texte ci-dessous avec l\'image et envoyez.</li><li>Copiez le code généré par l\'IA et chargez-le dans <strong>📥 Importer ici</strong>.</li>',
+        ai_s2_copy: '📋 Copier le Prompt "Photo vers Plan"',
+        ai_have_json: '📥 J\'ai déjà le code — Aller à Importer ici',
+        modal_paste_title: '📥 Importer ici votre plan ou programme',
+        modal_paste_desc: 'Collez ici le code généré par l\'IA pour charger immédiatement votre <strong>Plan Alimentaire</strong> ou votre <strong>Programme Workout</strong>.',
+        modal_paste_ph: 'Collez le code ici...',
+        modal_paste_apply: '✅ Charger dans l\'App',
         modal_paste_clip: '📋 Coller',
         modal_swap_title: '🔄 Remplacer le Plat',
         swap_variant: 'Option',
@@ -1977,11 +1979,11 @@ Use THIS EXACT JSON structure (keep the Italian day keys Lunedì..Domenica and c
         toast_prompt_copied: 'Prompt copié !',
         toast_pasted: 'Collé !',
         toast_paste_hint: 'Maintenez appuyé dans le cadre ci-dessus et touchez "Coller".',
-        toast_json_ok: 'JSON importé avec succès !',
-        err_json_empty: 'Veuillez d\'abord coller un code JSON.',
-        err_json_invalid: 'JSON invalide.',
-        err_json_no_data: 'Le JSON ne contient aucun plan valide.',
-        err_json_prefix: 'Erreur JSON : ',
+        toast_json_ok: 'Chargé avec succès !',
+        err_json_empty: 'Veuillez d\'abord coller le code.',
+        err_json_invalid: 'Code invalide.',
+        err_json_no_data: 'Le code ne contient aucun plan valide.',
+        err_json_prefix: 'Erreur dans le code : ',
         toast_no_meal_kcal: 'Aucune calorie indiquée pour ce repas',
         toast_meal_added: '✅ +{kcal} kcal ajoutées aujourd\'hui !',
         toast_meal_removed: '↩️ {kcal} kcal retirées d\'aujourd\'hui',
@@ -2064,7 +2066,7 @@ Utilise EXACTEMENT cette structure JSON (conserve les clés jours italiennes Lun
 }
 (Utilise toujours les clés jours : Lunedì, Martedì, Mercoledì, Giovedì, Venerdì, Sabato, Domenica).
 
-- Pour un WORKOUT HEBDOMADAIRE (inclus toujours "kcalByDay" avec l'estimation des calories brûlées par jour actif, 0 les jours de repos) :
+- Pour un WORKOUT SEMANAL (inclus toujours "kcalByDay" avec l'estimation des calories brûlées par jour actif, 0 les jours de repos) :
 {
   "name": "💪 Nom du Programme",
   "subtitle": "Objectif et temps de repos",
@@ -2089,7 +2091,7 @@ Utilise EXACTEMENT cette structure JSON (conserve les clés jours italiennes Lun
         "title": "Repas lu sur l'image",
         "recipe": "1. Préparation courte",
         "items": [
-          { "name": "Ingrédient", "qty": 100, "unit": "g|ml|pz", "cat": "Verdura|Frutta|Proteine|Frigo|Forno|Dispensa", "price": 1.35 }
+          { "name": "Ingrediente", "qty": 100, "unit": "g|ml|pz", "cat": "Verdura|Frutta|Proteine|Frigo|Forno|Dispensa", "price": 1.35 }
         ]
       }
     ]
@@ -2133,7 +2135,7 @@ Utilise EXACTEMENT cette structure JSON (conserve les clés jours italiennes Lun
         demo_diet_name: '⚠️ Plan Alimentario de Ejemplo (Demo)',
         demo_diet_warn_title: '⚠️ AVISO: Plan Alimentario de Ejemplo (No Médico)',
         demo_diet_warn_body: 'Este menú es solo un <strong>ejemplo demostrativo</strong> para mostrar las funciones de la app. Importa tu plan personalizado desde <strong>Ajustes</strong>.',
-        demo_diet_warn_btn: '📥 Importar tu Plan JSON',
+        demo_diet_warn_btn: '📥 Importar aquí tu plan',
         meal_total: 'Total',
         meal_registered: 'Registrado',
         meal_recipe: '👨‍🍳 Preparación',
@@ -2169,7 +2171,7 @@ Utilise EXACTEMENT cette structure JSON (conserve les clés jours italiennes Lun
         demo_wk_sub: 'Rutina básica demostrativa • Ejemplo de funciones',
         demo_wk_warn_title: '⚠️ AVISO: Rutina Workout de Ejemplo (Demo)',
         demo_wk_warn_body: 'Esta rutina contiene solo <strong>ejercicios básicos de demostración</strong>. No está adaptada a tu condición física: carga tu rutina desde <strong>Ajustes</strong>.',
-        demo_wk_warn_btn: '📥 Importar tu Rutina JSON',
+        demo_wk_warn_btn: '📥 Importar aquí tu rutina',
         timer_label: 'Temporizador Serie / HIIT',
         timer_start: '▶ Iniciar',
         timer_resume: '▶ Reanudar',
@@ -2202,8 +2204,8 @@ Utilise EXACTEMENT cette structure JSON (conserve les clés jours italiennes Lun
         stats_cal_out_full: 'Kcal Quemadas',
         stats_cal_chart_empty: 'Añade comidas desde el Menú o sesiones desde Entreno para ver el gráfico.',
         set_plans_title: '📚 Planes y Rutinas Workout',
-        set_ai_guide: '🤖 Guía JSON IA',
-        set_import_json: '📥 Importar JSON',
+        set_ai_guide: '🤖 Guía creación planes y rutinas',
+        set_import_json: '📥 Importar aquí',
         set_diet_box: '🥗 Plan Alimentario Activo',
         set_wk_box: '💪 Rutina Workout Activa',
         set_del_diet_tip: 'Eliminar plan alimentario seleccionado',
@@ -2250,21 +2252,21 @@ Utilise EXACTEMENT cette structure JSON (conserve les clés jours italiennes Lun
         modal_del_desc_last_wk: '¿Seguro que quieres eliminar esta rutina? Al ser la única guardada, se restaurará la <strong>Rutina Workout de Ejemplo (Demo)</strong>.',
         btn_cancel: 'Cancelar',
         btn_delete: '🗑️ Eliminar',
-        modal_ai_title: '🤖 Cómo crear el JSON con IA',
-        modal_ai_intro: 'Usa Gemini, ChatGPT o Claude para generar una <strong>Dieta</strong> (con estimación de precios medios en supermercado) o una <strong>Rutina Workout</strong> lista para pegar en <em>📥 Importar JSON</em>.',
+        modal_ai_title: '🤖 Guía para crear planes alimentarios y rutinas',
+        modal_ai_intro: 'Usa Gemini, ChatGPT o Claude para crear tu <strong>Plan Alimentario</strong> o tu <strong>Rutina Workout</strong>, y luego pega el resultado en <em>📥 Importar aquí</em>.',
         ai_s1_title: '✨ 1. Crear desde cero con IA',
         ai_s1_badge: 'Prompt listo',
-        ai_s1_steps: '<li>Copia el prompt de abajo y pégalo en tu chat de IA.</li><li>Edita el texto entre corchetes con tus objetivos (kcal, alergias, días de entreno).</li><li>Copia el código JSON generado y pégalo en <strong>📥 Importar JSON</strong>.</li>',
+        ai_s1_steps: '<li>Copia el texto de abajo y pégalo en tu chat de IA.</li><li>Edita la parte entre corchetes con tus objetivos (kcal, alergias, días de entreno).</li><li>Copia el código generado por la IA y pégalo en <strong>📥 Importar aquí</strong>.</li>',
         ai_s1_copy: '📋 Copiar Prompt "Crear desde cero"',
-        ai_s2_title: '📸 2. De Imagen / Foto a JSON',
-        ai_s2_badge: 'Foto → JSON',
-        ai_s2_steps: '<li>Sube la foto o captura de tu dieta o tabla de gimnasio en el chat de IA.</li><li>Pega el prompt de abajo junto con la imagen y envía.</li><li>Copia el código JSON extraído y cárgalo en <strong>📥 Importar JSON</strong>.</li>',
-        ai_s2_copy: '📋 Copiar Prompt "De Imagen a JSON"',
-        ai_have_json: '📥 Ya tengo el JSON — Abrir Importar',
-        modal_paste_title: '📥 Importar Código JSON',
-        modal_paste_desc: 'Pega aquí el código JSON de una <strong>Dieta</strong> o de una <strong>Rutina Workout</strong>: detección automática.',
-        modal_paste_ph: 'Pega aquí el texto JSON...',
-        modal_paste_apply: '✅ Aplicar y Cargar',
+        ai_s2_title: '📸 2. Transformar una foto u hoja en plan',
+        ai_s2_badge: 'Foto → Plan',
+        ai_s2_steps: '<li>Sube la foto o captura de tu dieta o tabla de gimnasio en el chat de IA.</li><li>Pega el texto de abajo junto con la imagen y envía.</li><li>Copia el código generado por la IA y cárgalo en <strong>📥 Importar aquí</strong>.</li>',
+        ai_s2_copy: '📋 Copiar Prompt "De Foto a Plan"',
+        ai_have_json: '📥 Ya tengo el código — Ir a Importar aquí',
+        modal_paste_title: '📥 Importar aquí tu plan o rutina',
+        modal_paste_desc: 'Pega aquí el código generado por la IA para cargar al instante tu <strong>Plan Alimentario</strong> o tu <strong>Rutina Workout</strong>.',
+        modal_paste_ph: 'Pega aquí el código...',
+        modal_paste_apply: '✅ Cargar en la App',
         modal_paste_clip: '📋 Pegar',
         modal_swap_title: '🔄 Cambiar Plato',
         swap_variant: 'Opción',
@@ -2279,11 +2281,11 @@ Utilise EXACTEMENT cette structure JSON (conserve les clés jours italiennes Lun
         toast_prompt_copied: '¡Prompt copiado!',
         toast_pasted: '¡Pegado!',
         toast_paste_hint: 'Mantén pulsado en el cuadro superior y toca "Pegar".',
-        toast_json_ok: '¡JSON importado con éxito!',
-        err_json_empty: 'Pega primero un código JSON.',
-        err_json_invalid: 'JSON no válido.',
-        err_json_no_data: 'El JSON no contiene planes de dieta ni rutinas válidas.',
-        err_json_prefix: 'Error JSON: ',
+        toast_json_ok: '¡Cargado con éxito!',
+        err_json_empty: 'Pega primero el código.',
+        err_json_invalid: 'Código no válido.',
+        err_json_no_data: 'El código no contiene planes alimentarios ni rutinas válidas.',
+        err_json_prefix: 'Error en el código: ',
         toast_no_meal_kcal: 'No hay calorías indicadas para esta comida',
         toast_meal_added: '✅ ¡+{kcal} kcal añadidas hoy!',
         toast_meal_removed: '↩️ Eliminadas {kcal} kcal de hoy',
@@ -3104,7 +3106,7 @@ Usa EXACTAMENTE esta estructura JSON (mantén las claves de días en italiano Lu
     }
 
     /* ==========================================================================
-       7. GUIDA AI JSON & IMPORT JSON
+       7. GUIDA AI & IMPORTA QUI
     ========================================================================== */
     function openAiJsonGuideModal() {
       document.getElementById('promptFromScratchPreview').textContent = t('ai_prompt_scratch');
