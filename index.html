@@ -7,7 +7,7 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="description" content="NutriFit Flow — Piano Alimentare, Lista della Spesa intelligente con prezzi medi GDO, Allenamento HIIT e Sincronizzazione Cloud." />
+  <meta name="description" content="NutriFit Flow — Piano Alimentare, Lista della Spesa intelligente con prezzi medi GDO e Banco Frigo organizzato, Allenamento HIIT e Sincronizzazione Cloud." />
   <title>NutriFit Flow</title>
 
   <link rel="manifest" href="./manifest.json" />
@@ -51,8 +51,10 @@
       --warning-border: rgba(245, 158, 11, 0.42);
       --warning-text: #fcd34d;
 
+      --danger: #ef4444;
       --danger-text: #fca5a5;
       --danger-soft: rgba(239, 68, 68, 0.14);
+      --danger-border: rgba(239, 68, 68, 0.38);
 
       --radius: 20px;
       --radius-md: 14px;
@@ -108,9 +110,7 @@
       overflow-x: hidden;
     }
 
-    body {
-      padding-bottom: calc(86px + var(--safe-bottom));
-    }
+    body { padding-bottom: calc(86px + var(--safe-bottom)); }
 
     /* ================= HEADER ================= */
     .app-header {
@@ -128,14 +128,7 @@
       gap: 10px;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 11px;
-      min-width: 0;
-      flex: 1;
-    }
-
+    .brand { display: flex; align-items: center; gap: 11px; min-width: 0; flex: 1; }
     .brand-logo {
       width: 38px;
       height: 38px;
@@ -151,30 +144,9 @@
       box-shadow: 0 6px 16px var(--primary-soft);
       flex-shrink: 0;
     }
-
-    .brand-text {
-      min-width: 0;
-      flex: 1;
-    }
-
-    .brand-title {
-      font-size: 17px;
-      font-weight: 800;
-      letter-spacing: -0.2px;
-      line-height: 1.15;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .brand-sub {
-      font-size: 11.5px;
-      color: var(--muted);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      margin-top: 2px;
-    }
+    .brand-text { min-width: 0; flex: 1; }
+    .brand-title { font-size: 17px; font-weight: 800; letter-spacing: -0.2px; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .brand-sub { font-size: 11.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
 
     .sync-pill {
       display: inline-flex;
@@ -193,14 +165,7 @@
       transition: transform 0.15s ease;
     }
     .sync-pill:active { transform: scale(0.96); }
-
-    .sync-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--muted);
-      flex-shrink: 0;
-    }
+    .sync-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); flex-shrink: 0; }
     .sync-dot.online { background: var(--primary); box-shadow: 0 0 8px var(--primary); }
     .sync-dot.shared { background: var(--accent); box-shadow: 0 0 8px var(--accent); }
 
@@ -235,19 +200,8 @@
       flex-direction: column;
       gap: 6px;
     }
-    .demo-warning-title {
-      font-weight: 800;
-      font-size: 13px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .demo-warning-actions {
-      display: flex;
-      gap: 8px;
-      margin-top: 2px;
-      flex-wrap: wrap;
-    }
+    .demo-warning-title { font-weight: 800; font-size: 13px; display: flex; align-items: center; gap: 6px; }
+    .demo-warning-actions { display: flex; gap: 8px; margin-top: 2px; flex-wrap: wrap; }
 
     /* ================= CARDS ================= */
     .card {
@@ -258,7 +212,6 @@
       margin-bottom: 14px;
       box-shadow: var(--shadow);
     }
-
     .card-header {
       display: flex;
       align-items: center;
@@ -267,23 +220,8 @@
       margin-bottom: 13px;
       flex-wrap: wrap;
     }
-
-    .card-title {
-      font-size: 16.5px;
-      font-weight: 800;
-      letter-spacing: -0.2px;
-      margin: 0;
-      display: flex;
-      align-items: center;
-      gap: 7px;
-    }
-
-    .header-actions {
-      display: flex;
-      gap: 6px;
-      align-items: center;
-      flex-wrap: wrap;
-    }
+    .card-title { font-size: 16.5px; font-weight: 800; letter-spacing: -0.2px; margin: 0; display: flex; align-items: center; gap: 7px; }
+    .header-actions { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
 
     .badge {
       display: inline-flex;
@@ -297,19 +235,8 @@
       border: 1px solid var(--primary-border);
       white-space: nowrap;
     }
-    .badge.info {
-      background: var(--accent-soft);
-      color: var(--accent);
-      border-color: var(--accent-border);
-    }
-    .badge.cart-total {
-      background: var(--primary);
-      color: var(--primary-contrast);
-      border-color: var(--primary);
-      font-size: 12px;
-      font-weight: 900;
-      padding: 5px 11px;
-    }
+    .badge.info { background: var(--accent-soft); color: var(--accent); border-color: var(--accent-border); }
+    .badge.cart-total { background: var(--primary); color: var(--primary-contrast); border-color: var(--primary); font-size: 12px; font-weight: 900; padding: 5px 11px; }
 
     /* ================= BUTTONS & INPUTS ================= */
     .btn {
@@ -329,41 +256,14 @@
       transition: transform 0.12s ease, opacity 0.15s ease;
     }
     .btn:active { transform: scale(0.96); }
-    .btn-primary {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: var(--primary-contrast);
-    }
-    .btn-accent {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: var(--accent-contrast);
-    }
-    .btn-danger {
-      background: var(--danger-soft);
-      border-color: rgba(239, 68, 68, 0.35);
-      color: var(--danger-text);
-    }
-    .btn-ghost {
-      background: transparent;
-      border-color: var(--border);
-    }
-    .btn-logged {
-      background: var(--primary-soft);
-      border-color: var(--primary-border);
-      color: var(--primary);
-    }
-    .btn-logged-accent {
-      background: var(--accent-soft);
-      border-color: var(--accent-border);
-      color: var(--accent);
-    }
-    .btn-sm {
-      padding: 6px 11px;
-      min-height: 34px;
-      font-size: 12px;
-      border-radius: 9px;
-    }
+    .btn-primary { background: var(--primary); border-color: var(--primary); color: var(--primary-contrast); }
+    .btn-accent { background: var(--accent); border-color: var(--accent); color: var(--accent-contrast); }
+    .btn-danger { background: var(--danger-soft); border-color: var(--danger-border); color: var(--danger-text); }
+    .btn-danger-solid { background: var(--danger); border-color: var(--danger); color: #ffffff; }
+    .btn-ghost { background: transparent; border-color: var(--border); }
+    .btn-logged { background: var(--primary-soft); border-color: var(--primary-border); color: var(--primary); }
+    .btn-logged-accent { background: var(--accent-soft); border-color: var(--accent-border); color: var(--accent); }
+    .btn-sm { padding: 6px 11px; min-height: 34px; font-size: 12px; border-radius: 9px; }
 
     input[type="text"],
     input[type="number"],
@@ -381,32 +281,45 @@
       outline: none;
       transition: border-color 0.15s ease;
     }
-    input:focus, select:focus, textarea:focus {
-      border-color: var(--primary);
-    }
-    textarea.code-input {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 12px;
-    }
+    input:focus, select:focus, textarea:focus { border-color: var(--primary); }
+    textarea.code-input { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 12px; }
 
-    .settings-field-group { margin-bottom: 13px; }
-    .settings-field-group:last-child { margin-bottom: 0; }
-    .settings-field-label {
+    /* ================= UNIFORM PLAN / WORKOUT SELECTOR CARDS ================= */
+    .plan-box {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 11px 12px;
+      margin-bottom: 10px;
+    }
+    .plan-box:last-child { margin-bottom: 0; }
+    .plan-box-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--muted);
-      margin-bottom: 6px;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .plan-box-title {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--text-soft);
+      display: flex;
+      align-items: center;
+      gap: 6px;
     }
     .plan-selector-bar {
       display: flex;
       gap: 8px;
       align-items: center;
     }
-    .plan-selector-bar select { flex: 1; min-width: 0; }
-    .plan-selector-bar .btn { flex-shrink: 0; min-height: 42px; padding: 0 13px; }
+    .plan-selector-bar select { flex: 1; min-width: 0; background: var(--bg-item); }
+    .plan-selector-bar .btn-trash {
+      width: 42px;
+      height: 42px;
+      padding: 0;
+      flex-shrink: 0;
+    }
 
     /* ================= SEGMENTED & DAY STRIP ================= */
     .segmented {
@@ -454,18 +367,8 @@
       cursor: pointer;
       transition: all 0.15s ease;
     }
-    .day-pill.active {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: var(--primary-contrast);
-      box-shadow: 0 4px 12px var(--primary-soft);
-    }
-    .day-pill.active-accent {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: var(--accent-contrast);
-      box-shadow: 0 4px 12px var(--accent-soft);
-    }
+    .day-pill.active { background: var(--primary); border-color: var(--primary); color: var(--primary-contrast); box-shadow: 0 4px 12px var(--primary-soft); }
+    .day-pill.active-accent { background: var(--accent); border-color: var(--accent); color: var(--accent-contrast); box-shadow: 0 4px 12px var(--accent-soft); }
 
     .summary-banner {
       display: flex;
@@ -489,33 +392,10 @@
       padding: 13px 14px;
       margin-bottom: 10px;
     }
-    .meal-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 6px;
-    }
-    .meal-slot {
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
-      font-weight: 800;
-      color: var(--primary);
-    }
-    .meal-kcal {
-      font-size: 11.5px;
-      font-weight: 700;
-      color: var(--text-soft);
-      background: var(--bg-soft);
-      padding: 3px 9px;
-      border-radius: 999px;
-    }
-    .meal-title {
-      font-size: 14px;
-      font-weight: 600;
-      margin-bottom: 10px;
-    }
+    .meal-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+    .meal-slot { font-size: 11px; text-transform: uppercase; letter-spacing: 0.4px; font-weight: 800; color: var(--primary); }
+    .meal-kcal { font-size: 11.5px; font-weight: 700; color: var(--text-soft); background: var(--bg-soft); padding: 3px 9px; border-radius: 999px; }
+    .meal-title { font-size: 14px; font-weight: 600; margin-bottom: 10px; }
     .meal-actions { display: flex; gap: 7px; flex-wrap: wrap; }
     .recipe-box {
       display: none;
@@ -528,7 +408,7 @@
     }
     .recipe-box.open { display: block; }
 
-    /* ================= SHOPPING ================= */
+    /* ================= SHOPPING & FRIGO SUBGROUPS ================= */
     .shop-budget-bar {
       display: flex;
       align-items: center;
@@ -542,27 +422,10 @@
       font-size: 12.5px;
       flex-wrap: wrap;
     }
-    .progress-track {
-      width: 100%;
-      height: 8px;
-      background: var(--bg-input);
-      border-radius: 999px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-      margin-bottom: 12px;
-    }
-    .progress-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, var(--primary), var(--accent));
-      transition: width 0.25s ease;
-    }
-    .day-filter-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 5px;
-      margin-bottom: 12px;
-    }
+    .progress-track { width: 100%; height: 8px; background: var(--bg-input); border-radius: 999px; overflow: hidden; border: 1px solid var(--border); margin-bottom: 12px; }
+    .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--primary), var(--accent)); transition: width 0.25s ease; }
+
+    .day-filter-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; margin-bottom: 12px; }
     @media (min-width: 480px) {
       .day-filter-grid { grid-template-columns: repeat(7, minmax(0, 1fr)); }
     }
@@ -578,11 +441,8 @@
       text-align: center;
       cursor: pointer;
     }
-    .shop-day-chip.selected {
-      background: var(--accent-soft);
-      border-color: var(--accent);
-      color: var(--accent);
-    }
+    .shop-day-chip.selected { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+
     .shop-cat { margin-top: 16px; }
     .shop-cat-title {
       font-size: 12.5px;
@@ -595,6 +455,24 @@
       padding-bottom: 5px;
       border-bottom: 1px solid var(--accent-border);
     }
+    .shop-subcat-block { margin-top: 9px; margin-bottom: 11px; }
+    .shop-subcat-block:last-child { margin-bottom: 0; }
+    .shop-subcat-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--text-soft);
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 9px;
+      padding: 5px 10px;
+      margin-bottom: 6px;
+    }
+    .shop-subcat-count { font-size: 10.5px; font-weight: 700; color: var(--muted); }
+
     .shop-cat.in-cart-cat {
       margin-top: 22px;
       padding: 12px;
@@ -602,10 +480,8 @@
       background: var(--bg-input);
       border: 1px dashed var(--primary-border);
     }
-    .shop-cat.in-cart-cat .shop-cat-title {
-      color: var(--primary);
-      border-bottom-color: var(--primary-border);
-    }
+    .shop-cat.in-cart-cat .shop-cat-title { color: var(--primary); border-bottom-color: var(--primary-border); }
+
     .shop-row {
       display: flex;
       align-items: center;
@@ -658,13 +534,7 @@
       margin-bottom: 13px;
       flex-wrap: wrap;
     }
-    .timer-display {
-      font-size: 26px;
-      font-weight: 900;
-      font-variant-numeric: tabular-nums;
-      color: var(--accent);
-      line-height: 1.1;
-    }
+    .timer-display { font-size: 26px; font-weight: 900; font-variant-numeric: tabular-nums; color: var(--accent); line-height: 1.1; }
     .timer-controls { display: flex; gap: 6px; flex-wrap: wrap; }
 
     .workout-active-banner {
@@ -674,13 +544,7 @@
       border: 1px solid var(--border);
       margin-bottom: 12px;
     }
-    .workout-active-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+    .workout-active-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
     .workout-active-name { font-size: 14.5px; font-weight: 800; }
     .workout-active-sub { font-size: 12px; color: var(--muted); margin-top: 4px; }
     .workout-day-actions {
@@ -702,15 +566,7 @@
       padding: 12px 14px;
       margin-bottom: 9px;
     }
-    .exercise-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 8px;
-      font-weight: 700;
-      font-size: 14px;
-      flex-wrap: wrap;
-    }
+    .exercise-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; font-weight: 700; font-size: 14px; flex-wrap: wrap; }
     .exercise-desc { margin-top: 6px; font-size: 12.5px; color: var(--muted); }
     .rest-day-box {
       padding: 22px 14px;
@@ -723,51 +579,19 @@
     }
 
     /* ================= STATS ================= */
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-    .kpi-box {
-      background: var(--bg-input);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 11px 6px;
-      text-align: center;
-    }
+    .kpi-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
+    .kpi-box { background: var(--bg-input); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 11px 6px; text-align: center; }
     .kpi-val { font-size: 18px; font-weight: 900; color: var(--primary); }
     .kpi-lbl { font-size: 10.5px; color: var(--muted); margin-top: 2px; }
     .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
-    .chart-legend {
-      display: flex;
-      align-items: center;
-      justify-content: flex-end;
-      gap: 12px;
-      font-size: 11px;
-      color: var(--muted);
-      margin-bottom: 4px;
-    }
-    .legend-dot {
-      display: inline-block;
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      margin-right: 4px;
-    }
-    .log-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 9px 6px;
-      border-bottom: 1px solid var(--border);
-      font-size: 13px;
-    }
+    .chart-legend { display: flex; align-items: center; justify-content: flex-end; gap: 12px; font-size: 11px; color: var(--muted); margin-bottom: 4px; }
+    .legend-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 4px; }
+    .log-row { display: flex; align-items: center; justify-content: space-between; padding: 9px 6px; border-bottom: 1px solid var(--border); font-size: 13px; }
     .log-row:last-child { border-bottom: none; }
     .log-row-right { display: flex; align-items: center; gap: 8px; }
     .btn-del-entry {
       background: var(--danger-soft);
-      border: 1px solid rgba(239, 68, 68, 0.35);
+      border: 1px solid var(--danger-border);
       color: var(--danger-text);
       border-radius: 8px;
       padding: 4px 8px;
@@ -777,12 +601,7 @@
     }
 
     /* ================= SETTINGS & AI GUIDE ================= */
-    .theme-presets-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 7px;
-      margin-bottom: 12px;
-    }
+    .theme-presets-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; margin-bottom: 12px; }
     @media (min-width: 540px) {
       .theme-presets-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     }
@@ -820,29 +639,9 @@
     .color-picker-hex { font-size: 11px; color: var(--muted); font-family: monospace; }
     input[type="color"] { width: 32px; height: 32px; border: none; background: transparent; cursor: pointer; }
 
-    .guide-step-card {
-      background: var(--bg-input);
-      border: 1px solid var(--border);
-      border-radius: 13px;
-      padding: 12px;
-      margin-bottom: 10px;
-    }
-    .guide-step-title {
-      font-size: 13.5px;
-      font-weight: 800;
-      color: var(--primary);
-      margin-bottom: 6px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .guide-step-list {
-      margin: 0 0 10px;
-      padding-left: 18px;
-      font-size: 12.5px;
-      color: var(--text-soft);
-      line-height: 1.5;
-    }
+    .guide-step-card { background: var(--bg-input); border: 1px solid var(--border); border-radius: 13px; padding: 12px; margin-bottom: 10px; }
+    .guide-step-title { font-size: 13.5px; font-weight: 800; color: var(--primary); margin-bottom: 6px; display: flex; align-items: center; justify-content: space-between; }
+    .guide-step-list { margin: 0 0 10px; padding-left: 18px; font-size: 12.5px; color: var(--text-soft); line-height: 1.5; }
     .guide-prompt-preview {
       background: var(--bg-item);
       border: 1px solid var(--border-strong);
@@ -892,11 +691,13 @@
     .nav-btn .nav-ico { font-size: 18px; line-height: 1; }
     .nav-btn.active { color: var(--primary); background: var(--primary-soft); }
 
-    /* ================= MODALS ================= */
+    /* ================= MODALS & CONFIRM BOX ================= */
     .modal-backdrop {
       position: fixed;
       inset: 0;
       background: rgba(2, 6, 23, 0.78);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
       z-index: 80;
       display: none;
       align-items: flex-end;
@@ -913,10 +714,41 @@
       max-width: 510px;
       background: var(--card);
       border: 1px solid var(--border-strong);
-      border-radius: 20px;
+      border-radius: var(--radius);
       padding: 16px;
+      box-shadow: var(--shadow);
       max-height: 86dvh;
       overflow-y: auto;
+      animation: fadeUp 0.18s ease-out;
+    }
+
+    .confirm-target-box {
+      background: var(--bg-input);
+      border: 1px solid var(--danger-border);
+      border-left: 4px solid var(--danger);
+      border-radius: var(--radius-md);
+      padding: 12px 13px;
+      margin-bottom: 12px;
+    }
+    .confirm-target-type {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--danger-text);
+      margin-bottom: 4px;
+    }
+    .confirm-target-name {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--text);
+      word-break: break-word;
+    }
+    .confirm-actions-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 14px;
     }
 
     .alert-box {
@@ -927,7 +759,7 @@
       border: 1px solid var(--border);
       background: var(--bg-input);
     }
-    .alert-box.error { background: var(--danger-soft); border-color: rgba(239, 68, 68, 0.4); color: var(--danger-text); }
+    .alert-box.error { background: var(--danger-soft); border-color: var(--danger-border); color: var(--danger-text); }
 
     .toast {
       position: fixed;
@@ -1042,7 +874,6 @@
 
         <div id="workoutDemoWarningBox"></div>
 
-        <!-- Timer Rapido Integrato -->
         <div class="timer-box">
           <div>
             <div style="font-size:11px; font-weight:800; text-transform:uppercase; color:var(--muted);">Timer Serie / HIIT</div>
@@ -1056,9 +887,7 @@
           </div>
         </div>
 
-        <!-- Giorni della Settimana Workout -->
         <div class="day-strip" id="workoutDayStrip"></div>
-
         <div id="workoutDetailsContainer"></div>
       </div>
     </section>
@@ -1117,7 +946,7 @@
 
     <!-- TAB 5: SETTINGS -->
     <section id="view-settings" class="view">
-      <!-- Piani, Schede Workout, Guida AI JSON e Cestini -->
+      <!-- Piani Alimentari & Schede Workout -->
       <div class="card">
         <div class="card-header">
           <h2 class="card-title">📚 Piani &amp; Schede Workout</h2>
@@ -1127,25 +956,27 @@
           </div>
         </div>
 
-        <div class="settings-field-group">
-          <div class="settings-field-label">
-            <span>🥗 Piano Alimentare Attivo</span>
-            <span id="settingsDietCountBadge">1 piano</span>
+        <!-- Selettore Piano Alimentare -->
+        <div class="plan-box">
+          <div class="plan-box-header">
+            <span class="plan-box-title">🥗 Piano Alimentare Attivo</span>
+            <span class="badge" id="settingsDietCountBadge">1 piano</span>
           </div>
           <div class="plan-selector-bar">
-            <select id="settingsDietPlanSelect" onchange="selectDietPlan(this.value)"></select>
-            <button type="button" class="btn btn-sm btn-danger" onclick="deleteCurrentDietPlan()" title="Elimina piano selezionato">🗑️</button>
+            <select id="settingsDietPlanSelect" onchange="selectPlanEntity('diet', this.value)"></select>
+            <button type="button" class="btn btn-danger btn-trash" onclick="requestDeletePlanEntity('diet')" title="Elimina piano alimentare selezionato">🗑️</button>
           </div>
         </div>
 
-        <div class="settings-field-group">
-          <div class="settings-field-label">
-            <span>💪 Scheda Allenamento Attiva</span>
-            <span id="settingsWorkoutCountBadge">1 scheda</span>
+        <!-- Selettore Scheda Workout -->
+        <div class="plan-box">
+          <div class="plan-box-header">
+            <span class="plan-box-title">💪 Scheda Workout Attiva</span>
+            <span class="badge info" id="settingsWorkoutCountBadge">1 scheda</span>
           </div>
           <div class="plan-selector-bar">
-            <select id="settingsWorkoutSelect" onchange="selectWorkout(this.value)"></select>
-            <button type="button" class="btn btn-sm btn-danger" onclick="deleteCurrentWorkout()" title="Elimina scheda selezionata">🗑️</button>
+            <select id="settingsWorkoutSelect" onchange="selectPlanEntity('workout', this.value)"></select>
+            <button type="button" class="btn btn-danger btn-trash" onclick="requestDeletePlanEntity('workout')" title="Elimina scheda workout selezionata">🗑️</button>
           </div>
         </div>
       </div>
@@ -1253,19 +1084,42 @@
 
   </main>
 
+  <!-- MODAL: CONFERMA ELIMINAZIONE PIANO O WORKOUT -->
+  <div class="modal-backdrop" id="confirmDeleteModal" onclick="if(event.target===this) closeModal('confirmDeleteModal')">
+    <div class="modal-box">
+      <div class="card-header">
+        <h3 class="card-title">🗑️ Conferma Eliminazione</h3>
+        <button type="button" class="btn btn-sm" onclick="closeModal('confirmDeleteModal')">✕</button>
+      </div>
+
+      <div class="confirm-target-box">
+        <div class="confirm-target-type" id="confirmDeleteTypeLabel">Piano Alimentare</div>
+        <div class="confirm-target-name" id="confirmDeleteNameLabel">—</div>
+      </div>
+
+      <p style="font-size:13px; color:var(--text-soft); margin:0;" id="confirmDeleteDescLabel">
+        Sei sicuro di voler eliminare definitivamente questo elemento? L'operazione non può essere annullata.
+      </p>
+
+      <div class="confirm-actions-row">
+        <button type="button" class="btn" onclick="closeModal('confirmDeleteModal')">Annulla</button>
+        <button type="button" class="btn btn-danger-solid" onclick="executeConfirmedDeletion()">🗑️ Elimina</button>
+      </div>
+    </div>
+  </div>
+
   <!-- MODAL: GUIDA AI & PROMPT PRONTI PER CREARE JSON -->
-  <div class="modal-backdrop" id="aiJsonGuideModal" onclick="if(event.target===this) closeAiJsonGuideModal()">
+  <div class="modal-backdrop" id="aiJsonGuideModal" onclick="if(event.target===this) closeModal('aiJsonGuideModal')">
     <div class="modal-box">
       <div class="card-header">
         <h3 class="card-title">🤖 Come creare il JSON con l'AI</h3>
-        <button type="button" class="btn btn-sm" onclick="closeAiJsonGuideModal()">✕</button>
+        <button type="button" class="btn btn-sm" onclick="closeModal('aiJsonGuideModal')">✕</button>
       </div>
 
       <p style="font-size:12.5px; color:var(--muted); margin-top:0;">
         Usa Gemini, ChatGPT o Claude per generare una <strong>Dieta</strong> (con stima prezzi medi al dettaglio nella GDO italiana per ogni prodotto) o una <strong>Scheda Workout settimanale</strong> (con stima kcal bruciate giornaliere) pronta da incollare in <em>📥 Importa JSON</em>.
       </p>
 
-      <!-- 1. Da 0 con AI -->
       <div class="guide-step-card">
         <div class="guide-step-title">
           <span>✨ 1. Partendo da 0 con una AI</span>
@@ -1280,7 +1134,6 @@
         <button type="button" class="btn btn-sm btn-primary" style="width:100%;" onclick="copyAiPrompt('scratch')">📋 Copia Prompt "Crea da 0"</button>
       </div>
 
-      <!-- 2. Da immagine a JSON -->
       <div class="guide-step-card">
         <div class="guide-step-title">
           <span>📸 2. Da Immagine / Foto a JSON</span>
@@ -1295,18 +1148,18 @@
         <button type="button" class="btn btn-sm btn-accent" style="width:100%;" onclick="copyAiPrompt('image')">📋 Copia Prompt "Da Immagine a JSON"</button>
       </div>
 
-      <button type="button" class="btn btn-primary" style="width:100%;" onclick="closeAiJsonGuideModal(); openPasteJsonModal();">
+      <button type="button" class="btn btn-primary" style="width:100%;" onclick="closeModal('aiJsonGuideModal'); openPasteJsonModal();">
         📥 Ho già il JSON — Apri Importa
       </button>
     </div>
   </div>
 
   <!-- MODAL: IMPORTA CODICE JSON -->
-  <div class="modal-backdrop" id="pasteJsonModal" onclick="if(event.target===this) closePasteJsonModal()">
+  <div class="modal-backdrop" id="pasteJsonModal" onclick="if(event.target===this) closeModal('pasteJsonModal')">
     <div class="modal-box">
       <div class="card-header">
         <h3 class="card-title">📥 Importa Codice JSON</h3>
-        <button type="button" class="btn btn-sm" onclick="closePasteJsonModal()">✕</button>
+        <button type="button" class="btn btn-sm" onclick="closeModal('pasteJsonModal')">✕</button>
       </div>
       <p style="font-size:12.5px; color:var(--muted); margin-top:0;">
         Incolla qui il codice JSON di una <strong>Dieta</strong> (con <code>"price"</code> stimato dai listini GDO per gli ingredienti) o di una <strong>Scheda Workout</strong>: riconoscimento automatico.
@@ -1323,11 +1176,11 @@
   </div>
 
   <!-- MODAL: SOSTITUISCI PIATTO -->
-  <div class="modal-backdrop" id="swapModal" onclick="if(event.target===this) closeSwapModal()">
+  <div class="modal-backdrop" id="swapModal" onclick="if(event.target===this) closeModal('swapModal')">
     <div class="modal-box">
       <div class="card-header">
         <h3 class="card-title">🔄 Sostituisci Piatto</h3>
-        <button type="button" class="btn btn-sm" onclick="closeSwapModal()">✕</button>
+        <button type="button" class="btn btn-sm" onclick="closeModal('swapModal')">✕</button>
       </div>
       <div id="swapOptionsList"></div>
     </div>
@@ -1396,9 +1249,8 @@
     const DAYS_ORDER = ['Lunedì', 'Martedì', 'Mercoledì', 'Giovedì', 'Venerdì', 'Sabato', 'Domenica'];
     const DAYS_SHORT = ['Lun', 'Mar', 'Mer', 'Gio', 'Ven', 'Sab', 'Dom'];
     const TABS_ORDER = ['menu', 'shop', 'workout', 'stats', 'settings'];
-    const STORAGE_KEY = 'nutrifit_flow_state_v17';
+    const STORAGE_KEY = 'nutrifit_flow_state_v20';
 
-    // Prezzi medi al dettaglio rilevati esclusivamente nella GDO italiana (Supermercati & Ipermercati, EUR per kg/L/pz)
     const AVG_GDO_UNIT_PRICES = [
       { keywords: ['pollo', 'petto di pollo'], unitPrice: 12.40, per: 'kg' },
       { keywords: ['tacchino'], unitPrice: 12.90, per: 'kg' },
@@ -1406,13 +1258,15 @@
       { keywords: ['salmone'], unitPrice: 23.90, per: 'kg' },
       { keywords: ['tonno'], unitPrice: 14.80, per: 'kg' },
       { keywords: ['manzo', 'vitello'], unitPrice: 18.20, per: 'kg' },
+      { keywords: ['prosciutto', 'bresaola', 'fesa', 'affettat', 'salum', 'speck', 'mortadella', 'salame'], unitPrice: 21.50, per: 'kg' },
       { keywords: ['uov'], unitPrice: 0.39, per: 'pz' },
-      { keywords: ['latte', 'bevanda vegetale'], unitPrice: 1.75, per: 'L' },
+      { keywords: ['latte', 'bevanda vegetale', 'kefir'], unitPrice: 1.75, per: 'L' },
       { keywords: ['yogurt', 'skyr'], unitPrice: 5.40, per: 'kg' },
       { keywords: ['ricotta'], unitPrice: 6.80, per: 'kg' },
-      { keywords: ['mozzarella', 'fiocchi di latte'], unitPrice: 9.60, per: 'kg' },
-      { keywords: ['parmigiano', 'grana'], unitPrice: 18.50, per: 'kg' },
-      { keywords: ['tofu', 'tempeh'], unitPrice: 9.80, per: 'kg' },
+      { keywords: ['mozzarella', 'fiocchi di latte', 'stracchino', 'robiola', 'philadelphia', 'spalmabil'], unitPrice: 9.60, per: 'kg' },
+      { keywords: ['parmigiano', 'grana', 'pecorino', 'formaggi', 'scamorza', 'feta'], unitPrice: 18.50, per: 'kg' },
+      { keywords: ['pasta fresca', 'gnocchi', 'ravioli', 'tortellini', 'sfoglia'], unitPrice: 6.90, per: 'kg' },
+      { keywords: ['tofu', 'tempeh', 'hummus'], unitPrice: 9.80, per: 'kg' },
       { keywords: ['avena', 'fiocchi'], unitPrice: 3.90, per: 'kg' },
       { keywords: ['riso'], unitPrice: 3.25, per: 'kg' },
       { keywords: ['pasta'], unitPrice: 2.35, per: 'kg' },
@@ -1439,11 +1293,18 @@
       'Dispensa': 4.40
     };
 
+    const FRIGO_SUBGROUPS = [
+      { id: 'latte_yogurt', title: '🥛 Latte, Yogurt & Dessert' },
+      { id: 'formaggi', title: '🧀 Formaggi Freschi & Stagionati' },
+      { id: 'salumi', title: '🥓 Salumi & Affettati' },
+      { id: 'paste_pronti', title: '🥟 Paste Fresche, Uova & Pronti Frigo' }
+    ];
+
     const AI_PROMPT_FROM_SCRATCH = `Genera SOLO un codice JSON valido (senza testo prima o dopo) per l'app NutriFit Flow.
 [Scrivi qui la tua richiesta: es. Dieta settimanale 1700 kcal vegetariana e onnivora OPPURE scheda workout settimanale 4 giorni + 3 giorni riposo].
 
 Usa ESATTAMENTE questa struttura JSON:
-- Per una DIETA (includi sempre "price" in euro basato esclusivamente sui prezzi medi al dettaglio della GDO italiana - supermercati e ipermercati, senza mercati rionali - per la quantità indicata di ciascun ingrediente):
+- Per una DIETA (includi sempre "price" in euro basato esclusivamente sui prezzi medi al dettaglio della GDO italiana - supermercati e ipermercati, senza mercati rionali - per la quantità indicata; assegna "Frigo" a latticini, formaggi, salumi/affettati e paste fresche):
 {
   "name": "🥗 Nome Piano",
   "veg": {
@@ -1489,7 +1350,7 @@ Usa ESATTAMENTE questa struttura JSON:
 
     const AI_PROMPT_FROM_IMAGE = `Analizza questa immagine (foto/screenshot di una dieta o scheda allenamento) e convertila SOLO in un codice JSON valido per l'app NutriFit Flow (senza testo aggiuntivo).
 
-1. Se è una DIETA, stima anche il prezzo medio al dettaglio nella sola GDO italiana (supermercati/ipermercati, esclusi mercati rionali) in euro ("price") per la quantità di ogni ingrediente e restituisci:
+1. Se è una DIETA, stima anche il prezzo medio al dettaglio nella sola GDO italiana (supermercati/ipermercati, esclusi mercati rionali) in euro ("price") per la quantità di ogni ingrediente (usa "Frigo" per latticini, formaggi, affettati e paste fresche) e restituisci:
 {
   "name": "🥗 Piano da Foto",
   "veg": {
@@ -1603,15 +1464,7 @@ Usa ESATTAMENTE questa struttura JSON:
       isDemo: true,
       name: '⚠️ Scheda Workout Fac-Simile (Demo)',
       subtitle: 'Scheda dimostrativa basic • Esempio per mostrare le funzioni dell\'app',
-      kcalByDay: {
-        'Lunedì': 140,
-        'Martedì': 0,
-        'Mercoledì': 110,
-        'Giovedì': 0,
-        'Venerdì': 90,
-        'Sabato': 0,
-        'Domenica': 0
-      },
+      kcalByDay: { 'Lunedì': 140, 'Martedì': 0, 'Mercoledì': 110, 'Giovedì': 0, 'Venerdì': 90, 'Sabato': 0, 'Domenica': 0 },
       days: {
         'Lunedì': [
           { name: 'Camminata sul posto / Riscaldamento (Esempio)', reps: '3 min', desc: 'Esercizio dimostrativo di esempio.' },
@@ -1634,7 +1487,7 @@ Usa ESATTAMENTE questa struttura JSON:
     };
 
     /* ==========================================================================
-       3. STATO & PERSISTENZA
+       3. STATO, PERSISTENZA & HELPER COMUNI
     ========================================================================== */
     let appState = {
       dietMode: 'veg',
@@ -1655,18 +1508,16 @@ Usa ESATTAMENTE questa struttura JSON:
       weights: [],
       goalWeight: 70.0,
       calories: [],
-      themeSettings: {
-        colorMode: 'dark',
-        presetId: 'emerald-sky',
-        primary: '#10b981',
-        accent: '#38bdf8'
-      },
+      themeSettings: { colorMode: 'dark', presetId: 'emerald-sky', primary: '#10b981', accent: '#38bdf8' },
       sharedSpaceCode: '',
       updatedAt: Date.now()
     };
 
     let currentTabName = 'menu';
     let swapTarget = null;
+    let pendingDeletionTarget = null;
+
+    const cloneObj = (obj) => JSON.parse(JSON.stringify(obj));
 
     function getTodayDateString() {
       const now = new Date();
@@ -1674,18 +1525,22 @@ Usa ESATTAMENTE questa struttura JSON:
     }
 
     function formatEuro(val) {
-      const n = Number(val) || 0;
-      return '€ ' + n.toFixed(2).replace('.', ',');
+      return '€ ' + (Number(val) || 0).toFixed(2).replace('.', ',');
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.remove('open');
+      if (id === 'confirmDeleteModal') pendingDeletionTarget = null;
+      if (id === 'swapModal') swapTarget = null;
     }
 
     function safeLoadState() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('nutrifit_flow_state_v16');
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('nutrifit_flow_state_v19') || localStorage.getItem('nutrifit_flow_state_v18');
         if (raw) {
           const parsed = JSON.parse(raw);
-          if (parsed && typeof parsed === 'object') {
-            appState = Object.assign({}, appState, parsed);
-          }
+          if (parsed && typeof parsed === 'object') appState = Object.assign({}, appState, parsed);
         }
       } catch (e) {}
 
@@ -1698,20 +1553,15 @@ Usa ESATTAMENTE questa struttura JSON:
       if (!Array.isArray(appState.customShopItems)) appState.customShopItems = [];
       if (!Array.isArray(appState.weights)) appState.weights = [];
       if (!Array.isArray(appState.calories)) appState.calories = [];
-      if (!Array.isArray(appState.workouts) || !appState.workouts.length) {
-        appState.workouts = [JSON.parse(JSON.stringify(DEMO_WORKOUT_PLAN))];
-        appState.selectedWorkoutId = DEMO_WORKOUT_PLAN.id;
-      }
-      syncDietPlansStructure();
+
+      ensureCollectionState('diet');
+      ensureCollectionState('workout');
       normalizeActivePlanModes();
     }
 
     function saveState(syncCloud = true) {
       appState.updatedAt = Date.now();
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
-      } catch (e) {}
-
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appState)); } catch (e) {}
       if (syncCloud && fbDb) {
         if (currentUser) pushUserCloudState(true);
         if (appState.sharedSpaceCode) pushSharedSpaceStateToCloud();
@@ -1734,8 +1584,7 @@ Usa ESATTAMENTE questa struttura JSON:
       const clean = (hex || '#10b981').replace('#', '').trim();
       const full = clean.length === 3 ? clean.split('').map(c => c + c).join('') : clean;
       const num = parseInt(full, 16);
-      if (isNaN(num)) return { r: 16, g: 185, b: 129 };
-      return { r: (num >> 16) & 255, g: (num >> 8) & 255, b: num & 255 };
+      return isNaN(num) ? { r: 16, g: 185, b: 129 } : { r: (num >> 16) & 255, g: (num >> 8) & 255, b: num & 255 };
     }
 
     function getContrastColorForHex(hex) {
@@ -1749,10 +1598,9 @@ Usa ESATTAMENTE questa struttura JSON:
       }
       const ts = appState.themeSettings;
       const root = document.documentElement;
-      let effectiveMode = ts.colorMode || 'dark';
-      if (effectiveMode === 'auto') {
-        effectiveMode = (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark';
-      }
+      const effectiveMode = ts.colorMode === 'auto'
+        ? ((window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark')
+        : (ts.colorMode || 'dark');
       root.setAttribute('data-mode', effectiveMode);
 
       const primary = ts.primary || '#10b981';
@@ -1811,9 +1659,7 @@ Usa ESATTAMENTE questa struttura JSON:
     function applyThemePreset(id) {
       const p = THEME_PRESETS.find(x => x.id === id);
       if (!p) return;
-      appState.themeSettings.presetId = p.id;
-      appState.themeSettings.primary = p.primary;
-      appState.themeSettings.accent = p.accent;
+      Object.assign(appState.themeSettings, { presetId: p.id, primary: p.primary, accent: p.accent });
       applyThemeSettings();
       renderStatsView();
       saveState(true);
@@ -1834,21 +1680,148 @@ Usa ESATTAMENTE questa struttura JSON:
     }
 
     /* ==========================================================================
-       5. GUIDA AI JSON & IMPORT JSON
+       5. GESTIONE UNIFICATA DIETE / WORKOUT & CONFERMA CANCELLAZIONE
+    ========================================================================== */
+    function getCollectionMeta(type) {
+      return type === 'diet'
+        ? { listKey: 'dietPlans', idKey: 'selectedDietPlanId', demo: DEMO_DIET_PLAN, singular: 'piano', plural: 'piani', label: '🥗 Piano Alimentare' }
+        : { listKey: 'workouts', idKey: 'selectedWorkoutId', demo: DEMO_WORKOUT_PLAN, singular: 'scheda', plural: 'schede', label: '💪 Scheda Workout' };
+    }
+
+    function ensureCollectionState(type) {
+      const meta = getCollectionMeta(type);
+      if (!Array.isArray(appState[meta.listKey]) || !appState[meta.listKey].length) {
+        const fallback = cloneObj(meta.demo);
+        appState[meta.listKey] = [fallback];
+        appState[meta.idKey] = fallback.id;
+      }
+      const active = appState[meta.listKey].find(item => item.id === appState[meta.idKey]) || appState[meta.listKey][0];
+      appState[meta.idKey] = active.id;
+      if (type === 'diet') appState.dietPlan = active;
+      return active;
+    }
+
+    function isDemoEntity(entity, demoId) {
+      return !!(entity && (entity.isDemo || entity.id === demoId));
+    }
+
+    function renderSettingsPlansUI() {
+      ['diet', 'workout'].forEach(type => {
+        const meta = getCollectionMeta(type);
+        const active = ensureCollectionState(type);
+        const list = appState[meta.listKey];
+        const selEl = document.getElementById(type === 'diet' ? 'settingsDietPlanSelect' : 'settingsWorkoutSelect');
+        const badgeEl = document.getElementById(type === 'diet' ? 'settingsDietCountBadge' : 'settingsWorkoutCountBadge');
+
+        if (selEl) {
+          selEl.innerHTML = list.map(item =>
+            `<option value="${item.id}" ${item.id === active.id ? 'selected' : ''}>${item.name}</option>`
+          ).join('');
+        }
+        if (badgeEl) {
+          badgeEl.textContent = list.length === 1 ? `1 ${meta.singular}` : `${list.length} ${meta.plural}`;
+        }
+      });
+    }
+
+    function selectPlanEntity(type, id) {
+      const meta = getCollectionMeta(type);
+      const found = appState[meta.listKey].find(item => item.id === id);
+      if (!found) return;
+      appState[meta.idKey] = found.id;
+      if (type === 'diet') {
+        appState.dietPlan = found;
+        normalizeActivePlanModes();
+      }
+      saveState(true);
+      renderSettingsPlansUI();
+      if (type === 'diet') {
+        renderMenuView();
+        renderShoppingView();
+      } else {
+        renderWorkoutView();
+      }
+      showToast('Attivo: ' + found.name);
+    }
+
+    function requestDeletePlanEntity(type) {
+      const meta = getCollectionMeta(type);
+      const active = ensureCollectionState(type);
+      const list = appState[meta.listKey];
+
+      if (list.length <= 1 && active.id === meta.demo.id) {
+        showToast(type === 'diet' ? 'Deve restare almeno un piano attivo' : 'Deve restare almeno una scheda attiva');
+        return;
+      }
+
+      pendingDeletionTarget = { type, id: active.id };
+      document.getElementById('confirmDeleteTypeLabel').textContent = meta.label;
+      document.getElementById('confirmDeleteNameLabel').textContent = active.name;
+
+      const descEl = document.getElementById('confirmDeleteDescLabel');
+      if (list.length <= 1) {
+        descEl.innerHTML = type === 'diet'
+          ? 'Sei sicuro di voler eliminare questo piano? Essendo l\'unico salvato, verrà ricaricato il <strong>Piano Fac-Simile (Demo)</strong>.'
+          : 'Sei sicuro di voler eliminare questa scheda? Essendo l\'unica salvata, verrà ricaricata la <strong>Scheda Workout Fac-Simile (Demo)</strong>.';
+      } else {
+        descEl.textContent = 'Sei sicuro di voler eliminare definitivamente questo elemento? L\'operazione non può essere annullata.';
+      }
+
+      document.getElementById('confirmDeleteModal').classList.add('open');
+    }
+
+    function executeConfirmedDeletion() {
+      if (!pendingDeletionTarget) return;
+      const { type, id } = pendingDeletionTarget;
+      closeModal('confirmDeleteModal');
+
+      const meta = getCollectionMeta(type);
+      ensureCollectionState(type);
+      const list = appState[meta.listKey];
+
+      if (list.length <= 1) {
+        if (id !== meta.demo.id) {
+          const fallback = cloneObj(meta.demo);
+          appState[meta.listKey] = [fallback];
+          appState[meta.idKey] = fallback.id;
+          if (type === 'diet') {
+            appState.dietPlan = fallback;
+            normalizeActivePlanModes();
+          }
+          saveState(true);
+          renderSettingsPlansUI();
+          if (type === 'diet') { renderMenuView(); renderShoppingView(); } else { renderWorkoutView(); }
+          showToast('Eliminato • Caricato Fac-Simile');
+        }
+        return;
+      }
+
+      appState[meta.listKey] = list.filter(item => item.id !== id);
+      const nextActive = appState[meta.listKey][0];
+      appState[meta.idKey] = nextActive.id;
+      if (type === 'diet') {
+        appState.dietPlan = nextActive;
+        normalizeActivePlanModes();
+      }
+      saveState(true);
+      renderSettingsPlansUI();
+      if (type === 'diet') { renderMenuView(); renderShoppingView(); } else { renderWorkoutView(); }
+      showToast(type === 'diet' ? 'Piano alimentare eliminato' : 'Scheda workout eliminata');
+    }
+
+    /* ==========================================================================
+       6. GUIDA AI JSON & IMPORT JSON
     ========================================================================== */
     function openAiJsonGuideModal() {
       document.getElementById('promptFromScratchPreview').textContent = AI_PROMPT_FROM_SCRATCH;
       document.getElementById('promptFromImagePreview').textContent = AI_PROMPT_FROM_IMAGE;
       document.getElementById('aiJsonGuideModal').classList.add('open');
     }
-    function closeAiJsonGuideModal() { document.getElementById('aiJsonGuideModal').classList.remove('open'); }
 
     function copyAiPrompt(type) {
       const text = type === 'image' ? AI_PROMPT_FROM_IMAGE : AI_PROMPT_FROM_SCRATCH;
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text)
-          .then(() => showToast('Prompt copiato!'))
-          .catch(() => fallbackCopyText(text));
+        navigator.clipboard.writeText(text).then(() => showToast('Prompt copiato!')).catch(() => fallbackCopyText(text));
       } else {
         fallbackCopyText(text);
       }
@@ -1870,7 +1843,6 @@ Usa ESATTAMENTE questa struttura JSON:
       document.getElementById('pasteJsonTextarea').value = '';
       document.getElementById('pasteJsonModal').classList.add('open');
     }
-    function closePasteJsonModal() { document.getElementById('pasteJsonModal').classList.remove('open'); }
 
     async function pasteFromClipboardDirect() {
       const errEl = document.getElementById('pasteJsonErrorBox');
@@ -1899,21 +1871,24 @@ Usa ESATTAMENTE questa struttura JSON:
       if (!parsed || typeof parsed !== 'object') throw new Error('JSON non valido.');
       let ok = false;
 
+      const upsertEntity = (type, item) => {
+        const meta = getCollectionMeta(type);
+        ensureCollectionState(type);
+        const idx = appState[meta.listKey].findIndex(x => x.id === item.id);
+        if (idx >= 0) appState[meta.listKey][idx] = item;
+        else appState[meta.listKey].push(item);
+        appState[meta.idKey] = item.id;
+        if (type === 'diet') appState.dietPlan = item;
+        ok = true;
+      };
+
       const addDiet = (plan, idx = 0) => {
         if (!plan || (!plan.veg && !plan.omn)) return;
-        syncDietPlansStructure();
-        const clean = JSON.parse(JSON.stringify(plan));
+        const clean = cloneObj(plan);
         if (!clean.id) clean.id = 'diet_' + Date.now() + '_' + idx;
         if (!clean.name) clean.name = '🥗 Piano Importato #' + (appState.dietPlans.length + 1);
-        if (clean.id !== DEMO_DIET_PLAN.id) clean.isDemo = false;
-
-        const exIdx = appState.dietPlans.findIndex(p => p.id === clean.id);
-        if (exIdx >= 0) appState.dietPlans[exIdx] = clean;
-        else appState.dietPlans.push(clean);
-
-        appState.selectedDietPlanId = clean.id;
-        appState.dietPlan = clean;
-        ok = true;
+        clean.isDemo = clean.id === DEMO_DIET_PLAN.id;
+        upsertEntity('diet', clean);
       };
 
       const addWorkout = (wk, idx = 0) => {
@@ -1928,31 +1903,20 @@ Usa ESATTAMENTE questa struttura JSON:
         if (wk.days && typeof wk.days === 'object') {
           cleanWk.days = {};
           DAYS_ORDER.forEach(d => {
-            if (Array.isArray(wk.days[d])) {
-              cleanWk.days[d] = normalizeExerciseList(wk.days[d]);
-            } else if (wk.days[d] && typeof wk.days[d] === 'object') {
+            if (Array.isArray(wk.days[d])) cleanWk.days[d] = normalizeExerciseList(wk.days[d]);
+            else if (wk.days[d] && typeof wk.days[d] === 'object') {
               cleanWk.days[d] = normalizeExerciseList(wk.days[d].exercises);
               if (wk.days[d].kcal != null) cleanWk.kcalByDay[d] = Number(wk.days[d].kcal) || 0;
-            } else {
-              cleanWk.days[d] = [];
-            }
+            } else cleanWk.days[d] = [];
           });
         } else {
           cleanWk.exercises = normalizeExerciseList(wk.exercises);
         }
-        const exIdx = appState.workouts.findIndex(w => w.id === cleanWk.id);
-        if (exIdx >= 0) appState.workouts[exIdx] = cleanWk;
-        else appState.workouts.push(cleanWk);
-
-        appState.selectedWorkoutId = cleanWk.id;
-        ok = true;
+        upsertEntity('workout', cleanWk);
       };
 
       if (Array.isArray(parsed)) {
-        parsed.forEach((item, i) => {
-          addDiet(item, i);
-          addWorkout(item, i);
-        });
+        parsed.forEach((item, i) => { addDiet(item, i); addWorkout(item, i); });
       } else {
         if (Array.isArray(parsed.dietPlans)) parsed.dietPlans.forEach((p, i) => addDiet(p, i));
         else if (parsed.dietPlan) addDiet(parsed.dietPlan);
@@ -1990,7 +1954,7 @@ Usa ESATTAMENTE questa struttura JSON:
       raw = raw.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '').trim();
       try {
         applyIncomingJsonPayload(JSON.parse(raw));
-        closePasteJsonModal();
+        closeModal('pasteJsonModal');
       } catch (err) {
         errEl.textContent = 'Errore JSON: ' + err.message;
         errEl.style.display = 'block';
@@ -1998,7 +1962,7 @@ Usa ESATTAMENTE questa struttura JSON:
     }
 
     /* ==========================================================================
-       6. NAVIGAZIONE & SWIPE TRA LE SCHEDE
+       7. NAVIGAZIONE & SWIPE TRA LE SCHEDE
     ========================================================================== */
     function switchTab(tabName) {
       if (!TABS_ORDER.includes(tabName)) return;
@@ -2006,10 +1970,8 @@ Usa ESATTAMENTE questa struttura JSON:
       document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
       document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
 
-      const targetView = document.getElementById('view-' + tabName);
-      const targetNav = document.getElementById('nav-' + tabName);
-      if (targetView) targetView.classList.add('active');
-      if (targetNav) targetNav.classList.add('active');
+      document.getElementById('view-' + tabName)?.classList.add('active');
+      document.getElementById('nav-' + tabName)?.classList.add('active');
 
       if (tabName === 'menu') renderMenuView();
       if (tabName === 'shop') renderShoppingView();
@@ -2025,16 +1987,10 @@ Usa ESATTAMENTE questa struttura JSON:
     function initTabSwipeNavigation() {
       const container = document.getElementById('mainContainer');
       if (!container) return;
-
-      let startX = 0;
-      let startY = 0;
-      let ignoreSwipe = false;
+      let startX = 0, startY = 0, ignoreSwipe = false;
 
       container.addEventListener('touchstart', (e) => {
-        if (!e.touches || e.touches.length !== 1) {
-          ignoreSwipe = true;
-          return;
-        }
+        if (!e.touches || e.touches.length !== 1) { ignoreSwipe = true; return; }
         const tag = (e.target.tagName || '').toLowerCase();
         if (['input', 'textarea', 'select'].includes(tag) || e.target.closest('.modal-backdrop')) {
           ignoreSwipe = true;
@@ -2049,126 +2005,29 @@ Usa ESATTAMENTE questa struttura JSON:
         if (ignoreSwipe || !e.changedTouches || e.changedTouches.length !== 1) return;
         const dx = e.changedTouches[0].clientX - startX;
         const dy = e.changedTouches[0].clientY - startY;
-
         if (Math.abs(dx) > 65 && Math.abs(dx) > Math.abs(dy) * 1.45) {
           const curIdx = TABS_ORDER.indexOf(currentTabName);
-          if (dx < 0 && curIdx < TABS_ORDER.length - 1) {
-            switchTab(TABS_ORDER[curIdx + 1]);
-          } else if (dx > 0 && curIdx > 0) {
-            switchTab(TABS_ORDER[curIdx - 1]);
-          }
+          if (dx < 0 && curIdx < TABS_ORDER.length - 1) switchTab(TABS_ORDER[curIdx + 1]);
+          else if (dx > 0 && curIdx > 0) switchTab(TABS_ORDER[curIdx - 1]);
         }
       }, { passive: true });
     }
 
     /* ==========================================================================
-       7. PIANI ALIMENTARI, MENÙ & LOG CALORIE PASTO
+       8. MENÙ SETTIMANALE & LOG CALORIE PASTO
     ========================================================================== */
-    function isDemoDietPlan(plan) {
-      return !!(plan && (plan.isDemo || plan.id === DEMO_DIET_PLAN.id));
-    }
-
-    function isDemoWorkoutPlan(wk) {
-      return !!(wk && (wk.isDemo || wk.id === DEMO_WORKOUT_PLAN.id));
-    }
-
-    function syncDietPlansStructure() {
-      if (!Array.isArray(appState.dietPlans) || !appState.dietPlans.length) {
-        const base = JSON.parse(JSON.stringify(DEMO_DIET_PLAN));
-        appState.dietPlans = [base];
-        appState.selectedDietPlanId = base.id;
-      }
-      const active = appState.dietPlans.find(p => p.id === appState.selectedDietPlanId) || appState.dietPlans[0];
-      appState.selectedDietPlanId = active.id;
-      appState.dietPlan = active;
-    }
-
-    function getActiveDietPlan() {
-      syncDietPlansStructure();
-      return appState.dietPlan;
-    }
-
     function getAvailablePlanModes() {
-      const plan = getActiveDietPlan();
+      const plan = ensureCollectionState('diet');
       return ['veg', 'omn'].filter(m => plan && plan[m] && DAYS_ORDER.some(d => Array.isArray(plan[m][d]) && plan[m][d].length));
     }
 
     function normalizeActivePlanModes() {
-      syncDietPlansStructure();
+      ensureCollectionState('diet');
       const avail = getAvailablePlanModes();
       if (!avail.length) return;
       if (!avail.includes(appState.dietMode)) appState.dietMode = avail[0];
       if (avail.length === 1) appState.shopPlanScope = avail[0];
       else if (!['veg', 'omn', 'both'].includes(appState.shopPlanScope)) appState.shopPlanScope = 'both';
-    }
-
-    function renderSettingsPlansUI() {
-      syncDietPlansStructure();
-      const dietSel = document.getElementById('settingsDietPlanSelect');
-      const dietCount = document.getElementById('settingsDietCountBadge');
-      if (dietSel) {
-        dietSel.innerHTML = appState.dietPlans.map(p =>
-          `<option value="${p.id}" ${p.id === appState.selectedDietPlanId ? 'selected' : ''}>${p.name}</option>`
-        ).join('');
-      }
-      if (dietCount) dietCount.textContent = appState.dietPlans.length === 1 ? '1 piano' : `${appState.dietPlans.length} piani`;
-
-      if (!Array.isArray(appState.workouts) || !appState.workouts.length) {
-        appState.workouts = [JSON.parse(JSON.stringify(DEMO_WORKOUT_PLAN))];
-        appState.selectedWorkoutId = DEMO_WORKOUT_PLAN.id;
-      }
-      const activeWk = appState.workouts.find(w => w.id === appState.selectedWorkoutId) || appState.workouts[0];
-      appState.selectedWorkoutId = activeWk.id;
-      const wkSel = document.getElementById('settingsWorkoutSelect');
-      const wkCount = document.getElementById('settingsWorkoutCountBadge');
-      if (wkSel) {
-        wkSel.innerHTML = appState.workouts.map(w =>
-          `<option value="${w.id}" ${w.id === activeWk.id ? 'selected' : ''}>${w.name}</option>`
-        ).join('');
-      }
-      if (wkCount) wkCount.textContent = appState.workouts.length === 1 ? '1 scheda' : `${appState.workouts.length} schede`;
-    }
-
-    function selectDietPlan(planId) {
-      const found = appState.dietPlans.find(p => p.id === planId);
-      if (!found) return;
-      appState.selectedDietPlanId = found.id;
-      appState.dietPlan = found;
-      normalizeActivePlanModes();
-      saveState(true);
-      renderSettingsPlansUI();
-      renderMenuView();
-      renderShoppingView();
-      showToast('Piano: ' + found.name);
-    }
-
-    function deleteCurrentDietPlan() {
-      syncDietPlansStructure();
-      if (appState.dietPlans.length <= 1) {
-        if (appState.selectedDietPlanId !== DEMO_DIET_PLAN.id) {
-          appState.dietPlans = [JSON.parse(JSON.stringify(DEMO_DIET_PLAN))];
-          appState.selectedDietPlanId = DEMO_DIET_PLAN.id;
-          appState.dietPlan = appState.dietPlans[0];
-          normalizeActivePlanModes();
-          saveState(true);
-          renderSettingsPlansUI();
-          renderMenuView();
-          renderShoppingView();
-          showToast('Piano eliminato • Caricato Fac-Simile');
-        } else {
-          showToast('Deve restare almeno un piano attivo');
-        }
-        return;
-      }
-      appState.dietPlans = appState.dietPlans.filter(p => p.id !== appState.selectedDietPlanId);
-      appState.selectedDietPlanId = appState.dietPlans[0].id;
-      appState.dietPlan = appState.dietPlans[0];
-      normalizeActivePlanModes();
-      saveState(true);
-      renderSettingsPlansUI();
-      renderMenuView();
-      renderShoppingView();
-      showToast('Piano alimentare eliminato');
     }
 
     function setDietMode(mode) {
@@ -2184,63 +2043,65 @@ Usa ESATTAMENTE questa struttura JSON:
       renderMenuView();
     }
 
-    function getMealTodayLogKey(mealIdx) {
-      return `${appState.selectedDietPlanId}_${appState.dietMode}_${appState.selectedDay}_${mealIdx}`;
-    }
-
-    function toggleLogMealCalories(mealIdx) {
-      const plan = getActiveDietPlan();
-      const meals = (plan[appState.dietMode] && plan[appState.dietMode][appState.selectedDay]) || [];
-      const meal = meals[mealIdx];
-      if (!meal) return;
-
-      const kcalVal = Math.round(Number(meal.kcal) || 0);
-      if (kcalVal <= 0) {
-        showToast('Nessuna caloria indicata per questo pasto');
-        return;
-      }
-
+    function toggleTodayCalorieDelta(type, key, kcalVal) {
       const today = getTodayDateString();
-      if (!appState.loggedMealsByDate[today]) appState.loggedMealsByDate[today] = {};
+      const mapKey = type === 'meal' ? 'loggedMealsByDate' : 'loggedWorkoutsByDate';
+      const field = type === 'meal' ? 'kcalIn' : 'kcalOut';
 
-      const mealKey = getMealTodayLogKey(mealIdx);
-      const alreadyLoggedKcal = Number(appState.loggedMealsByDate[today][mealKey]) || 0;
+      if (!appState[mapKey][today]) appState[mapKey][today] = {};
+      const prevLogged = Number(appState[mapKey][today][key]) || 0;
       let todayEntry = appState.calories.find(c => c.date === today);
 
-      if (alreadyLoggedKcal > 0) {
-        delete appState.loggedMealsByDate[today][mealKey];
+      if (prevLogged > 0) {
+        delete appState[mapKey][today][key];
         if (todayEntry) {
-          todayEntry.kcalIn = Math.max(0, (Number(todayEntry.kcalIn) || 0) - alreadyLoggedKcal);
-          if (todayEntry.kcalIn === 0 && (Number(todayEntry.kcalOut) || 0) === 0) {
+          todayEntry[field] = Math.max(0, (Number(todayEntry[field]) || 0) - prevLogged);
+          if ((Number(todayEntry.kcalIn) || 0) === 0 && (Number(todayEntry.kcalOut) || 0) === 0) {
             appState.calories = appState.calories.filter(c => c !== todayEntry);
           }
         }
         saveState(true);
-        renderMenuView();
         renderStatsView();
-        showToast(`↩️ Rimossi ${alreadyLoggedKcal} kcal da oggi`);
+        return -prevLogged;
       } else {
-        appState.loggedMealsByDate[today][mealKey] = kcalVal;
+        appState[mapKey][today][key] = kcalVal;
         if (todayEntry) {
-          todayEntry.kcalIn = (Number(todayEntry.kcalIn) || 0) + kcalVal;
+          todayEntry[field] = (Number(todayEntry[field]) || 0) + kcalVal;
         } else {
-          appState.calories.unshift({ date: today, kcalIn: kcalVal, kcalOut: 0 });
+          appState.calories.unshift({
+            date: today,
+            kcalIn: type === 'meal' ? kcalVal : 0,
+            kcalOut: type === 'workout' ? kcalVal : 0
+          });
         }
         saveState(true);
-        renderMenuView();
         renderStatsView();
-        showToast(`✅ +${kcalVal} kcal aggiunti a oggi!`);
+        return kcalVal;
       }
+    }
+
+    function toggleLogMealCalories(mealIdx) {
+      const plan = ensureCollectionState('diet');
+      const meal = ((plan[appState.dietMode] && plan[appState.dietMode][appState.selectedDay]) || [])[mealIdx];
+      if (!meal) return;
+
+      const kcalVal = Math.round(Number(meal.kcal) || 0);
+      if (kcalVal <= 0) { showToast('Nessuna caloria indicata per questo pasto'); return; }
+
+      const mealKey = `${appState.selectedDietPlanId}_${appState.dietMode}_${appState.selectedDay}_${mealIdx}`;
+      const delta = toggleTodayCalorieDelta('meal', mealKey, kcalVal);
+      renderMenuView();
+      showToast(delta > 0 ? `✅ +${delta} kcal aggiunti a oggi!` : `↩️ Rimossi ${Math.abs(delta)} kcal da oggi`);
     }
 
     function renderMenuView() {
       normalizeActivePlanModes();
-      const plan = getActiveDietPlan();
+      const plan = ensureCollectionState('diet');
       document.getElementById('menuCardTitle').textContent = plan.name || '📋 Piano Alimentare';
 
       const warningBox = document.getElementById('menuDemoWarningBox');
       if (warningBox) {
-        warningBox.innerHTML = isDemoDietPlan(plan) ? `
+        warningBox.innerHTML = isDemoEntity(plan, DEMO_DIET_PLAN.id) ? `
           <div class="demo-warning-banner">
             <div class="demo-warning-title">⚠️ AVVISO: Piano Alimentare Fac-Simile (Non Sicuro)</div>
             <div>Questo menù è solo un <strong>esempio dimostrativo</strong> per mostrare le funzioni dell'app. Non è bilanciato né sicuro come piano nutrizionale reale: importa il tuo piano personalizzato da <strong>Settings</strong>.</div>
@@ -2272,8 +2133,7 @@ Usa ESATTAMENTE questa struttura JSON:
 
       const meals = (plan[appState.dietMode] && plan[appState.dietMode][appState.selectedDay]) || [];
       const totalKcal = meals.reduce((acc, m) => acc + (Number(m.kcal) || 0), 0);
-      const today = getTodayDateString();
-      const todayLoggedMap = (appState.loggedMealsByDate && appState.loggedMealsByDate[today]) || {};
+      const todayLoggedMap = (appState.loggedMealsByDate && appState.loggedMealsByDate[getTodayDateString()]) || {};
 
       document.getElementById('mealsContainer').innerHTML = `
         <div class="summary-banner">
@@ -2283,7 +2143,7 @@ Usa ESATTAMENTE questa struttura JSON:
           <span class="badge info">Totale: ~${totalKcal} kcal</span>
         </div>
       ` + meals.map((meal, idx) => {
-        const mealKey = getMealTodayLogKey(idx);
+        const mealKey = `${appState.selectedDietPlanId}_${appState.dietMode}_${appState.selectedDay}_${idx}`;
         const isLoggedToday = (Number(todayLoggedMap[mealKey]) || 0) > 0;
         const kcalNum = Math.round(Number(meal.kcal) || 0);
         return `
@@ -2307,8 +2167,7 @@ Usa ESATTAMENTE questa struttura JSON:
     }
 
     function toggleRecipe(idx) {
-      const box = document.getElementById('recipe-box-' + idx);
-      if (box) box.classList.toggle('open');
+      document.getElementById('recipe-box-' + idx)?.classList.toggle('open');
     }
 
     function openSwapModal(mealIdx) {
@@ -2325,21 +2184,20 @@ Usa ESATTAMENTE questa struttura JSON:
       `).join('');
       document.getElementById('swapModal').classList.add('open');
     }
-    function closeSwapModal() { document.getElementById('swapModal').classList.remove('open'); swapTarget = null; }
 
     function applyMealSwap(swapIdx) {
       if (!swapTarget) return;
       const chosen = appState.customSwapMeals[swapIdx];
-      const plan = getActiveDietPlan();
+      const plan = ensureCollectionState('diet');
       const cur = plan[swapTarget.mode][swapTarget.day][swapTarget.idx];
       plan[swapTarget.mode][swapTarget.day][swapTarget.idx] = {
         slot: cur.slot,
         kcal: chosen.kcal,
         title: chosen.title,
         recipe: chosen.recipe,
-        items: JSON.parse(JSON.stringify(chosen.items))
+        items: cloneObj(chosen.items)
       };
-      closeSwapModal();
+      closeModal('swapModal');
       saveState(true);
       renderMenuView();
       renderShoppingView();
@@ -2347,12 +2205,11 @@ Usa ESATTAMENTE questa struttura JSON:
     }
 
     /* ==========================================================================
-       8. LISTA DELLA SPESA, PREZZI MEDI GDO & TOTALE PROGRESSIVO NEL CARRELLO
+       9. LISTA DELLA SPESA, BANCO FRIGO RAGGRUPPATO, PREZZI MEDI GDO & CARRELLO
     ========================================================================== */
     function setShopPlanScope(scope) {
       const avail = getAvailablePlanModes();
-      if (scope === 'both' && avail.length < 2) appState.shopPlanScope = avail[0] || 'veg';
-      else appState.shopPlanScope = scope;
+      appState.shopPlanScope = (scope === 'both' && avail.length < 2) ? (avail[0] || 'veg') : scope;
       saveState(false);
       renderShoppingView();
     }
@@ -2384,11 +2241,7 @@ Usa ESATTAMENTE questa struttura JSON:
         }
       }
 
-      appState.customShopItems.push({
-        id: 'cust_' + Date.now(),
-        name: val,
-        price: Number(price.toFixed(2))
-      });
+      appState.customShopItems.push({ id: 'cust_' + Date.now(), name: val, price: Number(price.toFixed(2)) });
       inp.value = '';
       priceInp.value = '';
       saveState(true);
@@ -2412,8 +2265,20 @@ Usa ESATTAMENTE questa struttura JSON:
     function mapToSupermarketAisle(item) {
       const n = (item.name || '').toLowerCase();
       const raw = item.cat || 'Dispensa';
-      if (raw === 'Ortofrutta') return (n.includes('banan') || n.includes('mel') || n.includes('per') || n.includes('kiwi') || n.includes('aranc')) ? 'Frutta' : 'Verdura';
+      if (raw === 'Ortofrutta') return /(banan|mel|per|kiwi|aranc)/.test(n) ? 'Frutta' : 'Verdura';
+      if (/(prosciutto|bresaola|fesa|speck|mortadella|salame|affettat|salum|pasta fresca|gnocchi|ravioli|tortellini|pasta sfoglia|sfoglia|brisee|ricotta|mozzarella|fiocchi di latte|stracchino|robiola|parmigiano|grana|pecorino|yogurt|skyr|kefir|latte|tofu|tempeh|hummus)/.test(n) && !n.includes('secc')) {
+        return 'Frigo';
+      }
       return ['Verdura', 'Frutta', 'Proteine', 'Frigo', 'Forno', 'Dispensa'].includes(raw) ? raw : 'Dispensa';
+    }
+
+    function getFrigoSubgroup(itemName) {
+      const n = (itemName || '').toLowerCase();
+      if (/(prosciutto|bresaola|fesa|speck|mortadella|salame|pancetta|culatello|affettat|salum|arrosto di tacchino|arrosto di pollo)/.test(n)) return 'salumi';
+      if (/(pasta fresca|gnocchi|ravioli|tortellini|cappelletti|tagliatelle fresche|sfoglia|brisee|brisée|uov|tofu|tempeh|seitan|hummus|pesto fresco|sughi freschi|insalata russa)/.test(n)) return 'paste_pronti';
+      if (/(formaggi|ricotta|mozzarella|fiocchi di latte|stracchino|crescenza|robiola|philadelphia|spalmabil|parmigiano|grana|pecorino|scamorza|provola|provolone|feta|gorgonzola|asiago|fontina|emmental|caciotta|primo sale|quartirolo|burrata)/.test(n)) return 'formaggi';
+      if (/(latte|bevanda vegetale|soia|avena|mandorla|riso|yogurt|skyr|kefir|panna|burro|margarina|budin|dessert|crema)/.test(n)) return 'latte_yogurt';
+      return 'paste_pronti';
     }
 
     function estimateItemCost(item) {
@@ -2423,11 +2288,8 @@ Usa ESATTAMENTE questa struttura JSON:
 
       if (item.hasExplicitPrice && Number(item.explicitPriceTotal) > 0) {
         const tot = Number(item.explicitPriceTotal);
-        let refLabel = '';
-        if ((unit === 'g' || unit === 'ml') && qty > 0) {
-          const perKgOrL = tot / (qty / 1000);
-          refLabel = `${formatEuro(perKgOrL)}/${unit === 'ml' ? 'L' : 'kg'}`;
-        }
+        const refLabel = ((unit === 'g' || unit === 'ml') && qty > 0)
+          ? `${formatEuro(tot / (qty / 1000))}/${unit === 'ml' ? 'L' : 'kg'}` : '';
         return { totalCost: tot, refLabel };
       }
 
@@ -2435,35 +2297,46 @@ Usa ESATTAMENTE questa struttura JSON:
       const matched = AVG_GDO_UNIT_PRICES.find(entry => entry.keywords.some(k => lower.includes(k)));
       const baseRate = matched ? matched.unitPrice : (CATEGORY_GDO_FALLBACK_PRICE[aisle] || 4.40);
 
-      let totalCost = 0;
-      let refLabel = '';
       if (unit === 'g' || unit === 'ml') {
-        totalCost = (qty / 1000) * baseRate;
-        refLabel = `${formatEuro(baseRate)}/${unit === 'ml' ? 'L' : 'kg'}`;
-      } else if (unit === 'kg' || unit === 'l') {
-        totalCost = qty * baseRate;
-        refLabel = `${formatEuro(baseRate)}/${unit === 'l' ? 'L' : 'kg'}`;
-      } else {
-        const perPiecePrice = (matched && matched.per === 'pz') ? baseRate : (baseRate * 0.20);
-        totalCost = Math.max(1, qty) * perPiecePrice;
-        refLabel = `${formatEuro(perPiecePrice)}/pz`;
+        return { totalCost: Number(((qty / 1000) * baseRate).toFixed(2)), refLabel: `${formatEuro(baseRate)}/${unit === 'ml' ? 'L' : 'kg'}` };
       }
-
-      return { totalCost: Number(totalCost.toFixed(2)), refLabel };
+      if (unit === 'kg' || unit === 'l') {
+        return { totalCost: Number((qty * baseRate).toFixed(2)), refLabel: `${formatEuro(baseRate)}/${unit === 'l' ? 'L' : 'kg'}` };
+      }
+      const perPiece = (matched && matched.per === 'pz') ? baseRate : (baseRate * 0.20);
+      return { totalCost: Number((Math.max(1, qty) * perPiece).toFixed(2)), refLabel: `${formatEuro(perPiece)}/pz` };
     }
 
     function formatSupermarketPurchase(item) {
       const q = Number(item.qty) || 0;
       const u = item.unit || 'g';
-      const mainQty = (u === 'ml' || u === 'g') && q >= 1000
+      return (u === 'ml' || u === 'g') && q >= 1000
         ? (q / 1000).toFixed(2).replace(/\.?0+$/, '') + (u === 'ml' ? ' L' : ' kg')
         : q + ' ' + u;
-      return { mainQty };
+    }
+
+    function renderShopRowHtml(opts) {
+      const safeKey = opts.key.replace(/'/g, "\\'");
+      return `
+        <div class="shop-row ${opts.checked ? 'checked' : ''}" onclick="toggleShopCheck('${safeKey}')">
+          <div class="shop-left">
+            <span class="shop-check">${opts.checked ? '✓' : ''}</span>
+            <div class="shop-name-wrap">
+              <span class="shop-name">${opts.name}</span>
+              ${opts.subLabel ? `<span class="shop-sub-cat">${opts.subLabel}</span>` : ''}
+            </div>
+          </div>
+          <div class="shop-qty-wrap">
+            <span class="shop-qty">${opts.qtyLabel}</span>
+            ${opts.priceLabel ? `<span class="shop-price">${opts.priceLabel}</span>` : ''}
+          </div>
+        </div>
+      `;
     }
 
     function renderShoppingView() {
       normalizeActivePlanModes();
-      const plan = getActiveDietPlan();
+      const plan = ensureCollectionState('diet');
       const avail = getAvailablePlanModes();
       const shopSwitch = document.getElementById('shopModeSwitch');
       shopSwitch.style.display = avail.length === 2 ? 'grid' : 'none';
@@ -2514,21 +2387,25 @@ Usa ESATTAMENTE questa struttura JSON:
       let fullListTotalEuro = 0;
 
       allItems.forEach(it => {
-        const key = 'item_' + appState.selectedDietPlanId + '_' + appState.shopPlanScope + '_' + it.name;
-        const { mainQty } = formatSupermarketPurchase(it);
+        const key = `item_${appState.selectedDietPlanId}_${appState.shopPlanScope}_${it.name}`;
+        const qtyLabel = formatSupermarketPurchase(it);
         const { totalCost, refLabel } = estimateItemCost(it);
-        it._computedCost = totalCost;
+        it._key = key;
+        it._qtyLabel = qtyLabel;
+        it._cost = totalCost;
         it._refLabel = refLabel;
         fullListTotalEuro += totalCost;
 
         if (appState.shopChecked[key]) {
           cartTotalEuro += totalCost;
+          const subGroupObj = it.cat === 'Frigo' ? FRIGO_SUBGROUPS.find(g => g.id === getFrigoSubgroup(it.name)) : null;
+          const catDetail = subGroupObj ? `Frigo (${subGroupObj.title.replace(/^[^\wÀ-ÿ]+\s*/, '')})` : it.cat;
           inCartEntries.push({
             key,
             name: it.name,
-            qtyLabel: mainQty,
+            qtyLabel,
             priceLabel: `~${formatEuro(totalCost)}`,
-            subLabel: `${it.cat}${refLabel ? ' • ' + refLabel : ''}`
+            subLabel: `${catDetail}${refLabel ? ' • ' + refLabel : ''}`
           });
         }
       });
@@ -2542,7 +2419,7 @@ Usa ESATTAMENTE questa struttura JSON:
             key: c.id,
             name: c.name,
             qtyLabel: 'Extra',
-            priceLabel: cPrice > 0 ? formatEuro(cPrice) : '—',
+            priceLabel: cPrice > 0 ? formatEuro(cPrice) : '',
             subLabel: 'Aggiunto a mano'
           });
         }
@@ -2565,7 +2442,7 @@ Usa ESATTAMENTE questa struttura JSON:
         'Verdura': '🥬 Verdura Fresca',
         'Frutta': '🍎 Frutta Fresca',
         'Proteine': '🥩 Carne & Alternativa Veg',
-        'Frigo': '🧀 Banco Frigo',
+        'Frigo': '🧀 Banco Frigo (Latticini, Salumi & Freschi)',
         'Forno': '🥖 Panetteria & Cereali',
         'Dispensa': '🥫 Dispensa & Frutta Secca'
       };
@@ -2573,53 +2450,51 @@ Usa ESATTAMENTE questa struttura JSON:
       let html = '';
       cats.forEach(cat => {
         const list = allItems
-          .filter(x => x.cat === cat && !appState.shopChecked['item_' + appState.selectedDietPlanId + '_' + appState.shopPlanScope + '_' + x.name])
+          .filter(x => x.cat === cat && !appState.shopChecked[x._key])
           .sort((a, b) => a.name.localeCompare(b.name, 'it'));
         if (!list.length) return;
 
-        html += `<div class="shop-cat">
-          <div class="shop-cat-title"><span>${labels[cat]}</span><span>${list.length}</span></div>
-          ${list.map(item => {
-            const key = 'item_' + appState.selectedDietPlanId + '_' + appState.shopPlanScope + '_' + item.name;
-            const { mainQty } = formatSupermarketPurchase(item);
+        const toRow = (it) => renderShopRowHtml({
+          key: it._key,
+          name: it.name,
+          qtyLabel: it._qtyLabel,
+          priceLabel: `~${formatEuro(it._cost)}`,
+          subLabel: it._refLabel ? `Media GDO: ${it._refLabel}` : '',
+          checked: false
+        });
+
+        if (cat === 'Frigo') {
+          const subHtml = FRIGO_SUBGROUPS.map(sub => {
+            const subItems = list.filter(x => getFrigoSubgroup(x.name) === sub.id);
+            if (!subItems.length) return '';
             return `
-              <div class="shop-row" onclick="toggleShopCheck('${key.replace(/'/g, "\\'")}')">
-                <div class="shop-left">
-                  <span class="shop-check"></span>
-                  <div class="shop-name-wrap">
-                    <span class="shop-name">${item.name}</span>
-                    ${item._refLabel ? `<span class="shop-sub-cat">Media GDO: ${item._refLabel}</span>` : ''}
-                  </div>
+              <div class="shop-subcat-block">
+                <div class="shop-subcat-header">
+                  <span>${sub.title}</span>
+                  <span class="shop-subcat-count">${subItems.length}</span>
                 </div>
-                <div class="shop-qty-wrap">
-                  <span class="shop-qty">${mainQty}</span>
-                  <span class="shop-price">~${formatEuro(item._computedCost)}</span>
-                </div>
+                ${subItems.map(toRow).join('')}
               </div>
             `;
-          }).join('')}
-        </div>`;
+          }).join('');
+          html += `<div class="shop-cat"><div class="shop-cat-title"><span>${labels[cat]}</span><span>${list.length}</span></div>${subHtml}</div>`;
+        } else {
+          html += `<div class="shop-cat"><div class="shop-cat-title"><span>${labels[cat]}</span><span>${list.length}</span></div>${list.map(toRow).join('')}</div>`;
+        }
       });
 
       const uncheckedCustom = appState.customShopItems.filter(c => !appState.shopChecked[c.id]);
       if (uncheckedCustom.length) {
         html += `<div class="shop-cat">
           <div class="shop-cat-title"><span>📝 Extra da Prendere</span><span>${uncheckedCustom.length}</span></div>
-          ${uncheckedCustom.map(c => {
-            const cPrice = Number(c.price) || 0;
-            return `
-              <div class="shop-row" onclick="toggleShopCheck('${c.id}')">
-                <div class="shop-left">
-                  <span class="shop-check"></span>
-                  <div class="shop-name-wrap"><span class="shop-name">${c.name}</span></div>
-                </div>
-                <div class="shop-qty-wrap">
-                  <span class="shop-qty">Extra</span>
-                  ${cPrice > 0 ? `<span class="shop-price">${formatEuro(cPrice)}</span>` : ''}
-                </div>
-              </div>
-            `;
-          }).join('')}
+          ${uncheckedCustom.map(c => renderShopRowHtml({
+            key: c.id,
+            name: c.name,
+            qtyLabel: 'Extra',
+            priceLabel: (Number(c.price) || 0) > 0 ? formatEuro(c.price) : '',
+            subLabel: '',
+            checked: false
+          })).join('')}
         </div>`;
       }
 
@@ -2629,21 +2504,7 @@ Usa ESATTAMENTE questa struttura JSON:
             <span>🛒 Nel Carrello (${inCartEntries.length})</span>
             <span>Totale: ${formatEuro(cartTotalEuro)}</span>
           </div>
-          ${inCartEntries.map(entry => `
-            <div class="shop-row checked" onclick="toggleShopCheck('${entry.key.replace(/'/g, "\\'")}')">
-              <div class="shop-left">
-                <span class="shop-check">✓</span>
-                <div class="shop-name-wrap">
-                  <span class="shop-name">${entry.name}</span>
-                  <span class="shop-sub-cat">${entry.subLabel}</span>
-                </div>
-              </div>
-              <div class="shop-qty-wrap">
-                <span class="shop-qty">${entry.qtyLabel}</span>
-                <span class="shop-price">${entry.priceLabel}</span>
-              </div>
-            </div>
-          `).join('')}
+          ${inCartEntries.map(entry => renderShopRowHtml(Object.assign({}, entry, { checked: true }))).join('')}
         </div>`;
       }
 
@@ -2651,17 +2512,13 @@ Usa ESATTAMENTE questa struttura JSON:
     }
 
     /* ==========================================================================
-       9. WORKOUT SETTIMANALE, TIMER HIIT & CALORIE BRUCIATE GIORNALIERE
+       10. WORKOUT SETTIMANALE, TIMER HIIT & CALORIE BRUCIATE GIORNALIERE
     ========================================================================== */
-    let workoutTimerSeconds = 20;
-    let workoutTimerPreset = 20;
-    let workoutTimerInterval = null;
+    let workoutTimerSeconds = 20, workoutTimerPreset = 20, workoutTimerInterval = null;
 
     function updateWorkoutTimerDisplay() {
-      const m = String(Math.floor(workoutTimerSeconds / 60)).padStart(2, '0');
-      const s = String(workoutTimerSeconds % 60).padStart(2, '0');
       const el = document.getElementById('workoutTimerDisplay');
-      if (el) el.textContent = `${m}:${s}`;
+      if (el) el.textContent = `${String(Math.floor(workoutTimerSeconds / 60)).padStart(2, '0')}:${String(workoutTimerSeconds % 60).padStart(2, '0')}`;
     }
 
     function setWorkoutTimerPreset(sec) {
@@ -2695,124 +2552,40 @@ Usa ESATTAMENTE questa struttura JSON:
       }, 1000);
     }
 
-    function selectWorkout(id) {
-      const found = appState.workouts.find(w => w.id === id);
-      if (!found) return;
-      appState.selectedWorkoutId = found.id;
-      saveState(true);
-      renderSettingsPlansUI();
-      renderWorkoutView();
-      showToast('Scheda: ' + found.name);
-    }
-
-    function deleteCurrentWorkout() {
-      if (!Array.isArray(appState.workouts) || appState.workouts.length <= 1) {
-        if (appState.selectedWorkoutId !== DEMO_WORKOUT_PLAN.id) {
-          appState.workouts = [JSON.parse(JSON.stringify(DEMO_WORKOUT_PLAN))];
-          appState.selectedWorkoutId = DEMO_WORKOUT_PLAN.id;
-          saveState(true);
-          renderSettingsPlansUI();
-          renderWorkoutView();
-          showToast('Scheda eliminata • Caricata Fac-Simile');
-        } else {
-          showToast('Deve restare almeno una scheda attiva');
-        }
-        return;
-      }
-      appState.workouts = appState.workouts.filter(w => w.id !== appState.selectedWorkoutId);
-      appState.selectedWorkoutId = appState.workouts[0].id;
-      saveState(true);
-      renderSettingsPlansUI();
-      renderWorkoutView();
-      showToast('Scheda eliminata');
-    }
-
-    function selectWorkoutDay(day) {
-      appState.selectedWorkoutDay = day;
-      renderWorkoutView();
-    }
+    function selectWorkoutDay(day) { appState.selectedWorkoutDay = day; renderWorkoutView(); }
 
     function getWorkoutExercisesForDay(workout, day) {
       if (!workout) return [];
-      if (workout.days && typeof workout.days === 'object') {
-        return Array.isArray(workout.days[day]) ? workout.days[day] : [];
-      }
+      if (workout.days && typeof workout.days === 'object') return Array.isArray(workout.days[day]) ? workout.days[day] : [];
       return Array.isArray(workout.exercises) ? workout.exercises : [];
     }
 
     function getEstimatedWorkoutDayKcal(workout, day) {
       const exercises = getWorkoutExercisesForDay(workout, day);
       if (!exercises.length) return 0;
-      if (workout && workout.kcalByDay && Number(workout.kcalByDay[day]) > 0) {
-        return Math.round(Number(workout.kcalByDay[day]));
-      }
+      if (workout && workout.kcalByDay && Number(workout.kcalByDay[day]) > 0) return Math.round(Number(workout.kcalByDay[day]));
       const isHiit = /hiit|bruciagrassi|cardio/i.test(`${workout.name || ''} ${workout.subtitle || ''}`);
       return exercises.length * (isHiit ? 45 : 35);
     }
 
-    function getWorkoutTodayLogKey(workoutId, day) {
-      return `${workoutId}_${day}`;
-    }
-
     function toggleLogWorkoutCalories() {
-      const active = appState.workouts.find(w => w.id === appState.selectedWorkoutId) || appState.workouts[0];
-      if (!active) return;
-
+      const active = ensureCollectionState('workout');
       const day = appState.selectedWorkoutDay;
       const kcalVal = getEstimatedWorkoutDayKcal(active, day);
-      if (kcalVal <= 0) {
-        showToast('Nessuna caloria da registrare per il giorno di riposo');
-        return;
-      }
+      if (kcalVal <= 0) { showToast('Nessuna caloria da registrare per il giorno di riposo'); return; }
 
-      const today = getTodayDateString();
-      if (!appState.loggedWorkoutsByDate[today]) appState.loggedWorkoutsByDate[today] = {};
-
-      const wkKey = getWorkoutTodayLogKey(active.id, day);
-      const alreadyLoggedOut = Number(appState.loggedWorkoutsByDate[today][wkKey]) || 0;
-      let todayEntry = appState.calories.find(c => c.date === today);
-
-      if (alreadyLoggedOut > 0) {
-        delete appState.loggedWorkoutsByDate[today][wkKey];
-        if (todayEntry) {
-          todayEntry.kcalOut = Math.max(0, (Number(todayEntry.kcalOut) || 0) - alreadyLoggedOut);
-          if ((Number(todayEntry.kcalIn) || 0) === 0 && todayEntry.kcalOut === 0) {
-            appState.calories = appState.calories.filter(c => c !== todayEntry);
-          }
-        }
-        saveState(true);
-        renderWorkoutView();
-        renderStatsView();
-        showToast(`↩️ Rimosse ${alreadyLoggedOut} kcal bruciate`);
-      } else {
-        appState.loggedWorkoutsByDate[today][wkKey] = kcalVal;
-        if (todayEntry) {
-          todayEntry.kcalOut = (Number(todayEntry.kcalOut) || 0) + kcalVal;
-        } else {
-          appState.calories.unshift({ date: today, kcalIn: 0, kcalOut: kcalVal });
-        }
-        saveState(true);
-        renderWorkoutView();
-        renderStatsView();
-        showToast(`🔥 +${kcalVal} kcal bruciate registrate!`);
-      }
+      const delta = toggleTodayCalorieDelta('workout', `${active.id}_${day}`, kcalVal);
+      renderWorkoutView();
+      showToast(delta > 0 ? `🔥 +${delta} kcal bruciate registrate!` : `↩️ Rimosse ${Math.abs(delta)} kcal bruciate`);
     }
 
     function renderWorkoutView() {
-      if (!Array.isArray(appState.workouts) || !appState.workouts.length) {
-        appState.workouts = [JSON.parse(JSON.stringify(DEMO_WORKOUT_PLAN))];
-        appState.selectedWorkoutId = DEMO_WORKOUT_PLAN.id;
-      }
-      if (!DAYS_ORDER.includes(appState.selectedWorkoutDay)) {
-        appState.selectedWorkoutDay = 'Lunedì';
-      }
-
-      const active = appState.workouts.find(w => w.id === appState.selectedWorkoutId) || appState.workouts[0];
-      appState.selectedWorkoutId = active.id;
+      const active = ensureCollectionState('workout');
+      if (!DAYS_ORDER.includes(appState.selectedWorkoutDay)) appState.selectedWorkoutDay = 'Lunedì';
 
       const warningBox = document.getElementById('workoutDemoWarningBox');
       if (warningBox) {
-        warningBox.innerHTML = isDemoWorkoutPlan(active) ? `
+        warningBox.innerHTML = isDemoEntity(active, DEMO_WORKOUT_PLAN.id) ? `
           <div class="demo-warning-banner">
             <div class="demo-warning-title">⚠️ AVVISO: Scheda Workout Fac-Simile (Non Sicura)</div>
             <div>Questa scheda contiene solo <strong>esercizi dimostrativi basic</strong> per mostrare le funzioni dell'app. Non è calibrata né sicura per le tue condizioni fisiche: carica la tua scheda personalizzata da <strong>Settings</strong>.</div>
@@ -2823,18 +2596,14 @@ Usa ESATTAMENTE questa struttura JSON:
         ` : '';
       }
 
-      const dayStripEl = document.getElementById('workoutDayStrip');
-      if (dayStripEl) {
-        dayStripEl.innerHTML = DAYS_ORDER.map((d, i) => `
-          <button type="button" class="day-pill ${d === appState.selectedWorkoutDay ? 'active-accent' : ''}" onclick="selectWorkoutDay('${d}')">${DAYS_SHORT[i]}</button>
-        `).join('');
-      }
+      document.getElementById('workoutDayStrip').innerHTML = DAYS_ORDER.map((d, i) => `
+        <button type="button" class="day-pill ${d === appState.selectedWorkoutDay ? 'active-accent' : ''}" onclick="selectWorkoutDay('${d}')">${DAYS_SHORT[i]}</button>
+      `).join('');
 
       const dayExercises = getWorkoutExercisesForDay(active, appState.selectedWorkoutDay);
       const estKcalOut = getEstimatedWorkoutDayKcal(active, appState.selectedWorkoutDay);
-      const today = getTodayDateString();
-      const wkKey = getWorkoutTodayLogKey(active.id, appState.selectedWorkoutDay);
-      const isLoggedToday = ((appState.loggedWorkoutsByDate[today] && Number(appState.loggedWorkoutsByDate[today][wkKey])) || 0) > 0;
+      const todayMap = (appState.loggedWorkoutsByDate && appState.loggedWorkoutsByDate[getTodayDateString()]) || {};
+      const isLoggedToday = (Number(todayMap[`${active.id}_${appState.selectedWorkoutDay}`]) || 0) > 0;
 
       let bodyHtml = `
         <div class="workout-active-banner">
@@ -2854,30 +2623,26 @@ Usa ESATTAMENTE questa struttura JSON:
         </div>
       `;
 
-      if (dayExercises.length) {
-        bodyHtml += dayExercises.map((ex, i) => `
-          <div class="exercise-card">
-            <div class="exercise-head">
-              <span>${i + 1}. ${ex.name}</span>
-              <span class="badge info">${ex.reps}</span>
+      bodyHtml += dayExercises.length
+        ? dayExercises.map((ex, i) => `
+            <div class="exercise-card">
+              <div class="exercise-head">
+                <span>${i + 1}. ${ex.name}</span>
+                <span class="badge info">${ex.reps}</span>
+              </div>
+              <div class="exercise-desc">${ex.desc}</div>
             </div>
-            <div class="exercise-desc">${ex.desc}</div>
-          </div>
-        `).join('');
-      } else {
-        bodyHtml += `
-          <div class="rest-day-box">
+          `).join('')
+        : `<div class="rest-day-box">
             <strong>🧘 Giorno di Riposo / Recupero Attivo (${appState.selectedWorkoutDay})</strong>
             <div style="margin-top:4px; font-size:12.5px;">Nessun esercizio programmato per questo giorno.</div>
-          </div>
-        `;
-      }
+          </div>`;
 
       document.getElementById('workoutDetailsContainer').innerHTML = bodyHtml;
     }
 
     /* ==========================================================================
-       10. STATISTICHE PESO & BILANCIO CALORICO
+       11. STATISTICHE PESO & BILANCIO CALORICO
     ========================================================================== */
     function logWeightEntry() {
       const val = parseFloat(document.getElementById('inputWeight').value);
@@ -2923,8 +2688,8 @@ Usa ESATTAMENTE questa struttura JSON:
     function deleteCalorieEntry(idx) {
       const removed = appState.calories[idx];
       if (removed && removed.date) {
-        if (appState.loggedMealsByDate[removed.date]) delete appState.loggedMealsByDate[removed.date];
-        if (appState.loggedWorkoutsByDate[removed.date]) delete appState.loggedWorkoutsByDate[removed.date];
+        delete appState.loggedMealsByDate[removed.date];
+        delete appState.loggedWorkoutsByDate[removed.date];
       }
       appState.calories.splice(idx, 1);
       saveState(true);
@@ -2951,22 +2716,14 @@ Usa ESATTAMENTE questa struttura JSON:
         : 0;
       document.getElementById('kpiAvgKcal').textContent = avg || '--';
 
-      const today = getTodayDateString();
-      const todayCal = appState.calories.find(c => c.date === today);
-      const todayBadge = document.getElementById('todayKcalBadge');
-      if (todayBadge) {
-        const inVal = todayCal ? (Number(todayCal.kcalIn) || 0) : 0;
-        const outVal = todayCal ? (Number(todayCal.kcalOut) || 0) : 0;
-        todayBadge.textContent = `Oggi: ${inVal} in • ${outVal} out`;
-      }
+      const todayCal = appState.calories.find(c => c.date === getTodayDateString());
+      document.getElementById('todayKcalBadge').textContent = `Oggi: ${todayCal ? (Number(todayCal.kcalIn) || 0) : 0} in • ${todayCal ? (Number(todayCal.kcalOut) || 0) : 0} out`;
 
       const primary = (appState.themeSettings && appState.themeSettings.primary) || '#10b981';
       const accent = (appState.themeSettings && appState.themeSettings.accent) || '#38bdf8';
 
-      // Grafico Peso
       const chartBox = document.getElementById('weightChartBox');
       const pts = appState.weights.slice(-10);
-
       if (pts.length >= 2) {
         const vals = pts.map(p => p.val).concat([appState.goalWeight]);
         const minV = Math.min(...vals) - 0.8;
@@ -2976,13 +2733,12 @@ Usa ESATTAMENTE questa struttura JSON:
           x: 18 + (i / (pts.length - 1)) * (W - 36),
           y: H - 18 - ((p.val - minV) / (maxV - minV || 1)) * (H - 36)
         }));
-        const linePoints = pointObjs.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
         const goalY = H - 18 - ((appState.goalWeight - minV) / (maxV - minV || 1)) * (H - 36);
 
         chartBox.innerHTML = `
           <svg viewBox="0 0 ${W} ${H}" style="width:100%; height:120px; display:block;">
             <line x1="12" y1="${goalY.toFixed(1)}" x2="${W - 12}" y2="${goalY.toFixed(1)}" stroke="${accent}" stroke-dasharray="4 4" stroke-width="1.5" />
-            <polyline fill="none" stroke="${primary}" stroke-width="3" stroke-linecap="round" points="${linePoints}" />
+            <polyline fill="none" stroke="${primary}" stroke-width="3" stroke-linecap="round" points="${pointObjs.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ')}" />
             ${pointObjs.map(p => `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="3.8" fill="${primary}" />`).join('')}
           </svg>
         `;
@@ -3000,7 +2756,6 @@ Usa ESATTAMENTE questa struttura JSON:
         </div>
       `).join('');
 
-      // Grafico Bilancio Calorico (Assunte vs Bruciate)
       const calChartBox = document.getElementById('calorieChartBox');
       const calPts = [...appState.calories].slice(0, 10).reverse();
       if (calPts.length >= 1) {
@@ -3020,28 +2775,20 @@ Usa ESATTAMENTE questa struttura JSON:
             <div style="font-size:12px; color:var(--muted); margin-bottom:6px;">${single.date}</div>
             <div style="margin-bottom:6px;">
               <div style="font-size:11.5px; margin-bottom:3px;">Assunte: <strong>${single.kcalIn} kcal</strong></div>
-              <div style="height:8px; background:var(--bg-soft); border-radius:999px; overflow:hidden;">
-                <div style="width:${inPct}%; height:100%; background:${primary};"></div>
-              </div>
+              <div style="height:8px; background:var(--bg-soft); border-radius:999px; overflow:hidden;"><div style="width:${inPct}%; height:100%; background:${primary};"></div></div>
             </div>
             <div>
               <div style="font-size:11.5px; margin-bottom:3px;">Bruciate: <strong>${single.kcalOut} kcal</strong></div>
-              <div style="height:8px; background:var(--bg-soft); border-radius:999px; overflow:hidden;">
-                <div style="width:${outPct}%; height:100%; background:${accent};"></div>
-              </div>
+              <div style="height:8px; background:var(--bg-soft); border-radius:999px; overflow:hidden;"><div style="width:${outPct}%; height:100%; background:${accent};"></div></div>
             </div>
           `;
         } else {
-          const inObjs = calPts.map((c, i) => ({
+          const toPts = (field) => calPts.map((c, i) => ({
             x: 18 + (i / (calPts.length - 1)) * (W - 36),
-            y: H - 18 - ((Number(c.kcalIn) || 0) / maxK) * (H - 36)
+            y: H - 18 - ((Number(c[field]) || 0) / maxK) * (H - 36)
           }));
-          const outObjs = calPts.map((c, i) => ({
-            x: 18 + (i / (calPts.length - 1)) * (W - 36),
-            y: H - 18 - ((Number(c.kcalOut) || 0) / maxK) * (H - 36)
-          }));
-          const inLine = inObjs.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
-          const outLine = outObjs.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+          const inObjs = toPts('kcalIn');
+          const outObjs = toPts('kcalOut');
 
           calChartBox.innerHTML = `
             <div class="chart-legend">
@@ -3049,8 +2796,8 @@ Usa ESATTAMENTE questa struttura JSON:
               <span><span class="legend-dot" style="background:${accent};"></span>Kcal Bruciate</span>
             </div>
             <svg viewBox="0 0 ${W} ${H}" style="width:100%; height:120px; display:block;">
-              <polyline fill="none" stroke="${accent}" stroke-dasharray="4 3" stroke-width="2.2" stroke-linecap="round" points="${outLine}" />
-              <polyline fill="none" stroke="${primary}" stroke-width="3" stroke-linecap="round" points="${inLine}" />
+              <polyline fill="none" stroke="${accent}" stroke-dasharray="4 3" stroke-width="2.2" stroke-linecap="round" points="${outObjs.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ')}" />
+              <polyline fill="none" stroke="${primary}" stroke-width="3" stroke-linecap="round" points="${inObjs.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ')}" />
               ${outObjs.map(p => `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="3" fill="${accent}" />`).join('')}
               ${inObjs.map(p => `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="3.8" fill="${primary}" />`).join('')}
             </svg>
@@ -3072,7 +2819,7 @@ Usa ESATTAMENTE questa struttura JSON:
     }
 
     /* ==========================================================================
-       11. CLOUD SYNC & SPAZIO CONDIVISO
+       12. CLOUD SYNC & SPAZIO CONDIVISO
     ========================================================================== */
     function updateAuthUI() {
       const dot = document.getElementById('syncDot');
@@ -3129,6 +2876,8 @@ Usa ESATTAMENTE questa struttura JSON:
           const remote = JSON.parse(snap.data().appState);
           if ((remote.updatedAt || 0) > (appState.updatedAt || 0)) {
             appState = Object.assign({}, appState, remote);
+            ensureCollectionState('diet');
+            ensureCollectionState('workout');
             normalizeActivePlanModes();
             applyThemeSettings();
             saveState(false);
@@ -3198,6 +2947,7 @@ Usa ESATTAMENTE questa struttura JSON:
           if (data.shopChecked) appState.shopChecked = JSON.parse(data.shopChecked);
           if (data.customShopItems) appState.customShopItems = JSON.parse(data.customShopItems);
           appState.updatedAt = data.updatedAt;
+          ensureCollectionState('diet');
           normalizeActivePlanModes();
           saveState(false);
           renderSettingsPlansUI();
