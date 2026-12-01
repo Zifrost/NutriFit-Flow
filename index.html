@@ -7,7 +7,7 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="description" content="NutriFit Flow — Piano Alimentare, Lista della Spesa intelligente, Allenamento HIIT e Sincronizzazione Cloud." />
+  <meta name="description" content="NutriFit Flow — Piano Alimentare, Lista della Spesa intelligente con stima prezzi, Allenamento HIIT e Sincronizzazione Cloud." />
   <title>NutriFit Flow</title>
 
   <link rel="manifest" href="./manifest.json" />
@@ -302,6 +302,14 @@
       color: var(--accent);
       border-color: var(--accent-border);
     }
+    .badge.cart-total {
+      background: var(--primary);
+      color: var(--primary-contrast);
+      border-color: var(--primary);
+      font-size: 12px;
+      font-weight: 900;
+      padding: 5px 11px;
+    }
 
     /* ================= BUTTONS & INPUTS ================= */
     .btn {
@@ -521,6 +529,19 @@
     .recipe-box.open { display: block; }
 
     /* ================= SHOPPING ================= */
+    .shop-budget-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 12px;
+      border-radius: 12px;
+      background: var(--bg-input);
+      border: 1px solid var(--primary-border);
+      margin-bottom: 10px;
+      font-size: 12.5px;
+      flex-wrap: wrap;
+    }
     .progress-track {
       width: 100%;
       height: 8px;
@@ -600,7 +621,7 @@
     }
     .shop-row:last-child { margin-bottom: 0; }
     .shop-row:active { transform: scale(0.99); }
-    .shop-row.checked { opacity: 0.72; background: var(--bg-checked); }
+    .shop-row.checked { opacity: 0.78; background: var(--bg-checked); }
     .shop-row.checked .shop-name { text-decoration: line-through; color: var(--muted); }
     .shop-left { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
     .shop-check {
@@ -621,7 +642,8 @@
     .shop-name { font-size: 13.5px; font-weight: 600; display: block; }
     .shop-sub-cat { font-size: 11px; color: var(--muted); display: block; margin-top: 1px; }
     .shop-qty-wrap { text-align: right; flex-shrink: 0; }
-    .shop-qty { font-size: 13px; font-weight: 800; color: var(--primary); display: block; }
+    .shop-qty { font-size: 12.5px; font-weight: 800; color: var(--primary); display: block; }
+    .shop-price { font-size: 11.5px; font-weight: 700; color: var(--accent); display: block; margin-top: 1px; }
 
     /* ================= WORKOUT & TIMER ================= */
     .timer-box {
@@ -973,9 +995,14 @@
         <div class="card-header">
           <h2 class="card-title">🛒 Spesa al Supermercato</h2>
           <div class="header-actions">
-            <span class="badge" id="shopProgressBadge">0/0 nel carrello</span>
-            <span class="badge info" id="shopActiveModeBadge">Veg + Onnivoro</span>
+            <span class="badge cart-total" id="shopCartTotalBadge">💶 Carrello: € 0,00</span>
+            <span class="badge" id="shopProgressBadge">0/0 pz</span>
           </div>
+        </div>
+
+        <div class="shop-budget-bar">
+          <span>Totale stimato lista: <strong id="shopFullEstimateText">€ 0,00</strong></span>
+          <span class="badge info" id="shopActiveModeBadge">Veg + Onnivoro</span>
         </div>
 
         <div class="progress-track">
@@ -996,8 +1023,9 @@
 
         <div class="day-filter-grid" id="shopDayGrid"></div>
 
-        <div style="display:flex; gap:8px; margin-top:8px;">
-          <input type="text" id="customShopItem" placeholder="Aggiungi extra (es. Caffè 250 g)..." onkeydown="if(event.key==='Enter') addCustomShopItem()" />
+        <div style="display:flex; gap:6px; margin-top:8px;">
+          <input type="text" id="customShopItem" placeholder="Aggiungi extra (es. Caffè 250 g)..." style="flex:1;" onkeydown="if(event.key==='Enter') addCustomShopItem()" />
+          <input type="number" step="0.10" min="0" id="customShopPrice" placeholder="€" style="width:76px; flex-shrink:0;" onkeydown="if(event.key==='Enter') addCustomShopItem()" />
           <button type="button" class="btn btn-primary" style="flex-shrink:0;" onclick="addCustomShopItem()">+</button>
         </div>
 
@@ -1234,7 +1262,7 @@
       </div>
 
       <p style="font-size:12.5px; color:var(--muted); margin-top:0;">
-        Usa Gemini, ChatGPT o Claude per generare una <strong>Dieta</strong> o una <strong>Scheda Workout settimanale</strong> (con stima kcal bruciate giornaliere) pronta da incollare in <em>📥 Importa JSON</em>.
+        Usa Gemini, ChatGPT o Claude per generare una <strong>Dieta</strong> (con stima prezzi medi al supermercato per ogni prodotto) o una <strong>Scheda Workout settimanale</strong> (con stima kcal bruciate giornaliere) pronta da incollare in <em>📥 Importa JSON</em>.
       </p>
 
       <!-- 1. Da 0 con AI -->
@@ -1281,7 +1309,7 @@
         <button type="button" class="btn btn-sm" onclick="closePasteJsonModal()">✕</button>
       </div>
       <p style="font-size:12.5px; color:var(--muted); margin-top:0;">
-        Incolla qui il codice JSON di una <strong>Dieta</strong> o di una <strong>Scheda Workout</strong>: riconoscimento automatico.
+        Incolla qui il codice JSON di una <strong>Dieta</strong> (con <code>"price"</code> stimato per gli ingredienti) o di una <strong>Scheda Workout</strong>: riconoscimento automatico.
       </p>
       <div style="margin-bottom:10px;">
         <textarea id="pasteJsonTextarea" class="code-input" rows="7" placeholder="Incolla qui il testo JSON..."></textarea>
@@ -1363,18 +1391,59 @@
     }
 
     /* ==========================================================================
-       2. COSTANTI, PROMPT AI & DATI FAC-SIMILE DEMO
+       2. COSTANTI, PREZZI MEDI INDICATIVI, PROMPT AI & DATI DEMO
     ========================================================================== */
     const DAYS_ORDER = ['Lunedì', 'Martedì', 'Mercoledì', 'Giovedì', 'Venerdì', 'Sabato', 'Domenica'];
     const DAYS_SHORT = ['Lun', 'Mar', 'Mer', 'Gio', 'Ven', 'Sab', 'Dom'];
     const TABS_ORDER = ['menu', 'shop', 'workout', 'stats', 'settings'];
-    const STORAGE_KEY = 'nutrifit_flow_state_v15';
+    const STORAGE_KEY = 'nutrifit_flow_state_v16';
+
+    // Prezzi medi indicativi nei supermercati italiani (EUR per kg, L o pz)
+    const AVG_ITALY_UNIT_PRICES = [
+      { keywords: ['pollo', 'petto di pollo'], unitPrice: 11.20, per: 'kg' },
+      { keywords: ['tacchino'], unitPrice: 11.80, per: 'kg' },
+      { keywords: ['merluzzo', 'nasello'], unitPrice: 14.90, per: 'kg' },
+      { keywords: ['salmone'], unitPrice: 21.50, per: 'kg' },
+      { keywords: ['tonno'], unitPrice: 13.50, per: 'kg' },
+      { keywords: ['manzo', 'vitello'], unitPrice: 16.50, per: 'kg' },
+      { keywords: ['uov'], unitPrice: 0.35, per: 'pz' },
+      { keywords: ['latte', 'bevanda vegetale'], unitPrice: 1.55, per: 'L' },
+      { keywords: ['yogurt', 'skyr'], unitPrice: 4.80, per: 'kg' },
+      { keywords: ['ricotta'], unitPrice: 5.90, per: 'kg' },
+      { keywords: ['mozzarella', 'fiocchi di latte'], unitPrice: 8.50, per: 'kg' },
+      { keywords: ['parmigiano', 'grana'], unitPrice: 16.90, per: 'kg' },
+      { keywords: ['tofu', 'tempeh'], unitPrice: 8.90, per: 'kg' },
+      { keywords: ['avena', 'fiocchi'], unitPrice: 3.40, per: 'kg' },
+      { keywords: ['riso'], unitPrice: 2.90, per: 'kg' },
+      { keywords: ['pasta'], unitPrice: 2.10, per: 'kg' },
+      { keywords: ['pane'], unitPrice: 4.20, per: 'kg' },
+      { keywords: ['gallette', 'fette biscottate'], unitPrice: 5.50, per: 'kg' },
+      { keywords: ['ceci'], unitPrice: 3.10, per: 'kg' },
+      { keywords: ['lenticchie', 'fagioli', 'cannellini', 'piselli', 'legumi'], unitPrice: 3.30, per: 'kg' },
+      { keywords: ['mela', 'mele'], unitPrice: 2.20, per: 'kg' },
+      { keywords: ['banana', 'banane'], unitPrice: 1.95, per: 'kg' },
+      { keywords: ['aranc', 'pera', 'pere', 'kiwi'], unitPrice: 2.50, per: 'kg' },
+      { keywords: ['insalata', 'lattuga', 'valeriana', 'rucola'], unitPrice: 6.50, per: 'kg' },
+      { keywords: ['zucchin', 'carot', 'pomodor', 'broccol', 'spinac', 'verdur'], unitPrice: 2.80, per: 'kg' },
+      { keywords: ['patat'], unitPrice: 1.75, per: 'kg' },
+      { keywords: ['olio'], unitPrice: 9.80, per: 'L' },
+      { keywords: ['mandorl', 'noci', 'nocciole', 'frutta secca'], unitPrice: 14.50, per: 'kg' }
+    ];
+
+    const CATEGORY_FALLBACK_UNIT_PRICE = {
+      'Verdura': 2.90,
+      'Frutta': 2.40,
+      'Proteine': 12.50,
+      'Frigo': 6.50,
+      'Forno': 3.20,
+      'Dispensa': 4.00
+    };
 
     const AI_PROMPT_FROM_SCRATCH = `Genera SOLO un codice JSON valido (senza testo prima o dopo) per l'app NutriFit Flow.
 [Scrivi qui la tua richiesta: es. Dieta settimanale 1700 kcal vegetariana e onnivora OPPURE scheda workout settimanale 4 giorni + 3 giorni riposo].
 
 Usa ESATTAMENTE questa struttura JSON:
-- Per una DIETA:
+- Per una DIETA (includi sempre "price" in euro con il costo medio stimato nei supermercati italiani per la quantità indicata di ciascun ingrediente):
 {
   "name": "🥗 Nome Piano",
   "veg": {
@@ -1385,7 +1454,7 @@ Usa ESATTAMENTE questa struttura JSON:
         "title": "Descrizione pasto",
         "recipe": "1. Passaggio preparazione...",
         "items": [
-          { "name": "Ingrediente", "qty": 200, "unit": "g", "cat": "Verdura|Frutta|Proteine|Frigo|Forno|Dispensa" }
+          { "name": "Ingrediente", "qty": 200, "unit": "g", "cat": "Verdura|Frutta|Proteine|Frigo|Forno|Dispensa", "price": 0.85 }
         ]
       }
     ]
@@ -1394,7 +1463,7 @@ Usa ESATTAMENTE questa struttura JSON:
 }
 (Compila per tutti i giorni: Lunedì, Martedì, Mercoledì, Giovedì, Venerdì, Sabato, Domenica).
 
-- Per un WORKOUT SETTIMANALE (includi sempre "kcal" con la stima delle calorie bruciate per ciascun giorno di allenamento, 0 nei giorni di riposo):
+- Per un WORKOUT SETTIMANALE (includi sempre "kcalByDay" con la stima delle calorie bruciate per ciascun giorno di allenamento, 0 nei giorni di riposo):
 {
   "name": "💪 Nome Scheda",
   "subtitle": "Obiettivo e tempi recupero",
@@ -1420,7 +1489,7 @@ Usa ESATTAMENTE questa struttura JSON:
 
     const AI_PROMPT_FROM_IMAGE = `Analizza questa immagine (foto/screenshot di una dieta o scheda allenamento) e convertila SOLO in un codice JSON valido per l'app NutriFit Flow (senza testo aggiuntivo).
 
-1. Se è una DIETA, restituisci:
+1. Se è una DIETA, stima anche il costo medio indicativo al supermercato in euro ("price") per la quantità di ogni ingrediente e restituisci:
 {
   "name": "🥗 Piano da Foto",
   "veg": {
@@ -1431,7 +1500,7 @@ Usa ESATTAMENTE questa struttura JSON:
         "title": "Pasto letto nell'immagine",
         "recipe": "1. Procedimento breve",
         "items": [
-          { "name": "Ingrediente", "qty": 100, "unit": "g|ml|pz", "cat": "Verdura|Frutta|Proteine|Frigo|Forno|Dispensa" }
+          { "name": "Ingrediente", "qty": 100, "unit": "g|ml|pz", "cat": "Verdura|Frutta|Proteine|Frigo|Forno|Dispensa", "price": 1.20 }
         ]
       }
     ]
@@ -1469,9 +1538,9 @@ Usa ESATTAMENTE questa struttura JSON:
           title: '200 ml di Latte + 40 g di Fiocchi d\'avena + 1 Mela (Esempio)',
           recipe: '1. Versa il latte e aggiungi i fiocchi d\'avena.\n2. Accompagna con 1 mela.',
           items: [
-            { name: 'Latte / bevanda vegetale', qty: 200, unit: 'ml', cat: 'Frigo' },
-            { name: 'Fiocchi d\'avena', qty: 40, unit: 'g', cat: 'Forno' },
-            { name: 'Mele', qty: 1, unit: 'pz', cat: 'Frutta' }
+            { name: 'Latte / bevanda vegetale', qty: 200, unit: 'ml', cat: 'Frigo', price: 0.31 },
+            { name: 'Fiocchi d\'avena', qty: 40, unit: 'g', cat: 'Forno', price: 0.14 },
+            { name: 'Mele', qty: 1, unit: 'pz', cat: 'Frutta', price: 0.40 }
           ]
         },
         {
@@ -1482,11 +1551,11 @@ Usa ESATTAMENTE questa struttura JSON:
             : '70 g di Riso + 120 g di Ceci + 150 g di Verdure miste (Esempio)',
           recipe: '1. Cuoci il riso e accompagna con la fonte proteica e le verdure.',
           items: [
-            { name: 'Riso basmati / integrale', qty: 70, unit: 'g', cat: 'Forno' },
+            { name: 'Riso basmati / integrale', qty: 70, unit: 'g', cat: 'Forno', price: 0.20 },
             isOmn
-              ? { name: 'Petto di pollo (fresco)', qty: 120, unit: 'g', cat: 'Proteine' }
-              : { name: 'Ceci (scolati)', qty: 120, unit: 'g', cat: 'Dispensa' },
-            { name: 'Verdure miste di stagione', qty: 150, unit: 'g', cat: 'Verdura' }
+              ? { name: 'Petto di pollo (fresco)', qty: 120, unit: 'g', cat: 'Proteine', price: 1.35 }
+              : { name: 'Ceci (scolati)', qty: 120, unit: 'g', cat: 'Dispensa', price: 0.37 },
+            { name: 'Verdure miste di stagione', qty: 150, unit: 'g', cat: 'Verdura', price: 0.42 }
           ]
         },
         {
@@ -1498,10 +1567,10 @@ Usa ESATTAMENTE questa struttura JSON:
           recipe: '1. Prepara una cena leggera di esempio con contorno.',
           items: [
             isOmn
-              ? { name: 'Filetto di merluzzo', qty: 120, unit: 'g', cat: 'Proteine' }
-              : { name: 'Ricotta fresca', qty: 100, unit: 'g', cat: 'Frigo' },
-            { name: 'Pane integrale', qty: 50, unit: 'g', cat: 'Forno' },
-            { name: 'Insalata verde', qty: 150, unit: 'g', cat: 'Verdura' }
+              ? { name: 'Filetto di merluzzo', qty: 120, unit: 'g', cat: 'Proteine', price: 1.79 }
+              : { name: 'Ricotta fresca', qty: 100, unit: 'g', cat: 'Frigo', price: 0.59 },
+            { name: 'Pane integrale', qty: 50, unit: 'g', cat: 'Forno', price: 0.21 },
+            { name: 'Insalata verde', qty: 150, unit: 'g', cat: 'Verdura', price: 0.98 }
           ]
         }
       ];
@@ -1522,9 +1591,9 @@ Usa ESATTAMENTE questa struttura JSON:
         kcal: 440,
         recipe: '1. Piatto dimostrativo per testare la funzione di sostituzione.',
         items: [
-          { name: 'Pasta integrale', qty: 70, unit: 'g', cat: 'Forno' },
-          { name: 'Legumi misti', qty: 100, unit: 'g', cat: 'Dispensa' },
-          { name: 'Verdure miste di stagione', qty: 150, unit: 'g', cat: 'Verdura' }
+          { name: 'Pasta integrale', qty: 70, unit: 'g', cat: 'Forno', price: 0.15 },
+          { name: 'Legumi misti', qty: 100, unit: 'g', cat: 'Dispensa', price: 0.33 },
+          { name: 'Verdure miste di stagione', qty: 150, unit: 'g', cat: 'Verdura', price: 0.42 }
         ]
       }
     ];
@@ -1604,9 +1673,14 @@ Usa ESATTAMENTE questa struttura JSON:
       return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
     }
 
+    function formatEuro(val) {
+      const n = Number(val) || 0;
+      return '€ ' + n.toFixed(2).replace('.', ',');
+    }
+
     function safeLoadState() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('nutrifit_flow_state_v14');
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('nutrifit_flow_state_v15');
         if (raw) {
           const parsed = JSON.parse(raw);
           if (parsed && typeof parsed === 'object') {
@@ -2273,7 +2347,7 @@ Usa ESATTAMENTE questa struttura JSON:
     }
 
     /* ==========================================================================
-       8. LISTA DELLA SPESA CON SEZIONE SEPARATA "NEL CARRELLO"
+       8. LISTA DELLA SPESA, PREZZI MEDI & TOTALE PROGRESSIVO NEL CARRELLO
     ========================================================================== */
     function setShopPlanScope(scope) {
       const avail = getAvailablePlanModes();
@@ -2295,10 +2369,29 @@ Usa ESATTAMENTE questa struttura JSON:
 
     function addCustomShopItem() {
       const inp = document.getElementById('customShopItem');
-      const val = (inp.value || '').trim();
+      const priceInp = document.getElementById('customShopPrice');
+      let val = (inp.value || '').trim();
       if (!val) return;
-      appState.customShopItems.push({ id: 'cust_' + Date.now(), name: val });
+
+      let price = parseFloat(priceInp.value);
+      if (isNaN(price) || price < 0) {
+        // Permette anche sintassi rapida tipo "Caffè 250g 3.50"
+        const trailingPrice = val.match(/\s+€?\s*(\d+[.,]\d{1,2})\s*$/);
+        if (trailingPrice) {
+          price = parseFloat(trailingPrice[1].replace(',', '.'));
+          val = val.replace(trailingPrice[0], '').trim();
+        } else {
+          price = estimateItemCost({ name: val, qty: 1, unit: 'pz', cat: 'Dispensa' }).totalCost;
+        }
+      }
+
+      appState.customShopItems.push({
+        id: 'cust_' + Date.now(),
+        name: val,
+        price: Number(price.toFixed(2))
+      });
       inp.value = '';
+      priceInp.value = '';
       saveState(true);
       renderShoppingView();
     }
@@ -2322,6 +2415,44 @@ Usa ESATTAMENTE questa struttura JSON:
       const raw = item.cat || 'Dispensa';
       if (raw === 'Ortofrutta') return (n.includes('banan') || n.includes('mel') || n.includes('per') || n.includes('kiwi') || n.includes('aranc')) ? 'Frutta' : 'Verdura';
       return ['Verdura', 'Frutta', 'Proteine', 'Frigo', 'Forno', 'Dispensa'].includes(raw) ? raw : 'Dispensa';
+    }
+
+    function estimateItemCost(item) {
+      const qty = Number(item.qty) || 0;
+      const unit = (item.unit || 'g').toLowerCase();
+      const aisle = mapToSupermarketAisle(item);
+
+      // Se l'item ha già un prezzo sommato dal JSON, usalo direttamente
+      if (item.hasExplicitPrice && Number(item.explicitPriceTotal) > 0) {
+        const tot = Number(item.explicitPriceTotal);
+        let refLabel = '';
+        if ((unit === 'g' || unit === 'ml') && qty > 0) {
+          const perKgOrL = tot / (qty / 1000);
+          refLabel = `${formatEuro(perKgOrL)}/${unit === 'ml' ? 'L' : 'kg'}`;
+        }
+        return { totalCost: tot, refLabel };
+      }
+
+      const lower = (item.name || '').toLowerCase();
+      const matched = AVG_ITALY_UNIT_PRICES.find(entry => entry.keywords.some(k => lower.includes(k)));
+      const baseRate = matched ? matched.unitPrice : (CATEGORY_FALLBACK_UNIT_PRICE[aisle] || 4.00);
+
+      let totalCost = 0;
+      let refLabel = '';
+      if (unit === 'g' || unit === 'ml') {
+        totalCost = (qty / 1000) * baseRate;
+        refLabel = `${formatEuro(baseRate)}/${unit === 'ml' ? 'L' : 'kg'}`;
+      } else if (unit === 'kg' || unit === 'l') {
+        totalCost = qty * baseRate;
+        refLabel = `${formatEuro(baseRate)}/${unit === 'l' ? 'L' : 'kg'}`;
+      } else {
+        // Pezzi / confezioni (es. 1 mela ~ 180g, 1 uovo ~ 0.35€)
+        const perPiecePrice = (matched && matched.per === 'pz') ? baseRate : (baseRate * 0.20);
+        totalCost = Math.max(1, qty) * perPiecePrice;
+        refLabel = `${formatEuro(perPiecePrice)}/pz`;
+      }
+
+      return { totalCost: Number(totalCost.toFixed(2)), refLabel };
     }
 
     function formatSupermarketPurchase(item) {
@@ -2359,8 +2490,21 @@ Usa ESATTAMENTE questa struttura JSON:
         modes.forEach(m => {
           ((plan[m] && plan[m][day]) || []).forEach(meal => {
             (meal.items || []).forEach(it => {
-              if (!aggregated[it.name]) aggregated[it.name] = { name: it.name, qty: 0, unit: it.unit, cat: mapToSupermarketAisle(it) };
+              if (!aggregated[it.name]) {
+                aggregated[it.name] = {
+                  name: it.name,
+                  qty: 0,
+                  unit: it.unit,
+                  cat: mapToSupermarketAisle(it),
+                  hasExplicitPrice: false,
+                  explicitPriceTotal: 0
+                };
+              }
               aggregated[it.name].qty += Number(it.qty) || 0;
+              if (it.price != null && !isNaN(Number(it.price)) && Number(it.price) > 0) {
+                aggregated[it.name].hasExplicitPrice = true;
+                aggregated[it.name].explicitPriceTotal += Number(it.price);
+              }
             });
           });
         });
@@ -2369,23 +2513,48 @@ Usa ESATTAMENTE questa struttura JSON:
       const allItems = Object.values(aggregated);
       const totalCount = allItems.length + appState.customShopItems.length;
       const inCartEntries = [];
+      let cartTotalEuro = 0;
+      let fullListTotalEuro = 0;
 
       allItems.forEach(it => {
         const key = 'item_' + appState.selectedDietPlanId + '_' + appState.shopPlanScope + '_' + it.name;
+        const { mainQty } = formatSupermarketPurchase(it);
+        const { totalCost, refLabel } = estimateItemCost(it);
+        it._computedCost = totalCost;
+        it._refLabel = refLabel;
+        fullListTotalEuro += totalCost;
+
         if (appState.shopChecked[key]) {
-          const { mainQty } = formatSupermarketPurchase(it);
-          inCartEntries.push({ key, name: it.name, qtyLabel: mainQty, subLabel: it.cat });
+          cartTotalEuro += totalCost;
+          inCartEntries.push({
+            key,
+            name: it.name,
+            qtyLabel: mainQty,
+            priceLabel: `~${formatEuro(totalCost)}`,
+            subLabel: `${it.cat}${refLabel ? ' • ' + refLabel : ''}`
+          });
         }
       });
 
       appState.customShopItems.forEach(c => {
+        const cPrice = Number(c.price) || 0;
+        fullListTotalEuro += cPrice;
         if (appState.shopChecked[c.id]) {
-          inCartEntries.push({ key: c.id, name: c.name, qtyLabel: 'Extra', subLabel: 'Aggiunto a mano' });
+          cartTotalEuro += cPrice;
+          inCartEntries.push({
+            key: c.id,
+            name: c.name,
+            qtyLabel: 'Extra',
+            priceLabel: cPrice > 0 ? formatEuro(cPrice) : '—',
+            subLabel: 'Aggiunto a mano'
+          });
         }
       });
 
       const checkedCount = inCartEntries.length;
-      document.getElementById('shopProgressBadge').textContent = `${checkedCount}/${totalCount} nel carrello`;
+      document.getElementById('shopCartTotalBadge').textContent = `💶 Carrello: ${formatEuro(cartTotalEuro)}`;
+      document.getElementById('shopProgressBadge').textContent = `${checkedCount}/${totalCount} pz`;
+      document.getElementById('shopFullEstimateText').textContent = `~${formatEuro(fullListTotalEuro)}`;
       document.getElementById('shopProgressFill').style.width = (totalCount > 0 ? Math.round((checkedCount / totalCount) * 100) : 0) + '%';
 
       const container = document.getElementById('shoppingListContainer');
@@ -2406,7 +2575,6 @@ Usa ESATTAMENTE questa struttura JSON:
 
       let html = '';
       cats.forEach(cat => {
-        // Mostra nella corsia solo i pezzi NON ancora spuntati
         const list = allItems
           .filter(x => x.cat === cat && !appState.shopChecked['item_' + appState.selectedDietPlanId + '_' + appState.shopPlanScope + '_' + x.name])
           .sort((a, b) => a.name.localeCompare(b.name, 'it'));
@@ -2421,9 +2589,15 @@ Usa ESATTAMENTE questa struttura JSON:
               <div class="shop-row" onclick="toggleShopCheck('${key.replace(/'/g, "\\'")}')">
                 <div class="shop-left">
                   <span class="shop-check"></span>
-                  <div class="shop-name-wrap"><span class="shop-name">${item.name}</span></div>
+                  <div class="shop-name-wrap">
+                    <span class="shop-name">${item.name}</span>
+                    ${item._refLabel ? `<span class="shop-sub-cat">Media: ${item._refLabel}</span>` : ''}
+                  </div>
                 </div>
-                <div class="shop-qty-wrap"><span class="shop-qty">${mainQty}</span></div>
+                <div class="shop-qty-wrap">
+                  <span class="shop-qty">${mainQty}</span>
+                  <span class="shop-price">~${formatEuro(item._computedCost)}</span>
+                </div>
               </div>
             `;
           }).join('')}
@@ -2434,32 +2608,43 @@ Usa ESATTAMENTE questa struttura JSON:
       if (uncheckedCustom.length) {
         html += `<div class="shop-cat">
           <div class="shop-cat-title"><span>📝 Extra da Prendere</span><span>${uncheckedCustom.length}</span></div>
-          ${uncheckedCustom.map(c => `
-            <div class="shop-row" onclick="toggleShopCheck('${c.id}')">
-              <div class="shop-left">
-                <span class="shop-check"></span>
-                <div class="shop-name-wrap"><span class="shop-name">${c.name}</span></div>
+          ${uncheckedCustom.map(c => {
+            const cPrice = Number(c.price) || 0;
+            return `
+              <div class="shop-row" onclick="toggleShopCheck('${c.id}')">
+                <div class="shop-left">
+                  <span class="shop-check"></span>
+                  <div class="shop-name-wrap"><span class="shop-name">${c.name}</span></div>
+                </div>
+                <div class="shop-qty-wrap">
+                  <span class="shop-qty">Extra</span>
+                  ${cPrice > 0 ? `<span class="shop-price">${formatEuro(cPrice)}</span>` : ''}
+                </div>
               </div>
-              <span class="shop-qty">Extra</span>
-            </div>
-          `).join('')}
+            `;
+          }).join('')}
         </div>`;
       }
 
-      // Categoria separata "Nel Carrello" per i pezzi spuntati
       if (inCartEntries.length) {
         html += `<div class="shop-cat in-cart-cat">
-          <div class="shop-cat-title"><span>🛒 Nel Carrello</span><span>${inCartEntries.length}</span></div>
+          <div class="shop-cat-title">
+            <span>🛒 Nel Carrello (${inCartEntries.length})</span>
+            <span>Totale: ${formatEuro(cartTotalEuro)}</span>
+          </div>
           ${inCartEntries.map(entry => `
             <div class="shop-row checked" onclick="toggleShopCheck('${entry.key.replace(/'/g, "\\'")}')">
               <div class="shop-left">
                 <span class="shop-check">✓</span>
                 <div class="shop-name-wrap">
                   <span class="shop-name">${entry.name}</span>
-                  <span class="shop-sub-cat">${entry.subLabel} • tocca per rimettere in lista</span>
+                  <span class="shop-sub-cat">${entry.subLabel}</span>
                 </div>
               </div>
-              <div class="shop-qty-wrap"><span class="shop-qty">${entry.qtyLabel}</span></div>
+              <div class="shop-qty-wrap">
+                <span class="shop-qty">${entry.qtyLabel}</span>
+                <span class="shop-price">${entry.priceLabel}</span>
+              </div>
             </div>
           `).join('')}
         </div>`;
