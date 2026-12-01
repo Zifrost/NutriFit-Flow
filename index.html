@@ -7,7 +7,7 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="description" content="NutriFit Flow — Piano Alimentare, Lista della Spesa intelligente con prezzi medi GDO e Banco Frigo organizzato, Allenamento HIIT e Sincronizzazione Cloud." />
+  <meta name="description" content="NutriFit Flow — Meal Plan, Smart Grocery List, HIIT Workout & Cloud Sync." />
   <title>NutriFit Flow</title>
 
   <link rel="manifest" href="./manifest.json" />
@@ -657,6 +657,15 @@
       word-break: break-word;
     }
 
+    .app-credits {
+      text-align: center;
+      font-size: 11px;
+      color: var(--muted);
+      opacity: 0.72;
+      padding: 6px 0 10px;
+      letter-spacing: 0.3px;
+    }
+
     /* ================= BOTTOM NAV ================= */
     .bottom-nav {
       position: fixed;
@@ -788,12 +797,12 @@
       <div class="brand-logo">NF</div>
       <div class="brand-text">
         <div class="brand-title">NutriFit Flow</div>
-        <div class="brand-sub" id="headerSubtitle">Piano Fac-Simile Demo</div>
+        <div class="brand-sub" id="headerSubtitle"></div>
       </div>
     </div>
     <button type="button" class="sync-pill" onclick="switchTab('settings')">
       <span class="sync-dot" id="syncDot"></span>
-      <span id="syncLabel">Locale</span>
+      <span id="syncLabel"></span>
     </button>
   </header>
 
@@ -806,14 +815,14 @@
     <section id="view-menu" class="view active">
       <div class="card">
         <div class="card-header">
-          <h2 class="card-title" id="menuCardTitle">📋 Piano Alimentare Fac-Simile</h2>
+          <h2 class="card-title" id="menuCardTitle"></h2>
         </div>
 
         <div id="menuDemoWarningBox"></div>
 
         <div class="segmented" id="menuModeSwitch">
-          <button type="button" class="seg-btn active" id="btnModeVeg" onclick="setDietMode('veg')">🌿 Piano Vegetariano</button>
-          <button type="button" class="seg-btn" id="btnModeOmn" onclick="setDietMode('omn')">🥩 Piano Onnivoro</button>
+          <button type="button" class="seg-btn active" id="btnModeVeg" onclick="setDietMode('veg')"></button>
+          <button type="button" class="seg-btn" id="btnModeOmn" onclick="setDietMode('omn')"></button>
         </div>
 
         <div class="day-strip" id="menuDayStrip"></div>
@@ -825,16 +834,16 @@
     <section id="view-shop" class="view">
       <div class="card">
         <div class="card-header">
-          <h2 class="card-title">🛒 Spesa al Supermercato (GDO)</h2>
+          <h2 class="card-title" id="shopCardTitle"></h2>
           <div class="header-actions">
-            <span class="badge cart-total" id="shopCartTotalBadge">💶 Carrello: € 0,00</span>
-            <span class="badge" id="shopProgressBadge">0/0 pz</span>
+            <span class="badge cart-total" id="shopCartTotalBadge"></span>
+            <span class="badge" id="shopProgressBadge"></span>
           </div>
         </div>
 
         <div class="shop-budget-bar">
-          <span>Totale stimato GDO: <strong id="shopFullEstimateText">€ 0,00</strong></span>
-          <span class="badge info" id="shopActiveModeBadge">Veg + Onnivoro</span>
+          <span id="shopFullEstimateLabel"></span>
+          <span class="badge info" id="shopActiveModeBadge"></span>
         </div>
 
         <div class="progress-track">
@@ -842,21 +851,21 @@
         </div>
 
         <div class="segmented triple" id="shopModeSwitch">
-          <button type="button" class="seg-btn" id="btnShopModeVeg" onclick="setShopPlanScope('veg')">🌿 Vegetariano</button>
-          <button type="button" class="seg-btn" id="btnShopModeOmn" onclick="setShopPlanScope('omn')">🥩 Onnivoro</button>
-          <button type="button" class="seg-btn active-accent" id="btnShopModeBoth" onclick="setShopPlanScope('both')">🔄 Entrambi</button>
+          <button type="button" class="seg-btn" id="btnShopModeVeg" onclick="setShopPlanScope('veg')"></button>
+          <button type="button" class="seg-btn" id="btnShopModeOmn" onclick="setShopPlanScope('omn')"></button>
+          <button type="button" class="seg-btn active-accent" id="btnShopModeBoth" onclick="setShopPlanScope('both')"></button>
         </div>
 
         <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px;">
-          <button type="button" class="btn btn-sm btn-primary" onclick="selectAllShopDays(true)">7 Giorni</button>
-          <button type="button" class="btn btn-sm" onclick="selectAllShopDays(false)">Azzera giorni</button>
-          <button type="button" class="btn btn-sm btn-danger" onclick="clearCheckedShopping()">Svuota carrello</button>
+          <button type="button" class="btn btn-sm btn-primary" id="btnShopAllDays" onclick="selectAllShopDays(true)"></button>
+          <button type="button" class="btn btn-sm" id="btnShopNoDays" onclick="selectAllShopDays(false)"></button>
+          <button type="button" class="btn btn-sm btn-danger" id="btnShopClearCart" onclick="clearCheckedShopping()"></button>
         </div>
 
         <div class="day-filter-grid" id="shopDayGrid"></div>
 
         <div style="display:flex; gap:6px; margin-top:8px;">
-          <input type="text" id="customShopItem" placeholder="Aggiungi extra (es. Caffè 250 g)..." style="flex:1;" onkeydown="if(event.key==='Enter') addCustomShopItem()" />
+          <input type="text" id="customShopItem" style="flex:1;" onkeydown="if(event.key==='Enter') addCustomShopItem()" />
           <input type="number" step="0.10" min="0" id="customShopPrice" placeholder="€" style="width:76px; flex-shrink:0;" onkeydown="if(event.key==='Enter') addCustomShopItem()" />
           <button type="button" class="btn btn-primary" style="flex-shrink:0;" onclick="addCustomShopItem()">+</button>
         </div>
@@ -869,18 +878,18 @@
     <section id="view-workout" class="view">
       <div class="card">
         <div class="card-header">
-          <h2 class="card-title">💪 Allenamento &amp; HIIT</h2>
+          <h2 class="card-title" id="workoutCardTitle"></h2>
         </div>
 
         <div id="workoutDemoWarningBox"></div>
 
         <div class="timer-box">
           <div>
-            <div style="font-size:11px; font-weight:800; text-transform:uppercase; color:var(--muted);">Timer Serie / HIIT</div>
+            <div style="font-size:11px; font-weight:800; text-transform:uppercase; color:var(--muted);" id="timerLabel"></div>
             <div class="timer-display" id="workoutTimerDisplay">00:20</div>
           </div>
           <div class="timer-controls">
-            <button type="button" class="btn btn-sm btn-accent" id="btnTimerToggle" onclick="toggleWorkoutTimer()">▶ Avvia</button>
+            <button type="button" class="btn btn-sm btn-accent" id="btnTimerToggle" onclick="toggleWorkoutTimer()"></button>
             <button type="button" class="btn btn-sm" onclick="setWorkoutTimerPreset(20)">20s</button>
             <button type="button" class="btn btn-sm" onclick="setWorkoutTimerPreset(40)">40s</button>
             <button type="button" class="btn btn-sm" onclick="setWorkoutTimerPreset(60)">60s</button>
@@ -896,32 +905,32 @@
     <section id="view-stats" class="view">
       <div class="card">
         <div class="card-header">
-          <h2 class="card-title">⚖️ Peso Corporeo &amp; Obiettivo</h2>
+          <h2 class="card-title" id="weightCardTitle"></h2>
           <span class="badge" id="weightDeltaBadge">—</span>
         </div>
 
         <div class="kpi-grid">
           <div class="kpi-box">
             <div class="kpi-val" id="kpiCurrentWeight">--</div>
-            <div class="kpi-lbl">Attuale (kg)</div>
+            <div class="kpi-lbl" id="kpiCurrentWeightLbl"></div>
           </div>
           <div class="kpi-box">
             <div class="kpi-val" id="kpiGoalWeight">70.0</div>
-            <div class="kpi-lbl">Obiettivo (kg)</div>
+            <div class="kpi-lbl" id="kpiGoalWeightLbl"></div>
           </div>
           <div class="kpi-box">
             <div class="kpi-val" id="kpiAvgKcal">--</div>
-            <div class="kpi-lbl">Media Kcal/gg</div>
+            <div class="kpi-lbl" id="kpiAvgKcalLbl"></div>
           </div>
         </div>
 
         <div class="form-row">
-          <input type="number" step="0.1" id="inputWeight" placeholder="Nuovo peso (es. 72.4)" />
-          <input type="number" step="0.1" id="inputGoalWeight" placeholder="Obiettivo (es. 70.0)" />
+          <input type="number" step="0.1" id="inputWeight" />
+          <input type="number" step="0.1" id="inputGoalWeight" />
         </div>
         <div style="display:flex; gap:8px; margin-bottom:12px;">
-          <button type="button" class="btn btn-primary" style="flex:1;" onclick="logWeightEntry()">Salva Pesata</button>
-          <button type="button" class="btn" onclick="saveGoalWeight()">Obiettivo</button>
+          <button type="button" class="btn btn-primary" style="flex:1;" id="btnSaveWeight" onclick="logWeightEntry()"></button>
+          <button type="button" class="btn" id="btnSaveGoal" onclick="saveGoalWeight()"></button>
         </div>
 
         <div id="weightChartBox" style="background:var(--bg-input); border:1px solid var(--border); border-radius:12px; padding:12px;"></div>
@@ -930,14 +939,14 @@
 
       <div class="card">
         <div class="card-header">
-          <h2 class="card-title">🔥 Diario Bilancio Calorico</h2>
-          <span class="badge info" id="todayKcalBadge">Oggi: 0 in • 0 out</span>
+          <h2 class="card-title" id="calorieCardTitle"></h2>
+          <span class="badge info" id="todayKcalBadge"></span>
         </div>
         <div class="form-row">
-          <input type="number" id="inputKcalIn" placeholder="Kcal assunte (es. 1750)" />
-          <input type="number" id="inputKcalOut" placeholder="Kcal bruciate (es. 320)" />
+          <input type="number" id="inputKcalIn" />
+          <input type="number" id="inputKcalOut" />
         </div>
-        <button type="button" class="btn btn-accent" style="width:100%; margin-bottom:12px;" onclick="logCalorieEntry()">Registra Giornata</button>
+        <button type="button" class="btn btn-accent" style="width:100%; margin-bottom:12px;" id="btnLogCalorie" onclick="logCalorieEntry()"></button>
 
         <div id="calorieChartBox" style="background:var(--bg-input); border:1px solid var(--border); border-radius:12px; padding:12px; margin-bottom:10px;"></div>
         <div id="calorieHistoryList"></div>
@@ -949,34 +958,34 @@
       <!-- Piani Alimentari & Schede Workout -->
       <div class="card">
         <div class="card-header">
-          <h2 class="card-title">📚 Piani &amp; Schede Workout</h2>
+          <h2 class="card-title" id="settingsPlansTitle"></h2>
           <div class="header-actions">
-            <button type="button" class="btn btn-sm btn-accent" onclick="openAiJsonGuideModal()">🤖 Guida JSON AI</button>
-            <button type="button" class="btn btn-sm btn-primary" onclick="openPasteJsonModal()">📥 Importa JSON</button>
+            <button type="button" class="btn btn-sm btn-accent" id="btnAiGuide" onclick="openAiJsonGuideModal()"></button>
+            <button type="button" class="btn btn-sm btn-primary" id="btnImportJson" onclick="openPasteJsonModal()"></button>
           </div>
         </div>
 
         <!-- Selettore Piano Alimentare -->
         <div class="plan-box">
           <div class="plan-box-header">
-            <span class="plan-box-title">🥗 Piano Alimentare Attivo</span>
-            <span class="badge" id="settingsDietCountBadge">1 piano</span>
+            <span class="plan-box-title" id="settingsDietBoxTitle"></span>
+            <span class="badge" id="settingsDietCountBadge"></span>
           </div>
           <div class="plan-selector-bar">
             <select id="settingsDietPlanSelect" onchange="selectPlanEntity('diet', this.value)"></select>
-            <button type="button" class="btn btn-danger btn-trash" onclick="requestDeletePlanEntity('diet')" title="Elimina piano alimentare selezionato">🗑️</button>
+            <button type="button" class="btn btn-danger btn-trash" id="btnDeleteDiet" onclick="requestDeletePlanEntity('diet')">🗑️</button>
           </div>
         </div>
 
         <!-- Selettore Scheda Workout -->
         <div class="plan-box">
           <div class="plan-box-header">
-            <span class="plan-box-title">💪 Scheda Workout Attiva</span>
-            <span class="badge info" id="settingsWorkoutCountBadge">1 scheda</span>
+            <span class="plan-box-title" id="settingsWorkoutBoxTitle"></span>
+            <span class="badge info" id="settingsWorkoutCountBadge"></span>
           </div>
           <div class="plan-selector-bar">
             <select id="settingsWorkoutSelect" onchange="selectPlanEntity('workout', this.value)"></select>
-            <button type="button" class="btn btn-danger btn-trash" onclick="requestDeletePlanEntity('workout')" title="Elimina scheda workout selezionata">🗑️</button>
+            <button type="button" class="btn btn-danger btn-trash" id="btnDeleteWorkout" onclick="requestDeletePlanEntity('workout')">🗑️</button>
           </div>
         </div>
       </div>
@@ -984,14 +993,14 @@
       <!-- Tema & Colori -->
       <div class="card">
         <div class="card-header">
-          <h2 class="card-title">🎨 Aspetto &amp; Colori Tema</h2>
-          <span class="badge" id="activeThemeBadge">Smeraldo &amp; Cielo</span>
+          <h2 class="card-title" id="settingsThemeTitle"></h2>
+          <span class="badge" id="activeThemeBadge"></span>
         </div>
 
         <div class="segmented triple">
-          <button type="button" class="seg-btn active" id="btnColorDark" onclick="setColorMode('dark')">🌙 Dark</button>
-          <button type="button" class="seg-btn" id="btnColorLight" onclick="setColorMode('light')">☀️ Light</button>
-          <button type="button" class="seg-btn" id="btnColorAuto" onclick="setColorMode('auto')">📱 Auto</button>
+          <button type="button" class="seg-btn active" id="btnColorDark" onclick="setColorMode('dark')"></button>
+          <button type="button" class="seg-btn" id="btnColorLight" onclick="setColorMode('light')"></button>
+          <button type="button" class="seg-btn" id="btnColorAuto" onclick="setColorMode('auto')"></button>
         </div>
 
         <div class="theme-presets-grid" id="themePresetsGrid"></div>
@@ -999,7 +1008,7 @@
         <div class="color-picker-grid">
           <label class="color-picker-box" for="pickerPrimaryColor">
             <div>
-              <div class="color-picker-label">Primario</div>
+              <div class="color-picker-label" id="lblPrimaryColor"></div>
               <div class="color-picker-hex" id="hexPrimaryLabel">#10B981</div>
             </div>
             <input type="color" id="pickerPrimaryColor" value="#10b981" oninput="updateCustomThemeColor('primary', this.value)" />
@@ -1007,41 +1016,37 @@
 
           <label class="color-picker-box" for="pickerAccentColor">
             <div>
-              <div class="color-picker-label">Accento</div>
+              <div class="color-picker-label" id="lblAccentColor"></div>
               <div class="color-picker-hex" id="hexAccentLabel">#38BDF8</div>
             </div>
             <input type="color" id="pickerAccentColor" value="#38bdf8" oninput="updateCustomThemeColor('accent', this.value)" />
           </label>
         </div>
 
-        <button type="button" class="btn btn-sm" onclick="resetThemeDefaults()">↩️ Ripristina Colori Originali</button>
+        <button type="button" class="btn btn-sm" id="btnResetTheme" onclick="resetThemeDefaults()"></button>
       </div>
 
       <!-- Cloud Sync -->
       <div class="card">
         <div class="card-header">
-          <h2 class="card-title">☁️ Account Google &amp; Cloud Sync</h2>
+          <h2 class="card-title" id="settingsCloudTitle"></h2>
           <span class="badge info">nutrifit-flow</span>
         </div>
 
         <div id="authSignedOutBox">
-          <p style="margin:0 0 12px; font-size:13px; color:var(--muted);">
-            Accedi con Google per sincronizzare dieta, spesa, workout e pesate tra telefono e PC.
-          </p>
-          <button type="button" class="btn btn-primary" style="width:100%;" onclick="signInWithGoogle()">
-            🔐 Accedi con Google
-          </button>
+          <p style="margin:0 0 12px; font-size:13px; color:var(--muted);" id="authSignedOutDesc"></p>
+          <button type="button" class="btn btn-primary" style="width:100%;" id="btnGoogleSignIn" onclick="signInWithGoogle()"></button>
         </div>
 
         <div id="authSignedInBox" style="display:none;">
           <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
             <div>
-              <div style="font-weight:800; font-size:14px;" id="userDisplayName">Utente Google</div>
+              <div style="font-weight:800; font-size:14px;" id="userDisplayName">Google User</div>
               <div style="font-size:12px; color:var(--muted);" id="userEmailLabel">—</div>
             </div>
             <div style="display:flex; gap:6px;">
-              <button type="button" class="btn btn-sm btn-primary" onclick="pushUserCloudState()">⬆️ Salva ora</button>
-              <button type="button" class="btn btn-sm btn-danger" onclick="signOutGoogle()">Esci</button>
+              <button type="button" class="btn btn-sm btn-primary" id="btnCloudPushNow" onclick="pushUserCloudState()"></button>
+              <button type="button" class="btn btn-sm btn-danger" id="btnGoogleSignOut" onclick="signOutGoogle()"></button>
             </div>
           </div>
         </div>
@@ -1050,36 +1055,35 @@
       <!-- Spazio Condiviso -->
       <div class="card">
         <div class="card-header">
-          <h2 class="card-title">🤝 Spazio Condiviso</h2>
-          <span class="badge" id="sharedBadge">Non collegato</span>
+          <h2 class="card-title" id="settingsSharedTitle"></h2>
+          <span class="badge" id="sharedBadge"></span>
         </div>
 
-        <p style="margin:0 0 12px; font-size:13px; color:var(--muted);">
-          Condividi lista della spesa e dieta in tempo reale tramite codice invito <strong>NF-XXXXXX</strong>.
-        </p>
+        <p style="margin:0 0 12px; font-size:13px; color:var(--muted);" id="sharedSpaceDesc"></p>
 
         <div id="sharedInactiveBox">
-          <button type="button" class="btn btn-primary" style="width:100%; margin-bottom:10px;" onclick="createNewSharedSpace()">
-            ➕ Genera Nuovo Codice Invito
-          </button>
+          <button type="button" class="btn btn-primary" style="width:100%; margin-bottom:10px;" id="btnCreateShared" onclick="createNewSharedSpace()"></button>
 
           <div style="display:flex; gap:8px;">
-            <input type="text" id="inputJoinCode" placeholder="Codice (es. NF-A8K2)" style="text-transform:uppercase;" />
-            <button type="button" class="btn btn-accent" style="flex-shrink:0;" onclick="joinExistingSharedSpace()">Unisciti</button>
+            <input type="text" id="inputJoinCode" style="text-transform:uppercase;" />
+            <button type="button" class="btn btn-accent" style="flex-shrink:0;" id="btnJoinShared" onclick="joinExistingSharedSpace()"></button>
           </div>
         </div>
 
         <div id="sharedActiveBox" style="display:none;">
           <div style="background:var(--bg-input); border:1px solid var(--accent); border-radius:12px; padding:12px; margin-bottom:10px;">
-            <div style="font-size:11px; color:var(--muted); text-transform:uppercase; font-weight:700;">Codice Spazio Attivo</div>
+            <div style="font-size:11px; color:var(--muted); text-transform:uppercase; font-weight:700;" id="lblActiveSpaceCode"></div>
             <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:4px;">
               <span style="font-size:19px; font-weight:900; color:var(--accent);" id="activeSpaceCodeText">NF-XXXX</span>
-              <button type="button" class="btn btn-sm btn-accent" onclick="copyInviteCode()">📋 Copia</button>
+              <button type="button" class="btn btn-sm btn-accent" id="btnCopyInvite" onclick="copyInviteCode()"></button>
             </div>
           </div>
-          <button type="button" class="btn btn-sm btn-danger" onclick="leaveSharedSpace()">Disconnetti Spazio Condiviso</button>
+          <button type="button" class="btn btn-sm btn-danger" id="btnLeaveShared" onclick="leaveSharedSpace()"></button>
         </div>
       </div>
+
+      <!-- Crediti -->
+      <div class="app-credits">project by fcase</div>
     </section>
 
   </main>
@@ -1088,22 +1092,20 @@
   <div class="modal-backdrop" id="confirmDeleteModal" onclick="if(event.target===this) closeModal('confirmDeleteModal')">
     <div class="modal-box">
       <div class="card-header">
-        <h3 class="card-title">🗑️ Conferma Eliminazione</h3>
+        <h3 class="card-title" id="modalConfirmTitle"></h3>
         <button type="button" class="btn btn-sm" onclick="closeModal('confirmDeleteModal')">✕</button>
       </div>
 
       <div class="confirm-target-box">
-        <div class="confirm-target-type" id="confirmDeleteTypeLabel">Piano Alimentare</div>
+        <div class="confirm-target-type" id="confirmDeleteTypeLabel"></div>
         <div class="confirm-target-name" id="confirmDeleteNameLabel">—</div>
       </div>
 
-      <p style="font-size:13px; color:var(--text-soft); margin:0;" id="confirmDeleteDescLabel">
-        Sei sicuro di voler eliminare definitivamente questo elemento? L'operazione non può essere annullata.
-      </p>
+      <p style="font-size:13px; color:var(--text-soft); margin:0;" id="confirmDeleteDescLabel"></p>
 
       <div class="confirm-actions-row">
-        <button type="button" class="btn" onclick="closeModal('confirmDeleteModal')">Annulla</button>
-        <button type="button" class="btn btn-danger-solid" onclick="executeConfirmedDeletion()">🗑️ Elimina</button>
+        <button type="button" class="btn" id="btnConfirmCancel" onclick="closeModal('confirmDeleteModal')"></button>
+        <button type="button" class="btn btn-danger-solid" id="btnConfirmDelete" onclick="executeConfirmedDeletion()"></button>
       </div>
     </div>
   </div>
@@ -1112,45 +1114,33 @@
   <div class="modal-backdrop" id="aiJsonGuideModal" onclick="if(event.target===this) closeModal('aiJsonGuideModal')">
     <div class="modal-box">
       <div class="card-header">
-        <h3 class="card-title">🤖 Come creare il JSON con l'AI</h3>
+        <h3 class="card-title" id="modalAiGuideTitle"></h3>
         <button type="button" class="btn btn-sm" onclick="closeModal('aiJsonGuideModal')">✕</button>
       </div>
 
-      <p style="font-size:12.5px; color:var(--muted); margin-top:0;">
-        Usa Gemini, ChatGPT o Claude per generare una <strong>Dieta</strong> (con stima prezzi medi al dettaglio nella GDO italiana per ogni prodotto) o una <strong>Scheda Workout settimanale</strong> (con stima kcal bruciate giornaliere) pronta da incollare in <em>📥 Importa JSON</em>.
-      </p>
+      <p style="font-size:12.5px; color:var(--muted); margin-top:0;" id="modalAiGuideIntro"></p>
 
       <div class="guide-step-card">
         <div class="guide-step-title">
-          <span>✨ 1. Partendo da 0 con una AI</span>
-          <span class="badge">Prompt pronto</span>
+          <span id="aiStep1Title"></span>
+          <span class="badge" id="aiStep1Badge"></span>
         </div>
-        <ol class="guide-step-list">
-          <li>Copia il prompt qui sotto e incollalo nella chat AI.</li>
-          <li>Modifica il testo tra parentesi quadre con i tuoi obiettivi (es. kcal, intolleranze, giorni di allenamento).</li>
-          <li>Copia il codice JSON generato e incollalo in <strong>📥 Importa JSON</strong>.</li>
-        </ol>
+        <ol class="guide-step-list" id="aiStep1List"></ol>
         <div class="guide-prompt-preview" id="promptFromScratchPreview"></div>
-        <button type="button" class="btn btn-sm btn-primary" style="width:100%;" onclick="copyAiPrompt('scratch')">📋 Copia Prompt "Crea da 0"</button>
+        <button type="button" class="btn btn-sm btn-primary" style="width:100%;" id="btnCopyScratchPrompt" onclick="copyAiPrompt('scratch')"></button>
       </div>
 
       <div class="guide-step-card">
         <div class="guide-step-title">
-          <span>📸 2. Da Immagine / Foto a JSON</span>
-          <span class="badge info">Foto → JSON</span>
+          <span id="aiStep2Title"></span>
+          <span class="badge info" id="aiStep2Badge"></span>
         </div>
-        <ol class="guide-step-list">
-          <li>Nella chat AI carica la foto o lo screenshot della dieta o della scheda palestra.</li>
-          <li>Incolla insieme all'immagine il prompt qui sotto e invia.</li>
-          <li>Copia il codice JSON estratto dall'AI e caricalo in <strong>📥 Importa JSON</strong>.</li>
-        </ol>
+        <ol class="guide-step-list" id="aiStep2List"></ol>
         <div class="guide-prompt-preview" id="promptFromImagePreview"></div>
-        <button type="button" class="btn btn-sm btn-accent" style="width:100%;" onclick="copyAiPrompt('image')">📋 Copia Prompt "Da Immagine a JSON"</button>
+        <button type="button" class="btn btn-sm btn-accent" style="width:100%;" id="btnCopyImagePrompt" onclick="copyAiPrompt('image')"></button>
       </div>
 
-      <button type="button" class="btn btn-primary" style="width:100%;" onclick="closeModal('aiJsonGuideModal'); openPasteJsonModal();">
-        📥 Ho già il JSON — Apri Importa
-      </button>
+      <button type="button" class="btn btn-primary" style="width:100%;" id="btnAiAlreadyHaveJson" onclick="closeModal('aiJsonGuideModal'); openPasteJsonModal();"></button>
     </div>
   </div>
 
@@ -1158,18 +1148,16 @@
   <div class="modal-backdrop" id="pasteJsonModal" onclick="if(event.target===this) closeModal('pasteJsonModal')">
     <div class="modal-box">
       <div class="card-header">
-        <h3 class="card-title">📥 Importa Codice JSON</h3>
+        <h3 class="card-title" id="modalPasteTitle"></h3>
         <button type="button" class="btn btn-sm" onclick="closeModal('pasteJsonModal')">✕</button>
       </div>
-      <p style="font-size:12.5px; color:var(--muted); margin-top:0;">
-        Incolla qui il codice JSON di una <strong>Dieta</strong> (con <code>"price"</code> stimato dai listini GDO per gli ingredienti) o di una <strong>Scheda Workout</strong>: riconoscimento automatico.
-      </p>
+      <p style="font-size:12.5px; color:var(--muted); margin-top:0;" id="modalPasteDesc"></p>
       <div style="margin-bottom:10px;">
-        <textarea id="pasteJsonTextarea" class="code-input" rows="7" placeholder="Incolla qui il testo JSON..."></textarea>
+        <textarea id="pasteJsonTextarea" class="code-input" rows="7"></textarea>
       </div>
       <div style="display:flex; gap:8px; flex-wrap:wrap;">
-        <button type="button" class="btn btn-primary" style="flex:1;" onclick="applyPastedJSON()">✅ Applica e Carica</button>
-        <button type="button" class="btn" onclick="pasteFromClipboardDirect()">📋 Incolla</button>
+        <button type="button" class="btn btn-primary" style="flex:1;" id="btnApplyJson" onclick="applyPastedJSON()"></button>
+        <button type="button" class="btn" id="btnPasteClipboard" onclick="pasteFromClipboardDirect()"></button>
       </div>
       <div id="pasteJsonErrorBox" class="alert-box error" style="display:none;"></div>
     </div>
@@ -1179,7 +1167,7 @@
   <div class="modal-backdrop" id="swapModal" onclick="if(event.target===this) closeModal('swapModal')">
     <div class="modal-box">
       <div class="card-header">
-        <h3 class="card-title">🔄 Sostituisci Piatto</h3>
+        <h3 class="card-title" id="modalSwapTitle"></h3>
         <button type="button" class="btn btn-sm" onclick="closeModal('swapModal')">✕</button>
       </div>
       <div id="swapOptionsList"></div>
@@ -1190,29 +1178,1488 @@
   <nav class="bottom-nav">
     <button type="button" class="nav-btn active" id="nav-menu" onclick="switchTab('menu')">
       <span class="nav-ico">🥗</span>
-      <span>Menù</span>
+      <span id="navLblMenu"></span>
     </button>
     <button type="button" class="nav-btn" id="nav-shop" onclick="switchTab('shop')">
       <span class="nav-ico">🛒</span>
-      <span>Spesa</span>
+      <span id="navLblShop"></span>
     </button>
     <button type="button" class="nav-btn" id="nav-workout" onclick="switchTab('workout')">
       <span class="nav-ico">💪</span>
-      <span>Workout</span>
+      <span id="navLblWorkout"></span>
     </button>
     <button type="button" class="nav-btn" id="nav-stats" onclick="switchTab('stats')">
       <span class="nav-ico">📊</span>
-      <span>Peso/Kcal</span>
+      <span id="navLblStats"></span>
     </button>
     <button type="button" class="nav-btn" id="nav-settings" onclick="switchTab('settings')">
       <span class="nav-ico">⚙️</span>
-      <span>Settings</span>
+      <span id="navLblSettings"></span>
     </button>
   </nav>
 
   <script>
     /* ==========================================================================
-       1. FIREBASE INIT
+       1. INTERNAZIONALIZZAZIONE DINAMICA AUTOMATICA (IT, EN, FR, ES)
+    ========================================================================== */
+    const SUPPORTED_LANGS = ['it', 'en', 'fr', 'es'];
+
+    const I18N = {
+      it: {
+        nav_menu: 'Menù',
+        nav_shop: 'Spesa',
+        nav_workout: 'Workout',
+        nav_stats: 'Peso/Kcal',
+        nav_settings: 'Settings',
+        sync_local: 'Locale',
+        sync_cloud_ok: 'Cloud OK',
+        days_full: ['Lunedì', 'Martedì', 'Mercoledì', 'Giovedì', 'Venerdì', 'Sabato', 'Domenica'],
+        days_short: ['Lun', 'Mar', 'Mer', 'Gio', 'Ven', 'Sab', 'Dom'],
+        mode_veg_plan: '🌿 Piano Vegetariano',
+        mode_omn_plan: '🥩 Piano Onnivoro',
+        mode_veg_short: '🌿 Vegetariano',
+        mode_omn_short: '🥩 Onnivoro',
+        mode_both: '🔄 Entrambi',
+        mode_both_badge: 'Veg + Onnivoro',
+        header_veg_omn: 'Veg & Onnivoro',
+        header_veg: 'Vegetariano',
+        header_omn: 'Onnivoro',
+        demo_diet_name: '⚠️ Piano Alimentare Fac-Simile (Demo)',
+        demo_diet_warn_title: '⚠️ AVVISO: Piano Alimentare Fac-Simile (Non Sicuro)',
+        demo_diet_warn_body: 'Questo menù è solo un <strong>esempio dimostrativo</strong> per mostrare le funzioni dell\'app. Non è bilanciato né sicuro come piano nutrizionale reale: importa il tuo piano personalizzato da <strong>Settings</strong>.',
+        demo_diet_warn_btn: '📥 Importa il tuo Piano JSON',
+        meal_total: 'Totale',
+        meal_registered: 'Registrato',
+        meal_recipe: '👨‍🍳 Procedimento',
+        meal_swap: '🔄 Sostituisci',
+        meal_default_recipe: 'Preparazione semplice al naturale.',
+        shop_title: '🛒 Spesa al Supermercato',
+        shop_cart: '💶 Carrello',
+        shop_pcs: 'pz',
+        shop_est_total: 'Totale stimato',
+        shop_all_days: '7 Giorni',
+        shop_reset_days: 'Azzera giorni',
+        shop_clear_cart: 'Svuota carrello',
+        shop_custom_ph: 'Aggiungi extra (es. Caffè 250 g)...',
+        shop_select_day_hint: 'Seleziona almeno un giorno per generare la lista.',
+        shop_avg_ref: 'Media listino',
+        shop_extra_tag: 'Extra',
+        shop_manual_note: 'Aggiunto a mano',
+        shop_extra_cat: '📝 Extra da Prendere',
+        shop_in_cart: '🛒 Nel Carrello',
+        shop_total_lbl: 'Totale',
+        cat_verdura: '🥬 Verdura Fresca',
+        cat_frutta: '🍎 Frutta Fresca',
+        cat_proteine: '🥩 Carne & Alternativa Veg',
+        cat_frigo: '🧀 Banco Frigo (Latticini, Salumi & Freschi)',
+        cat_forno: '🥖 Panetteria & Cereali',
+        cat_dispensa: '🥫 Dispensa & Frutta Secca',
+        frigo_latte_yogurt: '🥛 Latte, Yogurt &amp; Dessert',
+        frigo_formaggi: '🧀 Formaggi Freschi &amp; Stagionati',
+        frigo_salumi: '🥓 Salumi &amp; Affettati',
+        frigo_paste_pronti: '🥟 Paste Fresche, Uova &amp; Pronti Frigo',
+        workout_title: '💪 Allenamento &amp; HIIT',
+        demo_wk_name: '⚠️ Scheda Workout Fac-Simile (Demo)',
+        demo_wk_sub: 'Scheda dimostrativa basic • Esempio per mostrare le funzioni dell\'app',
+        demo_wk_warn_title: '⚠️ AVVISO: Scheda Workout Fac-Simile (Non Sicura)',
+        demo_wk_warn_body: 'Questa scheda contiene solo <strong>esercizi dimostrativi basic</strong> per mostrare le funzioni dell\'app. Non è calibrata né sicura per le tue condizioni fisiche: carica la tua scheda personalizzata da <strong>Settings</strong>.',
+        demo_wk_warn_btn: '📥 Importa la tua Scheda JSON',
+        timer_label: 'Timer Serie / HIIT',
+        timer_start: '▶ Avvia',
+        timer_resume: '▶ Riprendi',
+        timer_pause: '⏸ Pausa',
+        timer_restart: '↻ Riavvia',
+        wk_est_session: 'Stima sessione',
+        wk_done_btn: 'Allenamento completato',
+        wk_log_btn: 'Registra -{kcal} kcal bruciate',
+        wk_rest_title: '🧘 Giorno di Riposo / Recupero Attivo',
+        wk_rest_desc: 'Nessun esercizio programmato per questo giorno.',
+        stats_weight_title: '⚖️ Peso Corporeo &amp; Obiettivo',
+        stats_cur_weight: 'Attuale (kg)',
+        stats_goal_weight: 'Obiettivo (kg)',
+        stats_avg_kcal: 'Media Kcal/gg',
+        stats_no_weight: 'Nessuna pesata',
+        stats_to_goal: 'all\'obiettivo',
+        stats_weight_ph: 'Nuovo peso (es. 72.4)',
+        stats_goal_ph: 'Obiettivo (es. 70.0)',
+        stats_save_weight: 'Salva Pesata',
+        stats_save_goal: 'Obiettivo',
+        stats_weight_chart_empty: 'Registra almeno 2 pesate per il grafico.',
+        stats_cal_title: '🔥 Diario Bilancio Calorico',
+        stats_today: 'Oggi',
+        stats_kcal_in_ph: 'Kcal assunte (es. 1750)',
+        stats_kcal_out_ph: 'Kcal bruciate (es. 320)',
+        stats_log_day: 'Registra Giornata',
+        stats_cal_in_lbl: 'Assunte',
+        stats_cal_out_lbl: 'Bruciate',
+        stats_cal_in_full: 'Kcal Assunte',
+        stats_cal_out_full: 'Kcal Bruciate',
+        stats_cal_chart_empty: 'Aggiungi i pasti dal Menù o gli allenamenti dal Workout per vedere il grafico calorico.',
+        set_plans_title: '📚 Piani &amp; Schede Workout',
+        set_ai_guide: '🤖 Guida JSON AI',
+        set_import_json: '📥 Importa JSON',
+        set_diet_box: '🥗 Piano Alimentare Attivo',
+        set_wk_box: '💪 Scheda Workout Attiva',
+        set_del_diet_tip: 'Elimina piano alimentare selezionato',
+        set_del_wk_tip: 'Elimina scheda workout selezionata',
+        count_plan_1: '1 piano',
+        count_plan_n: '{n} piani',
+        count_wk_1: '1 scheda',
+        count_wk_n: '{n} schede',
+        set_theme_title: '🎨 Aspetto &amp; Colori Tema',
+        theme_dark: '🌙 Dark',
+        theme_light: '☀️ Light',
+        theme_auto: '📱 Auto',
+        theme_custom: 'Personalizzato',
+        theme_primary: 'Primario',
+        theme_accent: 'Accento',
+        theme_reset: '↩️ Ripristina Colori Originali',
+        preset_emerald_sky: 'Smeraldo &amp; Cielo',
+        preset_ocean_mint: 'Oceano &amp; Menta',
+        preset_sunset_amber: 'Tramonto &amp; Ambra',
+        preset_violet_rose: 'Viola &amp; Rosa',
+        preset_forest_gold: 'Bosco &amp; Oro',
+        preset_crimson_ice: 'Rubino &amp; Ghiaccio',
+        set_cloud_title: '☁️ Account Google &amp; Cloud Sync',
+        cloud_desc: 'Accedi con Google per sincronizzare dieta, spesa, workout e pesate tra telefono e PC.',
+        cloud_signin: '🔐 Accedi con Google',
+        cloud_user_fallback: 'Utente Google',
+        cloud_save_now: '⬆️ Salva ora',
+        cloud_signout: 'Esci',
+        set_shared_title: '🤝 Spazio Condiviso',
+        shared_disconnected: 'Non collegato',
+        shared_connected: 'Connesso',
+        shared_desc: 'Condividi lista della spesa e dieta in tempo reale tramite codice invito <strong>NF-XXXXXX</strong>.',
+        shared_create: '➕ Genera Nuovo Codice Invito',
+        shared_join_ph: 'Codice (es. NF-A8K2)',
+        shared_join_btn: 'Unisciti',
+        shared_active_lbl: 'Codice Spazio Attivo',
+        shared_copy: '📋 Copia',
+        shared_leave: 'Disconnetti Spazio Condiviso',
+        modal_del_title: '🗑️ Conferma Eliminazione',
+        modal_del_type_diet: '🥗 Piano Alimentare',
+        modal_del_type_wk: '💪 Scheda Workout',
+        modal_del_desc_multi: 'Sei sicuro di voler eliminare definitivamente questo elemento? L\'operazione non può essere annullata.',
+        modal_del_desc_last_diet: 'Sei sicuro di voler eliminare questo piano? Essendo l\'unico salvato, verrà ricaricato il <strong>Piano Fac-Simile (Demo)</strong>.',
+        modal_del_desc_last_wk: 'Sei sicuro di voler eliminare questa scheda? Essendo l\'unica salvata, verrà ricaricata la <strong>Scheda Workout Fac-Simile (Demo)</strong>.',
+        btn_cancel: 'Annulla',
+        btn_delete: '🗑️ Elimina',
+        modal_ai_title: '🤖 Come creare il JSON con l\'AI',
+        modal_ai_intro: 'Usa Gemini, ChatGPT o Claude per generare una <strong>Dieta</strong> (con stima prezzi medi al dettaglio per ogni prodotto) o una <strong>Scheda Workout settimanale</strong> (con stima kcal bruciate giornaliere) pronta da incollare in <em>📥 Importa JSON</em>.',
+        ai_s1_title: '✨ 1. Partendo da 0 con una AI',
+        ai_s1_badge: 'Prompt pronto',
+        ai_s1_steps: '<li>Copia il prompt qui sotto e incollalo nella chat AI.</li><li>Modifica il testo tra parentesi quadre con i tuoi obiettivi (es. kcal, intolleranze, giorni di allenamento).</li><li>Copia il codice JSON generato e incollalo in <strong>📥 Importa JSON</strong>.</li>',
+        ai_s1_copy: '📋 Copia Prompt "Crea da 0"',
+        ai_s2_title: '📸 2. Da Immagine / Foto a JSON',
+        ai_s2_badge: 'Foto → JSON',
+        ai_s2_steps: '<li>Nella chat AI carica la foto o lo screenshot della dieta o della scheda palestra.</li><li>Incolla insieme all\'immagine il prompt qui sotto e invia.</li><li>Copia il codice JSON estratto dall\'AI e caricalo in <strong>📥 Importa JSON</strong>.</li>',
+        ai_s2_copy: '📋 Copia Prompt "Da Immagine a JSON"',
+        ai_have_json: '📥 Ho già il JSON — Apri Importa',
+        modal_paste_title: '📥 Importa Codice JSON',
+        modal_paste_desc: 'Incolla qui il codice JSON di una <strong>Dieta</strong> o di una <strong>Scheda Workout</strong>: riconoscimento automatico.',
+        modal_paste_ph: 'Incolla qui il testo JSON...',
+        modal_paste_apply: '✅ Applica e Carica',
+        modal_paste_clip: '📋 Incolla',
+        modal_swap_title: '🔄 Sostituisci Piatto',
+        swap_variant: 'Variante',
+        swap_choose: 'Scegli questo piatto',
+        toast_colors_reset: 'Colori ripristinati',
+        toast_active: 'Attivo: ',
+        toast_keep_one_diet: 'Deve restare almeno un piano attivo',
+        toast_keep_one_wk: 'Deve restare almeno una scheda attiva',
+        toast_del_demo: 'Eliminato • Caricato Fac-Simile',
+        toast_del_diet: 'Piano alimentare eliminato',
+        toast_del_wk: 'Scheda workout eliminata',
+        toast_prompt_copied: 'Prompt copiato!',
+        toast_pasted: 'Incollato!',
+        toast_paste_hint: 'Tieni premuto nel riquadro sopra e tocca "Incolla".',
+        toast_json_ok: 'JSON importato con successo!',
+        err_json_empty: 'Incolla prima un codice JSON.',
+        err_json_invalid: 'JSON non valido.',
+        err_json_no_data: 'Il JSON non contiene piani dieta o workout validi.',
+        err_json_prefix: 'Errore JSON: ',
+        toast_no_meal_kcal: 'Nessuna caloria indicata per questo pasto',
+        toast_meal_added: '✅ +{kcal} kcal aggiunti a oggi!',
+        toast_meal_removed: '↩️ Rimossi {kcal} kcal da oggi',
+        toast_swapped: 'Piatto sostituito!',
+        toast_cart_cleared: 'Carrello svuotato',
+        toast_timer_done: '⏱️ Tempo scaduto!',
+        toast_no_wk_kcal: 'Nessuna caloria da registrare per il giorno di riposo',
+        toast_wk_added: '🔥 +{kcal} kcal bruciate registrate!',
+        toast_wk_removed: '↩️ Rimosse {kcal} kcal bruciate',
+        toast_bad_weight: 'Peso non valido',
+        toast_weight_saved: 'Pesata salvata!',
+        toast_goal_saved: 'Obiettivo aggiornato',
+        toast_cal_saved: 'Registrato nel bilancio!',
+        toast_cloud_saved: 'Salvato sul Cloud!',
+        toast_space_created: 'Spazio {code} creato!',
+        toast_code_404: 'Codice non trovato',
+        toast_space_joined: 'Collegato a {code}',
+        toast_space_left: 'Spazio scollegato',
+        toast_code_copied: 'Codice copiato!',
+        demo_meals: {
+          colazione: 'Colazione',
+          pranzo: 'Pranzo',
+          cena: 'Cena',
+          m1_title: '200 ml di Latte + 40 g di Fiocchi d\'avena + 1 Mela (Esempio)',
+          m1_recipe: '1. Versa il latte e aggiungi i fiocchi d\'avena.\n2. Accompagna con 1 mela.',
+          m2_omn_title: '70 g di Riso + 120 g di Petto di pollo + 150 g di Verdure miste (Esempio)',
+          m2_veg_title: '70 g di Riso + 120 g di Ceci + 150 g di Verdure miste (Esempio)',
+          m2_recipe: '1. Cuoci il riso e accompagna con la fonte proteica e le verdure.',
+          m3_omn_title: '120 g di Pesce / Merluzzo + 50 g di Pane + 150 g di Insalata (Esempio)',
+          m3_veg_title: '100 g di Ricotta / Tofu + 50 g di Pane + 150 g di Insalata (Esempio)',
+          m3_recipe: '1. Prepara una cena leggera di esempio con contorno.',
+          swap_tag: 'Demo Fac-Simile',
+          swap_title: '70 g di Pasta + 100 g di Legumi + 150 g di Verdure (Esempio)',
+          swap_recipe: '1. Piatto dimostrativo per testare la funzione di sostituzione.',
+          i_latte: 'Latte / bevanda vegetale',
+          i_avena: 'Fiocchi d\'avena',
+          i_mele: 'Mele',
+          i_riso: 'Riso basmati / integrale',
+          i_pollo: 'Petto di pollo (fresco)',
+          i_ceci: 'Ceci (scolati)',
+          i_verdure: 'Verdure miste di stagione',
+          i_merluzzo: 'Filetto di merluzzo',
+          i_ricotta: 'Ricotta fresca',
+          i_pane: 'Pane integrale',
+          i_insalata: 'Insalata verde',
+          i_pasta: 'Pasta integrale',
+          i_legumi: 'Legumi misti'
+        },
+        demo_exercises: {
+          ex_desc: 'Esercizio dimostrativo di esempio.',
+          e1: 'Camminata sul posto / Riscaldamento (Esempio)',
+          e2: 'Piegamenti al muro (Esempio)',
+          e3: 'Plank leggero (Esempio)',
+          e4: 'Mobilità spalle e braccia (Esempio)',
+          e5: 'Addominali crunch base (Esempio)',
+          e6: 'Stretching completo (Esempio)',
+          e7: 'Respirazione e defaticamento (Esempio)'
+        },
+        ai_prompt_scratch: `Genera SOLO un codice JSON valido (senza testo prima o dopo) per l'app NutriFit Flow.
+[Scrivi qui la tua richiesta: es. Dieta settimanale 1700 kcal vegetariana e onnivora OPPURE scheda workout settimanale 4 giorni + 3 giorni riposo].
+
+Usa ESATTAMENTE questa struttura JSON:
+- Per una DIETA (includi sempre "price" in euro con stima del prezzo medio al dettaglio nei supermercati per la quantità indicata; assegna "Frigo" a latticini, formaggi, salumi/affettati e paste fresche):
+{
+  "name": "🥗 Nome Piano",
+  "veg": {
+    "Lunedì": [
+      {
+        "slot": "Colazione",
+        "kcal": 360,
+        "title": "Descrizione pasto",
+        "recipe": "1. Passaggio preparazione...",
+        "items": [
+          { "name": "Ingrediente", "qty": 200, "unit": "g", "cat": "Verdura|Frutta|Proteine|Frigo|Forno|Dispensa", "price": 0.95 }
+        ]
+      }
+    ]
+  },
+  "omn": { "Lunedì": [ ... ] }
+}
+(Usa sempre le chiavi giorni: Lunedì, Martedì, Mercoledì, Giovedì, Venerdì, Sabato, Domenica).
+
+- Per un WORKOUT SETTIMANALE (includi sempre "kcalByDay" con la stima delle calorie bruciate per ciascun giorno di allenamento, 0 nei giorni di riposo):
+{
+  "name": "💪 Nome Scheda",
+  "subtitle": "Obiettivo e tempi recupero",
+  "kcalByDay": {
+    "Lunedì": 240, "Martedì": 0, "Mercoledì": 260, "Giovedì": 0, "Venerdì": 230, "Sabato": 0, "Domenica": 0
+  },
+  "days": {
+    "Lunedì": [ { "name": "Esercizio", "reps": "4x12", "desc": "Spiegazione esecuzione" } ],
+    "Martedì": [], "Mercoledì": [ ... ], "Giovedì": [], "Venerdì": [ ... ], "Sabato": [], "Domenica": []
+  }
+}`,
+        ai_prompt_image: `Analizza questa immagine (foto/screenshot di una dieta o scheda allenamento) e convertila SOLO in un codice JSON valido per l'app NutriFit Flow (senza testo aggiuntivo).
+
+1. Se è una DIETA, stima anche il prezzo medio al dettaglio nei supermercati in euro ("price") per la quantità di ogni ingrediente (usa "Frigo" per latticini, formaggi, affettati e paste fresche) e restituisci:
+{
+  "name": "🥗 Piano da Foto",
+  "veg": {
+    "Lunedì": [
+      {
+        "slot": "Colazione|Spuntino Mattina|Pranzo|Spuntino Pomeriggio|Cena",
+        "kcal": 400,
+        "title": "Pasto letto nell'immagine",
+        "recipe": "1. Procedimento breve",
+        "items": [
+          { "name": "Ingrediente", "qty": 100, "unit": "g|ml|pz", "cat": "Verdura|Frutta|Proteine|Frigo|Forno|Dispensa", "price": 1.35 }
+        ]
+      }
+    ]
+  }
+}
+(Usa "veg", "omn" o entrambi per i giorni: Lunedì, Martedì, Mercoledì, Giovedì, Venerdì, Sabato, Domenica).
+
+2. Se è una SCHEDA WORKOUT, stima anche le calorie bruciate per ogni giorno attivo ("kcalByDay") e restituisci:
+{
+  "name": "💪 Scheda da Foto",
+  "subtitle": "Note scheda",
+  "kcalByDay": {
+    "Lunedì": 220, "Martedì": 0, "Mercoledì": 220, "Giovedì": 0, "Venerdì": 220, "Sabato": 0, "Domenica": 0
+  },
+  "days": {
+    "Lunedì": [ { "name": "Esercizio", "reps": "Serie x Ripetizioni", "desc": "Note esecuzione" } ],
+    "Martedì": [], "Mercoledì": [], "Giovedì": [], "Venerdì": [], "Sabato": [], "Domenica": []
+  }
+}`
+      },
+
+      en: {
+        nav_menu: 'Menu',
+        nav_shop: 'Groceries',
+        nav_workout: 'Workout',
+        nav_stats: 'Weight/Kcal',
+        nav_settings: 'Settings',
+        sync_local: 'Local',
+        sync_cloud_ok: 'Cloud OK',
+        days_full: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+        days_short: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+        mode_veg_plan: '🌿 Vegetarian Plan',
+        mode_omn_plan: '🥩 Omnivore Plan',
+        mode_veg_short: '🌿 Vegetarian',
+        mode_omn_short: '🥩 Omnivore',
+        mode_both: '🔄 Both',
+        mode_both_badge: 'Veg + Omnivore',
+        header_veg_omn: 'Veg & Omnivore',
+        header_veg: 'Vegetarian',
+        header_omn: 'Omnivore',
+        demo_diet_name: '⚠️ Sample Meal Plan (Demo)',
+        demo_diet_warn_title: '⚠️ NOTICE: Sample Meal Plan (Not Medical Advice)',
+        demo_diet_warn_body: 'This menu is just a <strong>demo example</strong> to showcase app features. It is not balanced as a real nutrition plan: import your custom plan from <strong>Settings</strong>.',
+        demo_diet_warn_btn: '📥 Import your JSON Plan',
+        meal_total: 'Total',
+        meal_registered: 'Logged',
+        meal_recipe: '👨‍🍳 Instructions',
+        meal_swap: '🔄 Swap',
+        meal_default_recipe: 'Simple natural preparation.',
+        shop_title: '🛒 Grocery List',
+        shop_cart: '💶 Cart',
+        shop_pcs: 'pcs',
+        shop_est_total: 'Estimated total',
+        shop_all_days: '7 Days',
+        shop_reset_days: 'Clear days',
+        shop_clear_cart: 'Empty cart',
+        shop_custom_ph: 'Add extra item (e.g. Coffee 250 g)...',
+        shop_select_day_hint: 'Select at least one day to generate the list.',
+        shop_avg_ref: 'Avg. price',
+        shop_extra_tag: 'Extra',
+        shop_manual_note: 'Added manually',
+        shop_extra_cat: '📝 Extra Items',
+        shop_in_cart: '🛒 In Cart',
+        shop_total_lbl: 'Total',
+        cat_verdura: '🥬 Fresh Vegetables',
+        cat_frutta: '🍎 Fresh Fruit',
+        cat_proteine: '🥩 Meat & Veg Alternatives',
+        cat_frigo: '🧀 Fridge &amp; Dairy (Dairy, Deli & Fresh)',
+        cat_forno: '🥖 Bakery &amp; Grains',
+        cat_dispensa: '🥫 Pantry &amp; Nuts',
+        frigo_latte_yogurt: '🥛 Milk, Yogurt &amp; Desserts',
+        frigo_formaggi: '🧀 Fresh &amp; Aged Cheeses',
+        frigo_salumi: '🥓 Cold Cuts &amp; Deli Meats',
+        frigo_paste_pronti: '🥟 Fresh Pasta, Eggs &amp; Chilled Foods',
+        workout_title: '💪 Workout &amp; HIIT',
+        demo_wk_name: '⚠️ Sample Workout Routine (Demo)',
+        demo_wk_sub: 'Basic demo routine • Example to showcase app features',
+        demo_wk_warn_title: '⚠️ NOTICE: Sample Workout Routine (Demo Only)',
+        demo_wk_warn_body: 'This routine contains only <strong>basic demo exercises</strong> to showcase app features. It is not tailored to your physical condition: import your custom routine from <strong>Settings</strong>.',
+        demo_wk_warn_btn: '📥 Import your JSON Routine',
+        timer_label: 'Set / HIIT Timer',
+        timer_start: '▶ Start',
+        timer_resume: '▶ Resume',
+        timer_pause: '⏸ Pause',
+        timer_restart: '↻ Restart',
+        wk_est_session: 'Session estimate',
+        wk_done_btn: 'Workout completed',
+        wk_log_btn: 'Log -{kcal} kcal burned',
+        wk_rest_title: '🧘 Rest Day / Active Recovery',
+        wk_rest_desc: 'No exercises scheduled for this day.',
+        stats_weight_title: '⚖️ Body Weight &amp; Goal',
+        stats_cur_weight: 'Current (kg)',
+        stats_goal_weight: 'Goal (kg)',
+        stats_avg_kcal: 'Avg Kcal/day',
+        stats_no_weight: 'No entries yet',
+        stats_to_goal: 'to goal',
+        stats_weight_ph: 'New weight (e.g. 72.4)',
+        stats_goal_ph: 'Goal (e.g. 70.0)',
+        stats_save_weight: 'Log Weight',
+        stats_save_goal: 'Set Goal',
+        stats_weight_chart_empty: 'Log at least 2 weigh-ins to view the chart.',
+        stats_cal_title: '🔥 Calorie Balance Log',
+        stats_today: 'Today',
+        stats_kcal_in_ph: 'Kcal intake (e.g. 1750)',
+        stats_kcal_out_ph: 'Kcal burned (e.g. 320)',
+        stats_log_day: 'Log Entry',
+        stats_cal_in_lbl: 'Intake',
+        stats_cal_out_lbl: 'Burned',
+        stats_cal_in_full: 'Kcal Intake',
+        stats_cal_out_full: 'Kcal Burned',
+        stats_cal_chart_empty: 'Log meals from Menu or sessions from Workout to view the calorie chart.',
+        set_plans_title: '📚 Meal Plans &amp; Workouts',
+        set_ai_guide: '🤖 AI JSON Guide',
+        set_import_json: '📥 Import JSON',
+        set_diet_box: '🥗 Active Meal Plan',
+        set_wk_box: '💪 Active Workout Routine',
+        set_del_diet_tip: 'Delete selected meal plan',
+        set_del_wk_tip: 'Delete selected workout routine',
+        count_plan_1: '1 plan',
+        count_plan_n: '{n} plans',
+        count_wk_1: '1 routine',
+        count_wk_n: '{n} routines',
+        set_theme_title: '🎨 Appearance &amp; Theme Colors',
+        theme_dark: '🌙 Dark',
+        theme_light: '☀️ Light',
+        theme_auto: '📱 Auto',
+        theme_custom: 'Custom',
+        theme_primary: 'Primary',
+        theme_accent: 'Accent',
+        theme_reset: '↩️ Reset Default Colors',
+        preset_emerald_sky: 'Emerald &amp; Sky',
+        preset_ocean_mint: 'Ocean &amp; Mint',
+        preset_sunset_amber: 'Sunset &amp; Amber',
+        preset_violet_rose: 'Violet &amp; Rose',
+        preset_forest_gold: 'Forest &amp; Gold',
+        preset_crimson_ice: 'Crimson &amp; Ice',
+        set_cloud_title: '☁️ Google Account &amp; Cloud Sync',
+        cloud_desc: 'Sign in with Google to sync meals, groceries, workouts, and weight logs across phone and PC.',
+        cloud_signin: '🔐 Sign in with Google',
+        cloud_user_fallback: 'Google User',
+        cloud_save_now: '⬆️ Save now',
+        cloud_signout: 'Sign out',
+        set_shared_title: '🤝 Shared Space',
+        shared_disconnected: 'Not connected',
+        shared_connected: 'Connected',
+        shared_desc: 'Share grocery list and meal plans in real time via invite code <strong>NF-XXXXXX</strong>.',
+        shared_create: '➕ Generate New Invite Code',
+        shared_join_ph: 'Code (e.g. NF-A8K2)',
+        shared_join_btn: 'Join',
+        shared_active_lbl: 'Active Space Code',
+        shared_copy: '📋 Copy',
+        shared_leave: 'Disconnect Shared Space',
+        modal_del_title: '🗑️ Confirm Deletion',
+        modal_del_type_diet: '🥗 Meal Plan',
+        modal_del_type_wk: '💪 Workout Routine',
+        modal_del_desc_multi: 'Are you sure you want to permanently delete this item? This action cannot be undone.',
+        modal_del_desc_last_diet: 'Are you sure you want to delete this plan? Since it is the only one saved, the <strong>Sample Meal Plan (Demo)</strong> will be restored.',
+        modal_del_desc_last_wk: 'Are you sure you want to delete this routine? Since it is the only one saved, the <strong>Sample Workout Routine (Demo)</strong> will be restored.',
+        btn_cancel: 'Cancel',
+        btn_delete: '🗑️ Delete',
+        modal_ai_title: '🤖 How to generate JSON with AI',
+        modal_ai_intro: 'Use Gemini, ChatGPT, or Claude to generate a <strong>Meal Plan</strong> (with average supermarket price estimates) or a <strong>Weekly Workout Routine</strong> (with daily burned kcal estimates) ready for <em>📥 Import JSON</em>.',
+        ai_s1_title: '✨ 1. Create from scratch with AI',
+        ai_s1_badge: 'Ready prompt',
+        ai_s1_steps: '<li>Copy the prompt below and paste it into your AI chat.</li><li>Edit the bracketed text with your goals (e.g. kcal, allergies, workout days).</li><li>Copy the generated JSON and paste it into <strong>📥 Import JSON</strong>.</li>',
+        ai_s1_copy: '📋 Copy "Create from scratch" Prompt',
+        ai_s2_title: '📸 2. From Image / Photo to JSON',
+        ai_s2_badge: 'Photo → JSON',
+        ai_s2_steps: '<li>Upload a photo or screenshot of your diet or workout sheet in the AI chat.</li><li>Paste the prompt below along with the image and send.</li><li>Copy the extracted JSON code and load it in <strong>📥 Import JSON</strong>.</li>',
+        ai_s2_copy: '📋 Copy "Image to JSON" Prompt',
+        ai_have_json: '📥 I already have the JSON — Open Import',
+        modal_paste_title: '📥 Import JSON Code',
+        modal_paste_desc: 'Paste the JSON code of a <strong>Meal Plan</strong> or a <strong>Workout Routine</strong> here: automatic detection.',
+        modal_paste_ph: 'Paste JSON text here...',
+        modal_paste_apply: '✅ Apply & Load',
+        modal_paste_clip: '📋 Paste',
+        modal_swap_title: '🔄 Swap Meal',
+        swap_variant: 'Option',
+        swap_choose: 'Choose this meal',
+        toast_colors_reset: 'Colors reset to default',
+        toast_active: 'Active: ',
+        toast_keep_one_diet: 'At least one meal plan must remain active',
+        toast_keep_one_wk: 'At least one workout routine must remain active',
+        toast_del_demo: 'Deleted • Sample restored',
+        toast_del_diet: 'Meal plan deleted',
+        toast_del_wk: 'Workout routine deleted',
+        toast_prompt_copied: 'Prompt copied!',
+        toast_pasted: 'Pasted!',
+        toast_paste_hint: 'Long-press the box above and tap "Paste".',
+        toast_json_ok: 'JSON imported successfully!',
+        err_json_empty: 'Please paste a JSON code first.',
+        err_json_invalid: 'Invalid JSON syntax.',
+        err_json_no_data: 'The JSON does not contain valid meal plans or workouts.',
+        err_json_prefix: 'JSON Error: ',
+        toast_no_meal_kcal: 'No calories specified for this meal',
+        toast_meal_added: '✅ +{kcal} kcal added to today!',
+        toast_meal_removed: '↩️ Removed {kcal} kcal from today',
+        toast_swapped: 'Meal swapped!',
+        toast_cart_cleared: 'Cart emptied',
+        toast_timer_done: '⏱️ Time is up!',
+        toast_no_wk_kcal: 'No calories to log on a rest day',
+        toast_wk_added: '🔥 +{kcal} kcal burned logged!',
+        toast_wk_removed: '↩️ Removed {kcal} kcal burned',
+        toast_bad_weight: 'Invalid weight value',
+        toast_weight_saved: 'Weight logged!',
+        toast_goal_saved: 'Goal updated',
+        toast_cal_saved: 'Logged to balance!',
+        toast_cloud_saved: 'Saved to Cloud!',
+        toast_space_created: 'Space {code} created!',
+        toast_code_404: 'Code not found',
+        toast_space_joined: 'Connected to {code}',
+        toast_space_left: 'Shared space disconnected',
+        toast_code_copied: 'Code copied!',
+        demo_meals: {
+          colazione: 'Breakfast',
+          pranzo: 'Lunch',
+          cena: 'Dinner',
+          m1_title: '200 ml Milk + 40 g Rolled Oats + 1 Apple (Sample)',
+          m1_recipe: '1. Pour the milk and add the rolled oats.\n2. Serve with 1 apple.',
+          m2_omn_title: '70 g Rice + 120 g Chicken Breast + 150 g Mixed Vegetables (Sample)',
+          m2_veg_title: '70 g Rice + 120 g Chickpeas + 150 g Mixed Vegetables (Sample)',
+          m2_recipe: '1. Cook the rice and serve with the protein source and vegetables.',
+          m3_omn_title: '120 g Cod Fillet + 50 g Bread + 150 g Green Salad (Sample)',
+          m3_veg_title: '100 g Ricotta / Tofu + 50 g Bread + 150 g Green Salad (Sample)',
+          m3_recipe: '1. Prepare a light sample dinner with side salad.',
+          swap_tag: 'Demo Sample',
+          swap_title: '70 g Pasta + 100 g Legumes + 150 g Vegetables (Sample)',
+          swap_recipe: '1. Sample dish to test the meal swap feature.',
+          i_latte: 'Milk / plant-based drink',
+          i_avena: 'Rolled oats',
+          i_mele: 'Apples',
+          i_riso: 'Basmati / brown rice',
+          i_pollo: 'Chicken breast (fresh)',
+          i_ceci: 'Chickpeas (drained)',
+          i_verdure: 'Seasonal mixed vegetables',
+          i_merluzzo: 'Cod fillet',
+          i_ricotta: 'Fresh ricotta',
+          i_pane: 'Whole wheat bread',
+          i_insalata: 'Green salad',
+          i_pasta: 'Whole wheat pasta',
+          i_legumi: 'Mixed legumes'
+        },
+        demo_exercises: {
+          ex_desc: 'Sample demonstration exercise.',
+          e1: 'Marching in place / Warm-up (Sample)',
+          e2: 'Wall push-ups (Sample)',
+          e3: 'Light plank hold (Sample)',
+          e4: 'Shoulder & arm mobility (Sample)',
+          e5: 'Basic abdominal crunches (Sample)',
+          e6: 'Full body stretching (Sample)',
+          e7: 'Breathing & cool-down (Sample)'
+        },
+        ai_prompt_scratch: `Generate ONLY valid JSON code (no text before or after) for the NutriFit Flow app.
+[Write your request here: e.g. Weekly 1700 kcal vegetarian & omnivore diet OR 4-day weekly workout routine + 3 rest days].
+
+Use THIS EXACT JSON structure (keep the Italian day keys Lunedì..Domenica and category keys Verdura|Frutta|Proteine|Frigo|Forno|Dispensa):
+- For a MEAL PLAN (always include "price" estimated from average retail supermarket prices for the given quantity):
+{
+  "name": "🥗 Plan Name",
+  "veg": {
+    "Lunedì": [
+      {
+        "slot": "Breakfast",
+        "kcal": 360,
+        "title": "Meal description",
+        "recipe": "1. Preparation step...",
+        "items": [
+          { "name": "Ingredient", "qty": 200, "unit": "g", "cat": "Verdura|Frutta|Proteine|Frigo|Forno|Dispensa", "price": 0.95 }
+        ]
+      }
+    ]
+  },
+  "omn": { "Lunedì": [ ... ] }
+}
+(Always use day keys: Lunedì, Martedì, Mercoledì, Giovedì, Venerdì, Sabato, Domenica).
+
+- For a WEEKLY WORKOUT (always include "kcalByDay" with estimated calories burned per active day, 0 on rest days):
+{
+  "name": "💪 Routine Name",
+  "subtitle": "Goal and rest times",
+  "kcalByDay": {
+    "Lunedì": 240, "Martedì": 0, "Mercoledì": 260, "Giovedì": 0, "Venerdì": 230, "Sabato": 0, "Domenica": 0
+  },
+  "days": {
+    "Lunedì": [ { "name": "Exercise", "reps": "4x12", "desc": "Execution cue" } ],
+    "Martedì": [], "Mercoledì": [ ... ], "Giovedì": [], "Venerdì": [ ... ], "Sabato": [], "Domenica": []
+  }
+}`,
+        ai_prompt_image: `Analyze this image (photo/screenshot of a meal plan or workout sheet) and convert it ONLY into valid JSON code for the NutriFit Flow app (no extra text).
+
+1. If it is a MEAL PLAN, also estimate the average retail supermarket price in euros ("price") for each ingredient quantity (use "Frigo" for dairy, cheese, deli meats, and fresh pasta) and return:
+{
+  "name": "🥗 Plan from Photo",
+  "veg": {
+    "Lunedì": [
+      {
+        "slot": "Breakfast|Snack|Lunch|Dinner",
+        "kcal": 400,
+        "title": "Meal read from image",
+        "recipe": "1. Short preparation",
+        "items": [
+          { "name": "Ingredient", "qty": 100, "unit": "g|ml|pz", "cat": "Verdura|Frutta|Proteine|Frigo|Forno|Dispensa", "price": 1.35 }
+        ]
+      }
+    ]
+  }
+}
+(Use "veg", "omn", or both for day keys: Lunedì, Martedì, Mercoledì, Giovedì, Venerdì, Sabato, Domenica).
+
+2. If it is a WORKOUT ROUTINE, also estimate burned calories per active day ("kcalByDay") and return:
+{
+  "name": "💪 Routine from Photo",
+  "subtitle": "Routine notes",
+  "kcalByDay": {
+    "Lunedì": 220, "Martedì": 0, "Mercoledì": 220, "Giovedì": 0, "Venerdì": 220, "Sabato": 0, "Domenica": 0
+  },
+  "days": {
+    "Lunedì": [ { "name": "Exercise", "reps": "Sets x Reps", "desc": "Execution notes" } ],
+    "Martedì": [], "Mercoledì": [], "Giovedì": [], "Venerdì": [], "Sabato": [], "Domenica": []
+  }
+}`
+      },
+
+      fr: {
+        nav_menu: 'Menu',
+        nav_shop: 'Courses',
+        nav_workout: 'Workout',
+        nav_stats: 'Poids/Kcal',
+        nav_settings: 'Réglages',
+        sync_local: 'Local',
+        sync_cloud_ok: 'Cloud OK',
+        days_full: ['Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi', 'Dimanche'],
+        days_short: ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim'],
+        mode_veg_plan: '🌿 Plan Végétarien',
+        mode_omn_plan: '🥩 Plan Omnivore',
+        mode_veg_short: '🌿 Végétarien',
+        mode_omn_short: '🥩 Omnivore',
+        mode_both: '🔄 Les deux',
+        mode_both_badge: 'Vég + Omnivore',
+        header_veg_omn: 'Vég & Omnivore',
+        header_veg: 'Végétarien',
+        header_omn: 'Omnivore',
+        demo_diet_name: '⚠️ Plan Alimentaire Exemple (Démo)',
+        demo_diet_warn_title: '⚠️ AVIS : Plan Alimentaire Exemple (Non Médical)',
+        demo_diet_warn_body: 'Ce menu est uniquement un <strong>exemple de démonstration</strong> pour présenter les fonctions de l\'application. Importez votre programme personnalisé depuis <strong>Réglages</strong>.',
+        demo_diet_warn_btn: '📥 Importer votre Plan JSON',
+        meal_total: 'Total',
+        meal_registered: 'Enregistré',
+        meal_recipe: '👨‍🍳 Préparation',
+        meal_swap: '🔄 Remplacer',
+        meal_default_recipe: 'Préparation simple au naturel.',
+        shop_title: '🛒 Liste de Courses',
+        shop_cart: '💶 Panier',
+        shop_pcs: 'art.',
+        shop_est_total: 'Total estimé',
+        shop_all_days: '7 Jours',
+        shop_reset_days: 'Effacer jours',
+        shop_clear_cart: 'Vider le panier',
+        shop_custom_ph: 'Ajouter un article (ex. Café 250 g)...',
+        shop_select_day_hint: 'Sélectionnez au moins un jour pour générer la liste.',
+        shop_avg_ref: 'Prix moyen',
+        shop_extra_tag: 'Extra',
+        shop_manual_note: 'Ajouté manuellement',
+        shop_extra_cat: '📝 Articles Supplémentaires',
+        shop_in_cart: '🛒 Dans le Panier',
+        shop_total_lbl: 'Total',
+        cat_verdura: '🥬 Légumes Frais',
+        cat_frutta: '🍎 Fruits Frais',
+        cat_proteine: '🥩 Viandes & Alternatives Vég',
+        cat_frigo: '🧀 Rayon Frais (Produits Laitiers & Charcuterie)',
+        cat_forno: '🥖 Boulangerie &amp; Céréales',
+        cat_dispensa: '🥫 Épicerie &amp; Fruits Secs',
+        frigo_latte_yogurt: '🥛 Lait, Yaourts &amp; Desserts',
+        frigo_formaggi: '🧀 Fromages Frais &amp; Affinés',
+        frigo_salumi: '🥓 Charcuterie &amp; Traiteur',
+        frigo_paste_pronti: '🥟 Pâtes Fraîches, Œufs &amp; Plats Frais',
+        workout_title: '💪 Entraînement &amp; HIIT',
+        demo_wk_name: '⚠️ Programme Workout Exemple (Démo)',
+        demo_wk_sub: 'Programme basique de démonstration • Exemple des fonctions',
+        demo_wk_warn_title: '⚠️ AVIS : Programme Workout Exemple (Démo)',
+        demo_wk_warn_body: 'Ce programme contient uniquement des <strong>exercices de démonstration basiques</strong>. Il n\'est pas adapté à votre condition physique : importez votre programme depuis <strong>Réglages</strong>.',
+        demo_wk_warn_btn: '📥 Importer votre Programme JSON',
+        timer_label: 'Minuteur Série / HIIT',
+        timer_start: '▶ Démarrer',
+        timer_resume: '▶ Reprendre',
+        timer_pause: '⏸ Pause',
+        timer_restart: '↻ Relancer',
+        wk_est_session: 'Estimation séance',
+        wk_done_btn: 'Séance terminée',
+        wk_log_btn: 'Enregistrer -{kcal} kcal brûlées',
+        wk_rest_title: '🧘 Jour de Repos / Récupération Active',
+        wk_rest_desc: 'Aucun exercice prévu pour ce jour.',
+        stats_weight_title: '⚖️ Poids Corporel &amp; Objectif',
+        stats_cur_weight: 'Actuel (kg)',
+        stats_goal_weight: 'Objectif (kg)',
+        stats_avg_kcal: 'Moy. Kcal/j',
+        stats_no_weight: 'Aucune pesée',
+        stats_to_goal: 'de l\'objectif',
+        stats_weight_ph: 'Nouveau poids (ex. 72.4)',
+        stats_goal_ph: 'Objectif (ex. 70.0)',
+        stats_save_weight: 'Enregistrer Poids',
+        stats_save_goal: 'Objectif',
+        stats_weight_chart_empty: 'Enregistrez au moins 2 pesées pour afficher le graphique.',
+        stats_cal_title: '🔥 Journal Bilan Calorique',
+        stats_today: 'Aujourd\'hui',
+        stats_kcal_in_ph: 'Kcal consommées (ex. 1750)',
+        stats_kcal_out_ph: 'Kcal brûlées (ex. 320)',
+        stats_log_day: 'Enregistrer la Journée',
+        stats_cal_in_lbl: 'Consommées',
+        stats_cal_out_lbl: 'Brûlées',
+        stats_cal_in_full: 'Kcal Consommées',
+        stats_cal_out_full: 'Kcal Brûlées',
+        stats_cal_chart_empty: 'Ajoutez des repas depuis le Menu ou des séances depuis Workout pour voir le graphique.',
+        set_plans_title: '📚 Plans &amp; Programmes Workout',
+        set_ai_guide: '🤖 Guide JSON IA',
+        set_import_json: '📥 Importer JSON',
+        set_diet_box: '🥗 Plan Alimentaire Actif',
+        set_wk_box: '💪 Programme Workout Actif',
+        set_del_diet_tip: 'Supprimer le plan alimentaire sélectionné',
+        set_del_wk_tip: 'Supprimer le programme workout sélectionné',
+        count_plan_1: '1 plan',
+        count_plan_n: '{n} plans',
+        count_wk_1: '1 programme',
+        count_wk_n: '{n} programmes',
+        set_theme_title: '🎨 Apparence &amp; Couleurs du Thème',
+        theme_dark: '🌙 Sombre',
+        theme_light: '☀️ Clair',
+        theme_auto: '📱 Auto',
+        theme_custom: 'Personnalisé',
+        theme_primary: 'Primaire',
+        theme_accent: 'Accent',
+        theme_reset: '↩️ Rétablir les Couleurs par Défaut',
+        preset_emerald_sky: 'Émeraude &amp; Ciel',
+        preset_ocean_mint: 'Océan &amp; Menthe',
+        preset_sunset_amber: 'Coucher &amp; Ambre',
+        preset_violet_rose: 'Violet &amp; Rose',
+        preset_forest_gold: 'Forêt &amp; Or',
+        preset_crimson_ice: 'Rubis &amp; Glace',
+        set_cloud_title: '☁️ Compte Google &amp; Synchro Cloud',
+        cloud_desc: 'Connectez-vous avec Google pour synchroniser repas, courses, séances et poids entre mobile et PC.',
+        cloud_signin: '🔐 Se connecter avec Google',
+        cloud_user_fallback: 'Utilisateur Google',
+        cloud_save_now: '⬆️ Sauvegarder',
+        cloud_signout: 'Déconnexion',
+        set_shared_title: '🤝 Espace Partagé',
+        shared_disconnected: 'Non connecté',
+        shared_connected: 'Connecté',
+        shared_desc: 'Partagez liste de courses et repas en temps réel via le code d\'invitation <strong>NF-XXXXXX</strong>.',
+        shared_create: '➕ Générer un Nouveau Code',
+        shared_join_ph: 'Code (ex. NF-A8K2)',
+        shared_join_btn: 'Rejoindre',
+        shared_active_lbl: 'Code Espace Actif',
+        shared_copy: '📋 Copier',
+        shared_leave: 'Déconnecter l\'Espace Partagé',
+        modal_del_title: '🗑️ Confirmer la Suppression',
+        modal_del_type_diet: '🥗 Plan Alimentaire',
+        modal_del_type_wk: '💪 Programme Workout',
+        modal_del_desc_multi: 'Voulez-vous vraiment supprimer définitivement cet élément ? Cette action est irréversible.',
+        modal_del_desc_last_diet: 'Voulez-vous vraiment supprimer ce plan ? Comme c\'est le seul enregistré, le <strong>Plan Alimentaire Exemple (Démo)</strong> sera restauré.',
+        modal_del_desc_last_wk: 'Voulez-vous vraiment supprimer ce programme ? Comme c\'est le seul enregistré, le <strong>Programme Workout Exemple (Démo)</strong> sera restauré.',
+        btn_cancel: 'Annuler',
+        btn_delete: '🗑️ Supprimer',
+        modal_ai_title: '🤖 Créer le JSON avec l\'IA',
+        modal_ai_intro: 'Utilisez Gemini, ChatGPT ou Claude pour générer un <strong>Plan Alimentaire</strong> (avec estimation des prix moyens en supermarché) ou un <strong>Programme Workout</strong> prêt à coller dans <em>📥 Importer JSON</em>.',
+        ai_s1_title: '✨ 1. Créer à partir de zéro avec l\'IA',
+        ai_s1_badge: 'Prompt prêt',
+        ai_s1_steps: '<li>Copiez le prompt ci-dessous et collez-le dans votre chat IA.</li><li>Modifiez le texte entre crochets selon vos objectifs (kcal, allergies, jours d\'entraînement).</li><li>Copiez le code JSON généré et collez-le dans <strong>📥 Importer JSON</strong>.</li>',
+        ai_s1_copy: '📋 Copier le Prompt "Créer de zéro"',
+        ai_s2_title: '📸 2. D\'une Image / Photo vers JSON',
+        ai_s2_badge: 'Photo → JSON',
+        ai_s2_steps: '<li>Importez la photo ou capture d\'écran de votre régime ou programme sportif dans le chat IA.</li><li>Collez le prompt ci-dessous avec l\'image et envoyez.</li><li>Copiez le code JSON extrait et chargez-le dans <strong>📥 Importer JSON</strong>.</li>',
+        ai_s2_copy: '📋 Copier le Prompt "Image vers JSON"',
+        ai_have_json: '📥 J\'ai déjà le JSON — Ouvrir l\'Import',
+        modal_paste_title: '📥 Importer le Code JSON',
+        modal_paste_desc: 'Collez ici le code JSON d\'un <strong>Plan Alimentaire</strong> ou d\'un <strong>Programme Workout</strong> : détection automatique.',
+        modal_paste_ph: 'Collez le texte JSON ici...',
+        modal_paste_apply: '✅ Appliquer et Charger',
+        modal_paste_clip: '📋 Coller',
+        modal_swap_title: '🔄 Remplacer le Plat',
+        swap_variant: 'Option',
+        swap_choose: 'Choisir ce plat',
+        toast_colors_reset: 'Couleurs rétablies',
+        toast_active: 'Actif : ',
+        toast_keep_one_diet: 'Au moins un plan doit rester actif',
+        toast_keep_one_wk: 'Au moins un programme doit rester actif',
+        toast_del_demo: 'Supprimé • Exemple restauré',
+        toast_del_diet: 'Plan alimentaire supprimé',
+        toast_del_wk: 'Programme workout supprimé',
+        toast_prompt_copied: 'Prompt copié !',
+        toast_pasted: 'Collé !',
+        toast_paste_hint: 'Maintenez appuyé dans le cadre ci-dessus et touchez "Coller".',
+        toast_json_ok: 'JSON importé avec succès !',
+        err_json_empty: 'Veuillez d\'abord coller un code JSON.',
+        err_json_invalid: 'JSON invalide.',
+        err_json_no_data: 'Le JSON ne contient aucun plan valide.',
+        err_json_prefix: 'Erreur JSON : ',
+        toast_no_meal_kcal: 'Aucune calorie indiquée pour ce repas',
+        toast_meal_added: '✅ +{kcal} kcal ajoutées aujourd\'hui !',
+        toast_meal_removed: '↩️ {kcal} kcal retirées d\'aujourd\'hui',
+        toast_swapped: 'Plat remplacé !',
+        toast_cart_cleared: 'Panier vidé',
+        toast_timer_done: '⏱️ Temps écoulé !',
+        toast_no_wk_kcal: 'Aucune calorie à enregistrer un jour de repos',
+        toast_wk_added: '🔥 +{kcal} kcal brûlées enregistrées !',
+        toast_wk_removed: '↩️ {kcal} kcal brûlées retirées',
+        toast_bad_weight: 'Poids invalide',
+        toast_weight_saved: 'Pesée enregistrée !',
+        toast_goal_saved: 'Objectif mis à jour',
+        toast_cal_saved: 'Enregistré au bilan !',
+        toast_cloud_saved: 'Sauvegardé sur le Cloud !',
+        toast_space_created: 'Espace {code} créé !',
+        toast_code_404: 'Code introuvable',
+        toast_space_joined: 'Connecté à {code}',
+        toast_space_left: 'Espace partagé déconnecté',
+        toast_code_copied: 'Code copié !',
+        demo_meals: {
+          colazione: 'Petit-déjeuner',
+          pranzo: 'Déjeuner',
+          cena: 'Dîner',
+          m1_title: '200 ml Lait + 40 g Flocons d\'avoine + 1 Pomme (Exemple)',
+          m1_recipe: '1. Versez le lait et ajoutez les flocons d\'avoine.\n2. Accompagnez d\'1 pomme.',
+          m2_omn_title: '70 g Riz + 120 g Blanc de poulet + 150 g Légumes variés (Exemple)',
+          m2_veg_title: '70 g Riz + 120 g Pois chiches + 150 g Légumes variés (Exemple)',
+          m2_recipe: '1. Faites cuire le riz et accompagnez de la source de protéines et des légumes.',
+          m3_omn_title: '120 g Filet de cabillaud + 50 g Pain + 150 g Salade verte (Exemple)',
+          m3_veg_title: '100 g Ricotta / Tofu + 50 g Pain + 150 g Salade verte (Exemple)',
+          m3_recipe: '1. Préparez un dîner léger d\'exemple avec salade.',
+          swap_tag: 'Exemple Démo',
+          swap_title: '70 g Pâtes + 100 g Légumineuses + 150 g Légumes (Exemple)',
+          swap_recipe: '1. Plat de démonstration pour tester le remplacement.',
+          i_latte: 'Lait / boisson végétale',
+          i_avena: 'Flocons d\'avoine',
+          i_mele: 'Pommes',
+          i_riso: 'Riz basmati / complet',
+          i_pollo: 'Blanc de poulet (frais)',
+          i_ceci: 'Pois chiches (égouttés)',
+          i_verdure: 'Légumes variés de saison',
+          i_merluzzo: 'Filet de cabillaud',
+          i_ricotta: 'Ricotta fraîche',
+          i_pane: 'Pain complet',
+          i_insalata: 'Salade verte',
+          i_pasta: 'Pâtes complètes',
+          i_legumi: 'Légumineuses variées'
+        },
+        demo_exercises: {
+          ex_desc: 'Exercice de démonstration.',
+          e1: 'Marche sur place / Échauffement (Exemple)',
+          e2: 'Pompes au mur (Exemple)',
+          e3: 'Gainage planche léger (Exemple)',
+          e4: 'Mobilité épaules et bras (Exemple)',
+          e5: 'Abdominaux crunch de base (Exemple)',
+          e6: 'Étirements complets (Exemple)',
+          e7: 'Respiration et retour au calme (Exemple)'
+        },
+        ai_prompt_scratch: `Génère UNIQUEMENT un code JSON valide (sans texte avant ni après) pour l'application NutriFit Flow.
+[Écris ici ta demande : ex. Régime hebdomadaire 1700 kcal végétarien et omnivore OU programme workout 4 jours + 3 jours repos].
+
+Utilise EXACTEMENT cette structure JSON (conserve les clés jours italiennes Lunedì..Domenica et catégories Verdura|Frutta|Proteine|Frigo|Forno|Dispensa) :
+- Pour un PLAN ALIMENTAIRE (inclus toujours "price" en euros estimé selon les prix moyens en supermarché pour la quantité indiquée) :
+{
+  "name": "🥗 Nom du Plan",
+  "veg": {
+    "Lunedì": [
+      {
+        "slot": "Petit-déjeuner",
+        "kcal": 360,
+        "title": "Description du repas",
+        "recipe": "1. Étape de préparation...",
+        "items": [
+          { "name": "Ingrédient", "qty": 200, "unit": "g", "cat": "Verdura|Frutta|Proteine|Frigo|Forno|Dispensa", "price": 0.95 }
+        ]
+      }
+    ]
+  },
+  "omn": { "Lunedì": [ ... ] }
+}
+(Utilise toujours les clés jours : Lunedì, Martedì, Mercoledì, Giovedì, Venerdì, Sabato, Domenica).
+
+- Pour un WORKOUT HEBDOMADAIRE (inclus toujours "kcalByDay" avec l'estimation des calories brûlées par jour actif, 0 les jours de repos) :
+{
+  "name": "💪 Nom du Programme",
+  "subtitle": "Objectif et temps de repos",
+  "kcalByDay": {
+    "Lunedì": 240, "Martedì": 0, "Mercoledì": 260, "Giovedì": 0, "Venerdì": 230, "Sabato": 0, "Domenica": 0
+  },
+  "days": {
+    "Lunedì": [ { "name": "Exercice", "reps": "4x12", "desc": "Consignes d'exécution" } ],
+    "Martedì": [], "Mercoledì": [ ... ], "Giovedì": [], "Venerdì": [ ... ], "Sabato": [], "Domenica": []
+  }
+}`,
+        ai_prompt_image: `Analyse cette image (photo/capture d'écran d'un plan alimentaire ou programme sportif) et convertis-la UNIQUEMENT en code JSON valide pour l'application NutriFit Flow (sans texte supplémentaire).
+
+1. S'il s'agit d'un PLAN ALIMENTAIRE, estime aussi le prix moyen en supermarché en euros ("price") pour chaque ingrédient (utilise "Frigo" pour produits laitiers, fromages, charcuterie et pâtes fraîches) et renvoie :
+{
+  "name": "🥗 Plan depuis Photo",
+  "veg": {
+    "Lunedì": [
+      {
+        "slot": "Petit-déjeuner|Collation|Déjeuner|Dîner",
+        "kcal": 400,
+        "title": "Repas lu sur l'image",
+        "recipe": "1. Préparation courte",
+        "items": [
+          { "name": "Ingrédient", "qty": 100, "unit": "g|ml|pz", "cat": "Verdura|Frutta|Proteine|Frigo|Forno|Dispensa", "price": 1.35 }
+        ]
+      }
+    ]
+  }
+}
+(Utilise "veg", "omn" ou les deux pour les clés jours : Lunedì, Martedì, Mercoledì, Giovedì, Venerdì, Sabato, Domenica).
+
+2. S'il s'agit d'un PROGRAMME WORKOUT, estime aussi les calories brûlées par jour actif ("kcalByDay") et renvoie :
+{
+  "name": "💪 Programme depuis Photo",
+  "subtitle": "Notes du programme",
+  "kcalByDay": {
+    "Lunedì": 220, "Martedì": 0, "Mercoledì": 220, "Giovedì": 0, "Venerdì": 220, "Sabato": 0, "Domenica": 0
+  },
+  "days": {
+    "Lunedì": [ { "name": "Exercice", "reps": "Séries x Répétitions", "desc": "Notes d'exécution" } ],
+    "Martedì": [], "Mercoledì": [], "Giovedì": [], "Venerdì": [], "Sabato": [], "Domenica": []
+  }
+}`
+      },
+
+      es: {
+        nav_menu: 'Menú',
+        nav_shop: 'Compra',
+        nav_workout: 'Entreno',
+        nav_stats: 'Peso/Kcal',
+        nav_settings: 'Ajustes',
+        sync_local: 'Local',
+        sync_cloud_ok: 'Cloud OK',
+        days_full: ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'],
+        days_short: ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'],
+        mode_veg_plan: '🌿 Plan Vegetariano',
+        mode_omn_plan: '🥩 Plan Omnívoro',
+        mode_veg_short: '🌿 Vegetariano',
+        mode_omn_short: '🥩 Omnívoro',
+        mode_both: '🔄 Ambos',
+        mode_both_badge: 'Veg + Omnívoro',
+        header_veg_omn: 'Veg & Omnívoro',
+        header_veg: 'Vegetariano',
+        header_omn: 'Omnívoro',
+        demo_diet_name: '⚠️ Plan Alimentario de Ejemplo (Demo)',
+        demo_diet_warn_title: '⚠️ AVISO: Plan Alimentario de Ejemplo (No Médico)',
+        demo_diet_warn_body: 'Este menú es solo un <strong>ejemplo demostrativo</strong> para mostrar las funciones de la app. Importa tu plan personalizado desde <strong>Ajustes</strong>.',
+        demo_diet_warn_btn: '📥 Importar tu Plan JSON',
+        meal_total: 'Total',
+        meal_registered: 'Registrado',
+        meal_recipe: '👨‍🍳 Preparación',
+        meal_swap: '🔄 Cambiar',
+        meal_default_recipe: 'Preparación sencilla al natural.',
+        shop_title: '🛒 Lista de la Compra',
+        shop_cart: '💶 Carrito',
+        shop_pcs: 'uds',
+        shop_est_total: 'Total estimado',
+        shop_all_days: '7 Días',
+        shop_reset_days: 'Limpiar días',
+        shop_clear_cart: 'Vaciar carrito',
+        shop_custom_ph: 'Añadir extra (ej. Café 250 g)...',
+        shop_select_day_hint: 'Selecciona al menos un día para generar la lista.',
+        shop_avg_ref: 'Precio medio',
+        shop_extra_tag: 'Extra',
+        shop_manual_note: 'Añadido a mano',
+        shop_extra_cat: '📝 Extras por Comprar',
+        shop_in_cart: '🛒 En el Carrito',
+        shop_total_lbl: 'Total',
+        cat_verdura: '🥬 Verdura Fresca',
+        cat_frutta: '🍎 Fruta Fresca',
+        cat_proteine: '🥩 Carnes y Alternativas Veg',
+        cat_frigo: '🧀 Refrigerados (Lácteos, Embutidos y Frescos)',
+        cat_forno: '🥖 Panadería y Cereales',
+        cat_dispensa: '🥫 Despensa y Frutos Secos',
+        frigo_latte_yogurt: '🥛 Leche, Yogures y Postres',
+        frigo_formaggi: '🧀 Quesos Frescos y Curados',
+        frigo_salumi: '🥓 Embutidos y Fiambres',
+        frigo_paste_pronti: '🥟 Pasta Fresca, Huevos y Platos Fríos',
+        workout_title: '💪 Entrenamiento y HIIT',
+        demo_wk_name: '⚠️ Rutina Workout de Ejemplo (Demo)',
+        demo_wk_sub: 'Rutina básica demostrativa • Ejemplo de funciones',
+        demo_wk_warn_title: '⚠️ AVISO: Rutina Workout de Ejemplo (Demo)',
+        demo_wk_warn_body: 'Esta rutina contiene solo <strong>ejercicios básicos de demostración</strong>. No está adaptada a tu condición física: carga tu rutina desde <strong>Ajustes</strong>.',
+        demo_wk_warn_btn: '📥 Importar tu Rutina JSON',
+        timer_label: 'Temporizador Serie / HIIT',
+        timer_start: '▶ Iniciar',
+        timer_resume: '▶ Reanudar',
+        timer_pause: '⏸ Pausa',
+        timer_restart: '↻ Reiniciar',
+        wk_est_session: 'Estimación sesión',
+        wk_done_btn: 'Entreno completado',
+        wk_log_btn: 'Registrar -{kcal} kcal quemadas',
+        wk_rest_title: '🧘 Día de Descanso / Recuperación Activa',
+        wk_rest_desc: 'No hay ejercicios programados para este día.',
+        stats_weight_title: '⚖️ Peso Corporal y Objetivo',
+        stats_cur_weight: 'Actual (kg)',
+        stats_goal_weight: 'Objetivo (kg)',
+        stats_avg_kcal: 'Media Kcal/día',
+        stats_no_weight: 'Sin registros',
+        stats_to_goal: 'para el objetivo',
+        stats_weight_ph: 'Nuevo peso (ej. 72.4)',
+        stats_goal_ph: 'Objetivo (ej. 70.0)',
+        stats_save_weight: 'Guardar Peso',
+        stats_save_goal: 'Objetivo',
+        stats_weight_chart_empty: 'Registra al menos 2 pesajes para ver el gráfico.',
+        stats_cal_title: '🔥 Diario Balance Calórico',
+        stats_today: 'Hoy',
+        stats_kcal_in_ph: 'Kcal ingeridas (ej. 1750)',
+        stats_kcal_out_ph: 'Kcal quemadas (ej. 320)',
+        stats_log_day: 'Registrar Jornada',
+        stats_cal_in_lbl: 'Ingeridas',
+        stats_cal_out_lbl: 'Quemadas',
+        stats_cal_in_full: 'Kcal Ingeridas',
+        stats_cal_out_full: 'Kcal Quemadas',
+        stats_cal_chart_empty: 'Añade comidas desde el Menú o sesiones desde Entreno para ver el gráfico.',
+        set_plans_title: '📚 Planes y Rutinas Workout',
+        set_ai_guide: '🤖 Guía JSON IA',
+        set_import_json: '📥 Importar JSON',
+        set_diet_box: '🥗 Plan Alimentario Activo',
+        set_wk_box: '💪 Rutina Workout Activa',
+        set_del_diet_tip: 'Eliminar plan alimentario seleccionado',
+        set_del_wk_tip: 'Eliminar rutina workout seleccionada',
+        count_plan_1: '1 plan',
+        count_plan_n: '{n} planes',
+        count_wk_1: '1 rutina',
+        count_wk_n: '{n} rutinas',
+        set_theme_title: '🎨 Apariencia y Colores del Tema',
+        theme_dark: '🌙 Oscuro',
+        theme_light: '☀️ Claro',
+        theme_auto: '📱 Auto',
+        theme_custom: 'Personalizado',
+        theme_primary: 'Primario',
+        theme_accent: 'Acento',
+        theme_reset: '↩️ Restablecer Colores Originales',
+        preset_emerald_sky: 'Esmeralda y Cielo',
+        preset_ocean_mint: 'Océano y Menta',
+        preset_sunset_amber: 'Atardecer y Ámbar',
+        preset_violet_rose: 'Violeta y Rosa',
+        preset_forest_gold: 'Bosque y Oro',
+        preset_crimson_ice: 'Rubí y Hielo',
+        set_cloud_title: '☁️ Cuenta Google y Cloud Sync',
+        cloud_desc: 'Inicia sesión con Google para sincronizar dieta, compra, entreno y peso entre móvil y PC.',
+        cloud_signin: '🔐 Iniciar sesión con Google',
+        cloud_user_fallback: 'Usuario Google',
+        cloud_save_now: '⬆️ Guardar ahora',
+        cloud_signout: 'Salir',
+        set_shared_title: '🤝 Espacio Compartido',
+        shared_disconnected: 'No conectado',
+        shared_connected: 'Conectado',
+        shared_desc: 'Comparte lista de la compra y dieta en tiempo real mediante el código <strong>NF-XXXXXX</strong>.',
+        shared_create: '➕ Generar Nuevo Código',
+        shared_join_ph: 'Código (ej. NF-A8K2)',
+        shared_join_btn: 'Unirse',
+        shared_active_lbl: 'Código Espacio Activo',
+        shared_copy: '📋 Copiar',
+        shared_leave: 'Desconectar Espacio Compartido',
+        modal_del_title: '🗑️ Confirmar Eliminación',
+        modal_del_type_diet: '🥗 Plan Alimentario',
+        modal_del_type_wk: '💪 Rutina Workout',
+        modal_del_desc_multi: '¿Seguro que quieres eliminar definitivamente este elemento? Esta acción no se puede deshacer.',
+        modal_del_desc_last_diet: '¿Seguro que quieres eliminar este plan? Al ser el único guardado, se restaurará el <strong>Plan Alimentario de Ejemplo (Demo)</strong>.',
+        modal_del_desc_last_wk: '¿Seguro que quieres eliminar esta rutina? Al ser la única guardada, se restaurará la <strong>Rutina Workout de Ejemplo (Demo)</strong>.',
+        btn_cancel: 'Cancelar',
+        btn_delete: '🗑️ Eliminar',
+        modal_ai_title: '🤖 Cómo crear el JSON con IA',
+        modal_ai_intro: 'Usa Gemini, ChatGPT o Claude para generar una <strong>Dieta</strong> (con estimación de precios medios en supermercado) o una <strong>Rutina Workout</strong> lista para pegar en <em>📥 Importar JSON</em>.',
+        ai_s1_title: '✨ 1. Crear desde cero con IA',
+        ai_s1_badge: 'Prompt listo',
+        ai_s1_steps: '<li>Copia el prompt de abajo y pégalo en tu chat de IA.</li><li>Edita el texto entre corchetes con tus objetivos (kcal, alergias, días de entreno).</li><li>Copia el código JSON generado y pégalo en <strong>📥 Importar JSON</strong>.</li>',
+        ai_s1_copy: '📋 Copiar Prompt "Crear desde cero"',
+        ai_s2_title: '📸 2. De Imagen / Foto a JSON',
+        ai_s2_badge: 'Foto → JSON',
+        ai_s2_steps: '<li>Sube la foto o captura de tu dieta o tabla de gimnasio en el chat de IA.</li><li>Pega el prompt de abajo junto con la imagen y envía.</li><li>Copia el código JSON extraído y cárgalo en <strong>📥 Importar JSON</strong>.</li>',
+        ai_s2_copy: '📋 Copiar Prompt "De Imagen a JSON"',
+        ai_have_json: '📥 Ya tengo el JSON — Abrir Importar',
+        modal_paste_title: '📥 Importar Código JSON',
+        modal_paste_desc: 'Pega aquí el código JSON de una <strong>Dieta</strong> o de una <strong>Rutina Workout</strong>: detección automática.',
+        modal_paste_ph: 'Pega aquí el texto JSON...',
+        modal_paste_apply: '✅ Aplicar y Cargar',
+        modal_paste_clip: '📋 Pegar',
+        modal_swap_title: '🔄 Cambiar Plato',
+        swap_variant: 'Opción',
+        swap_choose: 'Elegir este plato',
+        toast_colors_reset: 'Colores restablecidos',
+        toast_active: 'Activo: ',
+        toast_keep_one_diet: 'Debe quedar al menos un plan activo',
+        toast_keep_one_wk: 'Debe quedar al menos una rutina activa',
+        toast_del_demo: 'Eliminado • Ejemplo restaurado',
+        toast_del_diet: 'Plan alimentario eliminado',
+        toast_del_wk: 'Rutina workout eliminada',
+        toast_prompt_copied: '¡Prompt copiado!',
+        toast_pasted: '¡Pegado!',
+        toast_paste_hint: 'Mantén pulsado en el cuadro superior y toca "Pegar".',
+        toast_json_ok: '¡JSON importado con éxito!',
+        err_json_empty: 'Pega primero un código JSON.',
+        err_json_invalid: 'JSON no válido.',
+        err_json_no_data: 'El JSON no contiene planes de dieta ni rutinas válidas.',
+        err_json_prefix: 'Error JSON: ',
+        toast_no_meal_kcal: 'No hay calorías indicadas para esta comida',
+        toast_meal_added: '✅ ¡+{kcal} kcal añadidas hoy!',
+        toast_meal_removed: '↩️ Eliminadas {kcal} kcal de hoy',
+        toast_swapped: '¡Plato cambiado!',
+        toast_cart_cleared: 'Carrito vaciado',
+        toast_timer_done: '⏱️ ¡Tiempo agotado!',
+        toast_no_wk_kcal: 'No hay calorías que registrar en día de descanso',
+        toast_wk_added: '🔥 ¡+{kcal} kcal quemadas registradas!',
+        toast_wk_removed: '↩️ Eliminadas {kcal} kcal quemadas',
+        toast_bad_weight: 'Peso no válido',
+        toast_weight_saved: '¡Pesaje guardado!',
+        toast_goal_saved: 'Objetivo actualizado',
+        toast_cal_saved: '¡Registrado en el balance!',
+        toast_cloud_saved: '¡Guardado en la Nube!',
+        toast_space_created: '¡Espacio {code} creado!',
+        toast_code_404: 'Código no encontrado',
+        toast_space_joined: 'Conectado a {code}',
+        toast_space_left: 'Espacio compartido desconectado',
+        toast_code_copied: '¡Código copiado!',
+        demo_meals: {
+          colazione: 'Desayuno',
+          pranzo: 'Comida',
+          cena: 'Cena',
+          m1_title: '200 ml Leche + 40 g Copos de avena + 1 Manzana (Ejemplo)',
+          m1_recipe: '1. Vierte la leche y añade los copos de avena.\n2. Acompaña con 1 manzana.',
+          m2_omn_title: '70 g Arroz + 120 g Pechuga de pollo + 150 g Verduras variadas (Ejemplo)',
+          m2_veg_title: '70 g Arroz + 120 g Garbanzos + 150 g Verduras variadas (Ejemplo)',
+          m2_recipe: '1. Cuece el arroz y acompaña con la fuente proteica y las verduras.',
+          m3_omn_title: '120 g Filete de merluza + 50 g Pan + 150 g Ensalada verde (Ejemplo)',
+          m3_veg_title: '100 g Ricotta / Tofu + 50 g Pan + 150 g Ensalada verde (Ejemplo)',
+          m3_recipe: '1. Prepara una cena ligera de ejemplo con ensalada.',
+          swap_tag: 'Ejemplo Demo',
+          swap_title: '70 g Pasta + 100 g Legumbres + 150 g Verduras (Ejemplo)',
+          swap_recipe: '1. Plato demostrativo para probar el cambio de comida.',
+          i_latte: 'Leche / bebida vegetal',
+          i_avena: 'Copos de avena',
+          i_mele: 'Manzanas',
+          i_riso: 'Arroz basmati / integral',
+          i_pollo: 'Pechuga de pollo (fresca)',
+          i_ceci: 'Garbanzos (escurridos)',
+          i_verdure: 'Verduras variadas de temporada',
+          i_merluzzo: 'Filete de merluza',
+          i_ricotta: 'Ricotta fresca',
+          i_pane: 'Pan integral',
+          i_insalata: 'Ensalada verde',
+          i_pasta: 'Pasta integral',
+          i_legumi: 'Legumbres variadas'
+        },
+        demo_exercises: {
+          ex_desc: 'Ejercicio demostrativo de ejemplo.',
+          e1: 'Caminata en el sitio / Calentamiento (Ejemplo)',
+          e2: 'Flexiones en pared (Ejemplo)',
+          e3: 'Plancha suave (Ejemplo)',
+          e4: 'Movilidad de hombros y brazos (Ejemplo)',
+          e5: 'Abdominales crunch básicos (Ejemplo)',
+          e6: 'Estiramientos completos (Ejemplo)',
+          e7: 'Respiración y vuelta a la calma (Ejemplo)'
+        },
+        ai_prompt_scratch: `Genera SOLO un código JSON válido (sin texto antes ni después) para la app NutriFit Flow.
+[Escribe aquí tu petición: ej. Dieta semanal 1700 kcal vegetariana y omnívora O rutina workout 4 días + 3 días descanso].
+
+Usa EXACTAMENTE esta estructura JSON (mantén las claves de días en italiano Lunedì..Domenica y categorías Verdura|Frutta|Proteine|Frigo|Forno|Dispensa):
+- Para una DIETA (incluye siempre "price" en euros con estimación del precio medio en supermercados para la cantidad indicada):
+{
+  "name": "🥗 Nombre del Plan",
+  "veg": {
+    "Lunedì": [
+      {
+        "slot": "Desayuno",
+        "kcal": 360,
+        "title": "Descripción comida",
+        "recipe": "1. Paso de preparación...",
+        "items": [
+          { "name": "Ingrediente", "qty": 200, "unit": "g", "cat": "Verdura|Frutta|Proteine|Frigo|Forno|Dispensa", "price": 0.95 }
+        ]
+      }
+    ]
+  },
+  "omn": { "Lunedì": [ ... ] }
+}
+(Usa siempre las claves de días: Lunedì, Martedì, Mercoledì, Giovedì, Venerdì, Sabato, Domenica).
+
+- Para un WORKOUT SEMANAL (incluye siempre "kcalByDay" con la estimación de calorías quemadas por día activo, 0 en días de descanso):
+{
+  "name": "💪 Nombre Rutina",
+  "subtitle": "Objetivo y tiempos de descanso",
+  "kcalByDay": {
+    "Lunedì": 240, "Martedì": 0, "Mercoledì": 260, "Giovedì": 0, "Venerdì": 230, "Sabato": 0, "Domenica": 0
+  },
+  "days": {
+    "Lunedì": [ { "name": "Ejercicio", "reps": "4x12", "desc": "Explicación ejecución" } ],
+    "Martedì": [], "Mercoledì": [ ... ], "Giovedì": [], "Venerdì": [ ... ], "Sabato": [], "Domenica": []
+  }
+}`,
+        ai_prompt_image: `Analiza esta imagen (foto/captura de una dieta o tabla de entrenamiento) y conviértela SOLO en un código JSON válido para la app NutriFit Flow (sin texto adicional).
+
+1. Si es una DIETA, estima también el precio medio en supermercados en euros ("price") para cada ingrediente (usa "Frigo" para lácteos, quesos, embutidos y pasta fresca) y devuelve:
+{
+  "name": "🥗 Plan desde Foto",
+  "veg": {
+    "Lunedì": [
+      {
+        "slot": "Desayuno|Merienda|Comida|Cena",
+        "kcal": 400,
+        "title": "Comida leída en la imagen",
+        "recipe": "1. Preparación breve",
+        "items": [
+          { "name": "Ingrediente", "qty": 100, "unit": "g|ml|pz", "cat": "Verdura|Frutta|Proteine|Frigo|Forno|Dispensa", "price": 1.35 }
+        ]
+      }
+    ]
+  }
+}
+(Usa "veg", "omn" o ambos para las claves de días: Lunedì, Martedì, Mercoledì, Giovedì, Venerdì, Sabato, Domenica).
+
+2. Si es una RUTINA WORKOUT, estima también las calorías quemadas por día activo ("kcalByDay") y devuelve:
+{
+  "name": "💪 Rutina desde Foto",
+  "subtitle": "Notas de la rutina",
+  "kcalByDay": {
+    "Lunedì": 220, "Martedì": 0, "Mercoledì": 220, "Giovedì": 0, "Venerdì": 220, "Sabato": 0, "Domenica": 0
+  },
+  "days": {
+    "Lunedì": [ { "name": "Ejercicio", "reps": "Series x Repeticiones", "desc": "Notas de ejecución" } ],
+    "Martedì": [], "Mercoledì": [], "Giovedì": [], "Venerdì": [], "Sabato": [], "Domenica": []
+  }
+}`
+      }
+    };
+
+    function detectSystemLanguage() {
+      const candidates = Array.isArray(navigator.languages) && navigator.languages.length
+        ? navigator.languages
+        : [navigator.language || navigator.userLanguage || 'en'];
+
+      for (const tag of candidates) {
+        const base = String(tag).toLowerCase().split('-')[0];
+        if (SUPPORTED_LANGS.includes(base)) return base;
+      }
+      return 'en';
+    }
+
+    let currentLang = detectSystemLanguage();
+
+    function t(key, vars = null) {
+      const dict = I18N[currentLang] || I18N.en;
+      let val = dict[key] !== undefined ? dict[key] : (I18N.en[key] !== undefined ? I18N.en[key] : key);
+      if (vars && typeof val === 'string') {
+        Object.keys(vars).forEach(k => {
+          val = val.replace(new RegExp(`\\{${k}\\}`, 'g'), vars[k]);
+        });
+      }
+      return val;
+    }
+
+    function getDayFullLabel(canonicalDay) {
+      const idx = DAYS_ORDER.indexOf(canonicalDay);
+      if (idx < 0) return canonicalDay;
+      return (I18N[currentLang]?.days_full?.[idx]) || canonicalDay;
+    }
+
+    function getDayShortLabel(idx) {
+      return (I18N[currentLang]?.days_short?.[idx]) || DAYS_SHORT[idx];
+    }
+
+    function syncDemoDataWithLanguage() {
+      const dm = t('demo_meals');
+      const de = t('demo_exercises');
+
+      const buildMeals = (isOmn) => [
+        {
+          slot: dm.colazione,
+          kcal: 300,
+          title: dm.m1_title,
+          recipe: dm.m1_recipe,
+          items: [
+            { name: dm.i_latte, qty: 200, unit: 'ml', cat: 'Frigo', price: 0.35 },
+            { name: dm.i_avena, qty: 40, unit: 'g', cat: 'Forno', price: 0.16 },
+            { name: dm.i_mele, qty: 1, unit: 'pz', cat: 'Frutta', price: 0.46 }
+          ]
+        },
+        {
+          slot: dm.pranzo,
+          kcal: 450,
+          title: isOmn ? dm.m2_omn_title : dm.m2_veg_title,
+          recipe: dm.m2_recipe,
+          items: [
+            { name: dm.i_riso, qty: 70, unit: 'g', cat: 'Forno', price: 0.23 },
+            isOmn
+              ? { name: dm.i_pollo, qty: 120, unit: 'g', cat: 'Proteine', price: 1.49 }
+              : { name: dm.i_ceci, qty: 120, unit: 'g', cat: 'Dispensa', price: 0.42 },
+            { name: dm.i_verdure, qty: 150, unit: 'g', cat: 'Verdura', price: 0.51 }
+          ]
+        },
+        {
+          slot: dm.cena,
+          kcal: 400,
+          title: isOmn ? dm.m3_omn_title : dm.m3_veg_title,
+          recipe: dm.m3_recipe,
+          items: [
+            isOmn
+              ? { name: dm.i_merluzzo, qty: 120, unit: 'g', cat: 'Proteine', price: 1.98 }
+              : { name: dm.i_ricotta, qty: 100, unit: 'g', cat: 'Frigo', price: 0.68 },
+            { name: dm.i_pane, qty: 50, unit: 'g', cat: 'Forno', price: 0.23 },
+            { name: dm.i_insalata, qty: 150, unit: 'g', cat: 'Verdura', price: 1.19 }
+          ]
+        }
+      ];
+
+      DEMO_DIET_PLAN.name = t('demo_diet_name');
+      DEMO_DIET_PLAN.veg = Object.fromEntries(DAYS_ORDER.map(d => [d, buildMeals(false)]));
+      DEMO_DIET_PLAN.omn = Object.fromEntries(DAYS_ORDER.map(d => [d, buildMeals(true)]));
+
+      DEMO_SWAP_MEALS[0] = {
+        tag: dm.swap_tag,
+        title: dm.swap_title,
+        kcal: 440,
+        recipe: dm.swap_recipe,
+        items: [
+          { name: dm.i_pasta, qty: 70, unit: 'g', cat: 'Forno', price: 0.16 },
+          { name: dm.i_legumi, qty: 100, unit: 'g', cat: 'Dispensa', price: 0.37 },
+          { name: dm.i_verdure, qty: 150, unit: 'g', cat: 'Verdura', price: 0.51 }
+        ]
+      };
+
+      DEMO_WORKOUT_PLAN.name = t('demo_wk_name');
+      DEMO_WORKOUT_PLAN.subtitle = t('demo_wk_sub');
+      DEMO_WORKOUT_PLAN.days = {
+        'Lunedì': [
+          { name: de.e1, reps: '3 min', desc: de.ex_desc },
+          { name: de.e2, reps: '3x10', desc: de.ex_desc },
+          { name: de.e3, reps: '3x20 sec', desc: de.ex_desc }
+        ],
+        'Martedì': [],
+        'Mercoledì': [
+          { name: de.e4, reps: '3x12', desc: de.ex_desc },
+          { name: de.e5, reps: '3x12', desc: de.ex_desc }
+        ],
+        'Giovedì': [],
+        'Venerdì': [
+          { name: de.e6, reps: '5 min', desc: de.ex_desc },
+          { name: de.e7, reps: '3 min', desc: de.ex_desc }
+        ],
+        'Sabato': [],
+        'Domenica': []
+      };
+
+      if (Array.isArray(appState.dietPlans)) {
+        const dIdx = appState.dietPlans.findIndex(p => p.id === DEMO_DIET_PLAN.id);
+        if (dIdx >= 0) appState.dietPlans[dIdx] = cloneObj(DEMO_DIET_PLAN);
+      }
+      if (appState.dietPlan && appState.dietPlan.id === DEMO_DIET_PLAN.id) {
+        appState.dietPlan = cloneObj(DEMO_DIET_PLAN);
+      }
+      if (Array.isArray(appState.workouts)) {
+        const wIdx = appState.workouts.findIndex(w => w.id === DEMO_WORKOUT_PLAN.id);
+        if (wIdx >= 0) appState.workouts[wIdx] = cloneObj(DEMO_WORKOUT_PLAN);
+      }
+      if (Array.isArray(appState.customSwapMeals) && appState.customSwapMeals.length === 1 && appState.customSwapMeals[0].items?.length === 3) {
+        appState.customSwapMeals = cloneObj(DEMO_SWAP_MEALS);
+      }
+    }
+
+    function applyStaticTranslations() {
+      document.documentElement.lang = currentLang;
+
+      document.getElementById('navLblMenu').textContent = t('nav_menu');
+      document.getElementById('navLblShop').textContent = t('nav_shop');
+      document.getElementById('navLblWorkout').textContent = t('nav_workout');
+      document.getElementById('navLblStats').textContent = t('nav_stats');
+      document.getElementById('navLblSettings').textContent = t('nav_settings');
+
+      document.getElementById('btnModeVeg').textContent = t('mode_veg_plan');
+      document.getElementById('btnModeOmn').textContent = t('mode_omn_plan');
+
+      document.getElementById('shopCardTitle').textContent = t('shop_title');
+      document.getElementById('btnShopModeVeg').textContent = t('mode_veg_short');
+      document.getElementById('btnShopModeOmn').textContent = t('mode_omn_short');
+      document.getElementById('btnShopModeBoth').textContent = t('mode_both');
+      document.getElementById('btnShopAllDays').textContent = t('shop_all_days');
+      document.getElementById('btnShopNoDays').textContent = t('shop_reset_days');
+      document.getElementById('btnShopClearCart').textContent = t('shop_clear_cart');
+      document.getElementById('customShopItem').placeholder = t('shop_custom_ph');
+
+      document.getElementById('workoutCardTitle').innerHTML = t('workout_title');
+      document.getElementById('timerLabel').textContent = t('timer_label');
+      if (!workoutTimerInterval) {
+        document.getElementById('btnTimerToggle').textContent = t('timer_start');
+      }
+
+      document.getElementById('weightCardTitle').innerHTML = t('stats_weight_title');
+      document.getElementById('kpiCurrentWeightLbl').textContent = t('stats_cur_weight');
+      document.getElementById('kpiGoalWeightLbl').textContent = t('stats_goal_weight');
+      document.getElementById('kpiAvgKcalLbl').textContent = t('stats_avg_kcal');
+      document.getElementById('inputWeight').placeholder = t('stats_weight_ph');
+      document.getElementById('inputGoalWeight').placeholder = t('stats_goal_ph');
+      document.getElementById('btnSaveWeight').textContent = t('stats_save_weight');
+      document.getElementById('btnSaveGoal').textContent = t('stats_save_goal');
+      document.getElementById('calorieCardTitle').textContent = t('stats_cal_title');
+      document.getElementById('inputKcalIn').placeholder = t('stats_kcal_in_ph');
+      document.getElementById('inputKcalOut').placeholder = t('stats_kcal_out_ph');
+      document.getElementById('btnLogCalorie').textContent = t('stats_log_day');
+
+      document.getElementById('settingsPlansTitle').innerHTML = t('set_plans_title');
+      document.getElementById('btnAiGuide').textContent = t('set_ai_guide');
+      document.getElementById('btnImportJson').textContent = t('set_import_json');
+      document.getElementById('settingsDietBoxTitle').textContent = t('set_diet_box');
+      document.getElementById('settingsWorkoutBoxTitle').textContent = t('set_wk_box');
+      document.getElementById('btnDeleteDiet').title = t('set_del_diet_tip');
+      document.getElementById('btnDeleteWorkout').title = t('set_del_wk_tip');
+
+      document.getElementById('settingsThemeTitle').innerHTML = t('set_theme_title');
+      document.getElementById('btnColorDark').textContent = t('theme_dark');
+      document.getElementById('btnColorLight').textContent = t('theme_light');
+      document.getElementById('btnColorAuto').textContent = t('theme_auto');
+      document.getElementById('lblPrimaryColor').textContent = t('theme_primary');
+      document.getElementById('lblAccentColor').textContent = t('theme_accent');
+      document.getElementById('btnResetTheme').textContent = t('theme_reset');
+
+      document.getElementById('settingsCloudTitle').innerHTML = t('set_cloud_title');
+      document.getElementById('authSignedOutDesc').textContent = t('cloud_desc');
+      document.getElementById('btnGoogleSignIn').textContent = t('cloud_signin');
+      document.getElementById('btnCloudPushNow').textContent = t('cloud_save_now');
+      document.getElementById('btnGoogleSignOut').textContent = t('cloud_signout');
+
+      document.getElementById('settingsSharedTitle').textContent = t('set_shared_title');
+      document.getElementById('sharedSpaceDesc').innerHTML = t('shared_desc');
+      document.getElementById('btnCreateShared').textContent = t('shared_create');
+      document.getElementById('inputJoinCode').placeholder = t('shared_join_ph');
+      document.getElementById('btnJoinShared').textContent = t('shared_join_btn');
+      document.getElementById('lblActiveSpaceCode').textContent = t('shared_active_lbl');
+      document.getElementById('btnCopyInvite').textContent = t('shared_copy');
+      document.getElementById('btnLeaveShared').textContent = t('shared_leave');
+
+      document.getElementById('modalConfirmTitle').textContent = t('modal_del_title');
+      document.getElementById('btnConfirmCancel').textContent = t('btn_cancel');
+      document.getElementById('btnConfirmDelete').textContent = t('btn_delete');
+
+      document.getElementById('modalAiGuideTitle').textContent = t('modal_ai_title');
+      document.getElementById('modalAiGuideIntro').innerHTML = t('modal_ai_intro');
+      document.getElementById('aiStep1Title').textContent = t('ai_s1_title');
+      document.getElementById('aiStep1Badge').textContent = t('ai_s1_badge');
+      document.getElementById('aiStep1List').innerHTML = t('ai_s1_steps');
+      document.getElementById('btnCopyScratchPrompt').textContent = t('ai_s1_copy');
+      document.getElementById('aiStep2Title').textContent = t('ai_s2_title');
+      document.getElementById('aiStep2Badge').textContent = t('ai_s2_badge');
+      document.getElementById('aiStep2List').innerHTML = t('ai_s2_steps');
+      document.getElementById('btnCopyImagePrompt').textContent = t('ai_s2_copy');
+      document.getElementById('btnAiAlreadyHaveJson').textContent = t('ai_have_json');
+
+      document.getElementById('modalPasteTitle').textContent = t('modal_paste_title');
+      document.getElementById('modalPasteDesc').innerHTML = t('modal_paste_desc');
+      document.getElementById('pasteJsonTextarea').placeholder = t('modal_paste_ph');
+      document.getElementById('btnApplyJson').textContent = t('modal_paste_apply');
+      document.getElementById('btnPasteClipboard').textContent = t('modal_paste_clip');
+
+      document.getElementById('modalSwapTitle').textContent = t('modal_swap_title');
+    }
+
+    function applySystemLanguageChange() {
+      currentLang = detectSystemLanguage();
+      syncDemoDataWithLanguage();
+      applyStaticTranslations();
+      renderThemeSettingsUI();
+      renderSettingsPlansUI();
+      renderMenuView();
+      renderShoppingView();
+      renderWorkoutView();
+      renderStatsView();
+      updateAuthUI();
+    }
+
+    window.addEventListener('languagechange', applySystemLanguageChange);
+
+    /* ==========================================================================
+       2. FIREBASE INIT
     ========================================================================== */
     const DEFAULT_FIREBASE_CONFIG = {
       apiKey: "AIzaSyAzIkKN1AF7cU_9Xf1EHOKdmuwFXGOGRv4",
@@ -1244,7 +2691,7 @@
     }
 
     /* ==========================================================================
-       2. COSTANTI, PREZZI MEDI GDO ITALIA, PROMPT AI & DATI DEMO
+       3. COSTANTI, PREZZI MEDI & DATI DEMO
     ========================================================================== */
     const DAYS_ORDER = ['Lunedì', 'Martedì', 'Mercoledì', 'Giovedì', 'Venerdì', 'Sabato', 'Domenica'];
     const DAYS_SHORT = ['Lun', 'Mar', 'Mer', 'Gio', 'Ven', 'Sab', 'Dom'];
@@ -1252,36 +2699,36 @@
     const STORAGE_KEY = 'nutrifit_flow_state_v20';
 
     const AVG_GDO_UNIT_PRICES = [
-      { keywords: ['pollo', 'petto di pollo'], unitPrice: 12.40, per: 'kg' },
-      { keywords: ['tacchino'], unitPrice: 12.90, per: 'kg' },
-      { keywords: ['merluzzo', 'nasello'], unitPrice: 16.50, per: 'kg' },
-      { keywords: ['salmone'], unitPrice: 23.90, per: 'kg' },
-      { keywords: ['tonno'], unitPrice: 14.80, per: 'kg' },
-      { keywords: ['manzo', 'vitello'], unitPrice: 18.20, per: 'kg' },
-      { keywords: ['prosciutto', 'bresaola', 'fesa', 'affettat', 'salum', 'speck', 'mortadella', 'salame'], unitPrice: 21.50, per: 'kg' },
-      { keywords: ['uov'], unitPrice: 0.39, per: 'pz' },
-      { keywords: ['latte', 'bevanda vegetale', 'kefir'], unitPrice: 1.75, per: 'L' },
-      { keywords: ['yogurt', 'skyr'], unitPrice: 5.40, per: 'kg' },
+      { keywords: ['pollo', 'petto di pollo', 'chicken', 'poulet'], unitPrice: 12.40, per: 'kg' },
+      { keywords: ['tacchino', 'turkey', 'dinde', 'pavo'], unitPrice: 12.90, per: 'kg' },
+      { keywords: ['merluzzo', 'nasello', 'cod', 'cabillaud', 'merluza'], unitPrice: 16.50, per: 'kg' },
+      { keywords: ['salmone', 'salmon', 'saumon', 'salmón'], unitPrice: 23.90, per: 'kg' },
+      { keywords: ['tonno', 'tuna', 'thon', 'atún'], unitPrice: 14.80, per: 'kg' },
+      { keywords: ['manzo', 'vitello', 'beef', 'boeuf', 'ternera'], unitPrice: 18.20, per: 'kg' },
+      { keywords: ['prosciutto', 'bresaola', 'fesa', 'affettat', 'salum', 'speck', 'mortadella', 'salame', 'ham', 'jambon', 'jamón'], unitPrice: 21.50, per: 'kg' },
+      { keywords: ['uov', 'egg', 'oeuf', 'œuf', 'huevo'], unitPrice: 0.39, per: 'pz' },
+      { keywords: ['latte', 'bevanda vegetale', 'kefir', 'milk', 'lait', 'leche'], unitPrice: 1.75, per: 'L' },
+      { keywords: ['yogurt', 'skyr', 'yaourt', 'yogur'], unitPrice: 5.40, per: 'kg' },
       { keywords: ['ricotta'], unitPrice: 6.80, per: 'kg' },
       { keywords: ['mozzarella', 'fiocchi di latte', 'stracchino', 'robiola', 'philadelphia', 'spalmabil'], unitPrice: 9.60, per: 'kg' },
-      { keywords: ['parmigiano', 'grana', 'pecorino', 'formaggi', 'scamorza', 'feta'], unitPrice: 18.50, per: 'kg' },
+      { keywords: ['parmigiano', 'grana', 'pecorino', 'formaggi', 'scamorza', 'feta', 'cheese', 'fromage', 'queso'], unitPrice: 18.50, per: 'kg' },
       { keywords: ['pasta fresca', 'gnocchi', 'ravioli', 'tortellini', 'sfoglia'], unitPrice: 6.90, per: 'kg' },
       { keywords: ['tofu', 'tempeh', 'hummus'], unitPrice: 9.80, per: 'kg' },
-      { keywords: ['avena', 'fiocchi'], unitPrice: 3.90, per: 'kg' },
-      { keywords: ['riso'], unitPrice: 3.25, per: 'kg' },
-      { keywords: ['pasta'], unitPrice: 2.35, per: 'kg' },
-      { keywords: ['pane'], unitPrice: 4.60, per: 'kg' },
+      { keywords: ['avena', 'fiocchi', 'oats', 'avoine'], unitPrice: 3.90, per: 'kg' },
+      { keywords: ['riso', 'rice', 'riz', 'arroz'], unitPrice: 3.25, per: 'kg' },
+      { keywords: ['pasta', 'pâtes'], unitPrice: 2.35, per: 'kg' },
+      { keywords: ['pane', 'bread', 'pain', 'pan'], unitPrice: 4.60, per: 'kg' },
       { keywords: ['gallette', 'fette biscottate'], unitPrice: 6.20, per: 'kg' },
-      { keywords: ['ceci'], unitPrice: 3.50, per: 'kg' },
-      { keywords: ['lenticchie', 'fagioli', 'cannellini', 'piselli', 'legumi'], unitPrice: 3.65, per: 'kg' },
-      { keywords: ['mela', 'mele'], unitPrice: 2.55, per: 'kg' },
-      { keywords: ['banana', 'banane'], unitPrice: 2.15, per: 'kg' },
-      { keywords: ['aranc', 'pera', 'pere', 'kiwi'], unitPrice: 2.90, per: 'kg' },
-      { keywords: ['insalata', 'lattuga', 'valeriana', 'rucola'], unitPrice: 7.90, per: 'kg' },
-      { keywords: ['zucchin', 'carot', 'pomodor', 'broccol', 'spinac', 'verdur'], unitPrice: 3.40, per: 'kg' },
-      { keywords: ['patat'], unitPrice: 1.95, per: 'kg' },
-      { keywords: ['olio'], unitPrice: 10.90, per: 'L' },
-      { keywords: ['mandorl', 'noci', 'nocciole', 'frutta secca'], unitPrice: 15.90, per: 'kg' }
+      { keywords: ['ceci', 'chickpeas', 'pois chiches', 'garbanzos'], unitPrice: 3.50, per: 'kg' },
+      { keywords: ['lenticchie', 'fagioli', 'cannellini', 'piselli', 'legumi', 'legumes', 'légumineuses', 'legumbres'], unitPrice: 3.65, per: 'kg' },
+      { keywords: ['mela', 'mele', 'apple', 'pomme', 'manzana'], unitPrice: 2.55, per: 'kg' },
+      { keywords: ['banana', 'banane', 'plátano'], unitPrice: 2.15, per: 'kg' },
+      { keywords: ['aranc', 'pera', 'pere', 'kiwi', 'orange', 'naranja'], unitPrice: 2.90, per: 'kg' },
+      { keywords: ['insalata', 'lattuga', 'valeriana', 'rucola', 'salad', 'salade', 'ensalada'], unitPrice: 7.90, per: 'kg' },
+      { keywords: ['zucchin', 'carot', 'pomodor', 'broccol', 'spinac', 'verdur', 'vegetabl', 'légume'], unitPrice: 3.40, per: 'kg' },
+      { keywords: ['patat', 'potato', 'pomme de terre'], unitPrice: 1.95, per: 'kg' },
+      { keywords: ['olio', 'oil', 'huile', 'aceite'], unitPrice: 10.90, per: 'L' },
+      { keywords: ['mandorl', 'noci', 'nocciole', 'frutta secca', 'nuts', 'almond'], unitPrice: 15.90, per: 'kg' }
     ];
 
     const CATEGORY_GDO_FALLBACK_PRICE = {
@@ -1294,216 +2741,58 @@
     };
 
     const FRIGO_SUBGROUPS = [
-      { id: 'latte_yogurt', title: '🥛 Latte, Yogurt &amp; Dessert' },
-      { id: 'formaggi', title: '🧀 Formaggi Freschi &amp; Stagionati' },
-      { id: 'salumi', title: '🥓 Salumi &amp; Affettati' },
-      { id: 'paste_pronti', title: '🥟 Paste Fresche, Uova &amp; Pronti Frigo' }
+      { id: 'latte_yogurt', titleKey: 'frigo_latte_yogurt' },
+      { id: 'formaggi', titleKey: 'frigo_formaggi' },
+      { id: 'salumi', titleKey: 'frigo_salumi' },
+      { id: 'paste_pronti', titleKey: 'frigo_paste_pronti' }
     ];
-
-    const AI_PROMPT_FROM_SCRATCH = `Genera SOLO un codice JSON valido (senza testo prima o dopo) per l'app NutriFit Flow.
-[Scrivi qui la tua richiesta: es. Dieta settimanale 1700 kcal vegetariana e onnivora OPPURE scheda workout settimanale 4 giorni + 3 giorni riposo].
-
-Usa ESATTAMENTE questa struttura JSON:
-- Per una DIETA (includi sempre "price" in euro basato esclusivamente sui prezzi medi al dettaglio della GDO italiana - supermercati e ipermercati, senza mercati rionali - per la quantità indicata; assegna "Frigo" a latticini, formaggi, salumi/affettati e paste fresche):
-{
-  "name": "🥗 Nome Piano",
-  "veg": {
-    "Lunedì": [
-      {
-        "slot": "Colazione",
-        "kcal": 360,
-        "title": "Descrizione pasto",
-        "recipe": "1. Passaggio preparazione...",
-        "items": [
-          { "name": "Ingrediente", "qty": 200, "unit": "g", "cat": "Verdura|Frutta|Proteine|Frigo|Forno|Dispensa", "price": 0.95 }
-        ]
-      }
-    ]
-  },
-  "omn": { "Lunedì": [ ... ] }
-}
-(Compila per tutti i giorni: Lunedì, Martedì, Mercoledì, Giovedì, Venerdì, Sabato, Domenica).
-
-- Per un WORKOUT SETTIMANALE (includi sempre "kcalByDay" con la stima delle calorie bruciate per ciascun giorno di allenamento, 0 nei giorni di riposo):
-{
-  "name": "💪 Nome Scheda",
-  "subtitle": "Obiettivo e tempi recupero",
-  "kcalByDay": {
-    "Lunedì": 240,
-    "Martedì": 0,
-    "Mercoledì": 260,
-    "Giovedì": 0,
-    "Venerdì": 230,
-    "Sabato": 0,
-    "Domenica": 0
-  },
-  "days": {
-    "Lunedì": [ { "name": "Esercizio", "reps": "4x12", "desc": "Spiegazione esecuzione" } ],
-    "Martedì": [],
-    "Mercoledì": [ ... ],
-    "Giovedì": [],
-    "Venerdì": [ ... ],
-    "Sabato": [],
-    "Domenica": []
-  }
-}`;
-
-    const AI_PROMPT_FROM_IMAGE = `Analizza questa immagine (foto/screenshot di una dieta o scheda allenamento) e convertila SOLO in un codice JSON valido per l'app NutriFit Flow (senza testo aggiuntivo).
-
-1. Se è una DIETA, stima anche il prezzo medio al dettaglio nella sola GDO italiana (supermercati/ipermercati, esclusi mercati rionali) in euro ("price") per la quantità di ogni ingrediente (usa "Frigo" per latticini, formaggi, affettati e paste fresche) e restituisci:
-{
-  "name": "🥗 Piano da Foto",
-  "veg": {
-    "Lunedì": [
-      {
-        "slot": "Colazione|Spuntino Mattina|Pranzo|Spuntino Pomeriggio|Cena",
-        "kcal": 400,
-        "title": "Pasto letto nell'immagine",
-        "recipe": "1. Procedimento breve",
-        "items": [
-          { "name": "Ingrediente", "qty": 100, "unit": "g|ml|pz", "cat": "Verdura|Frutta|Proteine|Frigo|Forno|Dispensa", "price": 1.35 }
-        ]
-      }
-    ]
-  }
-}
-(Usa "veg", "omn" o entrambi per i giorni da Lunedì a Domenica).
-
-2. Se è una SCHEDA WORKOUT, stima anche le calorie bruciate per ogni giorno attivo ("kcalByDay") e restituisci:
-{
-  "name": "💪 Scheda da Foto",
-  "subtitle": "Note scheda",
-  "kcalByDay": {
-    "Lunedì": 220, "Martedì": 0, "Mercoledì": 220, "Giovedì": 0, "Venerdì": 220, "Sabato": 0, "Domenica": 0
-  },
-  "days": {
-    "Lunedì": [ { "name": "Esercizio", "reps": "Serie x Ripetizioni", "desc": "Note esecuzione" } ],
-    "Martedì": [], "Mercoledì": [], "Giovedì": [], "Venerdì": [], "Sabato": [], "Domenica": []
-  }
-}`;
 
     const THEME_PRESETS = [
-      { id: 'emerald-sky', name: 'Smeraldo &amp; Cielo', primary: '#10b981', accent: '#38bdf8' },
-      { id: 'ocean-mint', name: 'Oceano &amp; Menta', primary: '#0ea5e9', accent: '#2dd4bf' },
-      { id: 'sunset-amber', name: 'Tramonto &amp; Ambra', primary: '#f97316', accent: '#fbbf24' },
-      { id: 'violet-rose', name: 'Viola &amp; Rosa', primary: '#8b5cf6', accent: '#f472b6' },
-      { id: 'forest-gold', name: 'Bosco &amp; Oro', primary: '#22c55e', accent: '#eab308' },
-      { id: 'crimson-ice', name: 'Rubino &amp; Ghiaccio', primary: '#f43f5e', accent: '#60a5fa' }
+      { id: 'emerald-sky', nameKey: 'preset_emerald_sky', primary: '#10b981', accent: '#38bdf8' },
+      { id: 'ocean-mint', nameKey: 'preset_ocean_mint', primary: '#0ea5e9', accent: '#2dd4bf' },
+      { id: 'sunset-amber', nameKey: 'preset_sunset_amber', primary: '#f97316', accent: '#fbbf24' },
+      { id: 'violet-rose', nameKey: 'preset_violet_rose', primary: '#8b5cf6', accent: '#f472b6' },
+      { id: 'forest-gold', nameKey: 'preset_forest_gold', primary: '#22c55e', accent: '#eab308' },
+      { id: 'crimson-ice', nameKey: 'preset_crimson_ice', primary: '#f43f5e', accent: '#60a5fa' }
     ];
-
-    function buildDemoDayMeals(isOmn) {
-      return [
-        {
-          slot: 'Colazione',
-          kcal: 300,
-          title: '200 ml di Latte + 40 g di Fiocchi d\'avena + 1 Mela (Esempio)',
-          recipe: '1. Versa il latte e aggiungi i fiocchi d\'avena.\n2. Accompagna con 1 mela.',
-          items: [
-            { name: 'Latte / bevanda vegetale', qty: 200, unit: 'ml', cat: 'Frigo', price: 0.35 },
-            { name: 'Fiocchi d\'avena', qty: 40, unit: 'g', cat: 'Forno', price: 0.16 },
-            { name: 'Mele', qty: 1, unit: 'pz', cat: 'Frutta', price: 0.46 }
-          ]
-        },
-        {
-          slot: 'Pranzo',
-          kcal: 450,
-          title: isOmn
-            ? '70 g di Riso + 120 g di Petto di pollo + 150 g di Verdure miste (Esempio)'
-            : '70 g di Riso + 120 g di Ceci + 150 g di Verdure miste (Esempio)',
-          recipe: '1. Cuoci il riso e accompagna con la fonte proteica e le verdure.',
-          items: [
-            { name: 'Riso basmati / integrale', qty: 70, unit: 'g', cat: 'Forno', price: 0.23 },
-            isOmn
-              ? { name: 'Petto di pollo (fresco)', qty: 120, unit: 'g', cat: 'Proteine', price: 1.49 }
-              : { name: 'Ceci (scolati)', qty: 120, unit: 'g', cat: 'Dispensa', price: 0.42 },
-            { name: 'Verdure miste di stagione', qty: 150, unit: 'g', cat: 'Verdura', price: 0.51 }
-          ]
-        },
-        {
-          slot: 'Cena',
-          kcal: 400,
-          title: isOmn
-            ? '120 g di Pesce / Merluzzo + 50 g di Pane + 150 g di Insalata (Esempio)'
-            : '100 g di Ricotta / Tofu + 50 g di Pane + 150 g di Insalata (Esempio)',
-          recipe: '1. Prepara una cena leggera di esempio con contorno.',
-          items: [
-            isOmn
-              ? { name: 'Filetto di merluzzo', qty: 120, unit: 'g', cat: 'Proteine', price: 1.98 }
-              : { name: 'Ricotta fresca', qty: 100, unit: 'g', cat: 'Frigo', price: 0.68 },
-            { name: 'Pane integrale', qty: 50, unit: 'g', cat: 'Forno', price: 0.23 },
-            { name: 'Insalata verde', qty: 150, unit: 'g', cat: 'Verdura', price: 1.19 }
-          ]
-        }
-      ];
-    }
 
     const DEMO_DIET_PLAN = {
       id: 'demo-facsimile-diet',
       isDemo: true,
-      name: '⚠️ Piano Alimentare Fac-Simile (Demo)',
-      veg: Object.fromEntries(DAYS_ORDER.map(d => [d, buildDemoDayMeals(false)])),
-      omn: Object.fromEntries(DAYS_ORDER.map(d => [d, buildDemoDayMeals(true)]))
+      name: '',
+      veg: {},
+      omn: {}
     };
 
-    const DEMO_SWAP_MEALS = [
-      {
-        tag: 'Demo Fac-Simile',
-        title: '70 g di Pasta + 100 g di Legumi + 150 g di Verdure (Esempio)',
-        kcal: 440,
-        recipe: '1. Piatto dimostrativo per testare la funzione di sostituzione.',
-        items: [
-          { name: 'Pasta integrale', qty: 70, unit: 'g', cat: 'Forno', price: 0.16 },
-          { name: 'Legumi misti', qty: 100, unit: 'g', cat: 'Dispensa', price: 0.37 },
-          { name: 'Verdure miste di stagione', qty: 150, unit: 'g', cat: 'Verdura', price: 0.51 }
-        ]
-      }
-    ];
+    const DEMO_SWAP_MEALS = [{}];
 
     const DEMO_WORKOUT_PLAN = {
       id: 'demo-facsimile-workout',
       isDemo: true,
-      name: '⚠️ Scheda Workout Fac-Simile (Demo)',
-      subtitle: 'Scheda dimostrativa basic • Esempio per mostrare le funzioni dell\'app',
+      name: '',
+      subtitle: '',
       kcalByDay: { 'Lunedì': 140, 'Martedì': 0, 'Mercoledì': 110, 'Giovedì': 0, 'Venerdì': 90, 'Sabato': 0, 'Domenica': 0 },
-      days: {
-        'Lunedì': [
-          { name: 'Camminata sul posto / Riscaldamento (Esempio)', reps: '3 min', desc: 'Esercizio dimostrativo di esempio.' },
-          { name: 'Piegamenti al muro (Esempio)', reps: '3x10', desc: 'Esercizio dimostrativo di esempio.' },
-          { name: 'Plank leggero (Esempio)', reps: '3x20 sec', desc: 'Esercizio dimostrativo di esempio.' }
-        ],
-        'Martedì': [],
-        'Mercoledì': [
-          { name: 'Mobilità spalle e braccia (Esempio)', reps: '3x12', desc: 'Esercizio dimostrativo di esempio.' },
-          { name: 'Addominali crunch base (Esempio)', reps: '3x12', desc: 'Esercizio dimostrativo di esempio.' }
-        ],
-        'Giovedì': [],
-        'Venerdì': [
-          { name: 'Stretching completo (Esempio)', reps: '5 min', desc: 'Esercizio dimostrativo di esempio.' },
-          { name: 'Respirazione e defaticamento (Esempio)', reps: '3 min', desc: 'Esercizio dimostrativo di esempio.' }
-        ],
-        'Sabato': [],
-        'Domenica': []
-      }
+      days: {}
     };
 
     /* ==========================================================================
-       3. STATO, PERSISTENZA & HELPER COMUNI
+       4. STATO, PERSISTENZA & HELPER COMUNI
     ========================================================================== */
     let appState = {
       dietMode: 'veg',
       selectedDay: 'Lunedì',
       selectedWorkoutDay: 'Lunedì',
       selectedDietPlanId: 'demo-facsimile-diet',
-      dietPlans: [JSON.parse(JSON.stringify(DEMO_DIET_PLAN))],
-      dietPlan: JSON.parse(JSON.stringify(DEMO_DIET_PLAN)),
-      customSwapMeals: JSON.parse(JSON.stringify(DEMO_SWAP_MEALS)),
+      dietPlans: [],
+      dietPlan: null,
+      customSwapMeals: [],
       shopSelectedDays: [...DAYS_ORDER],
       shopPlanScope: 'both',
       shopChecked: {},
       customShopItems: [],
       loggedMealsByDate: {},
       loggedWorkoutsByDate: {},
-      workouts: [JSON.parse(JSON.stringify(DEMO_WORKOUT_PLAN))],
+      workouts: [],
       selectedWorkoutId: 'demo-facsimile-workout',
       weights: [],
       goalWeight: 70.0,
@@ -1536,6 +2825,12 @@ Usa ESATTAMENTE questa struttura JSON:
     }
 
     function safeLoadState() {
+      syncDemoDataWithLanguage();
+      appState.dietPlans = [cloneObj(DEMO_DIET_PLAN)];
+      appState.dietPlan = cloneObj(DEMO_DIET_PLAN);
+      appState.customSwapMeals = cloneObj(DEMO_SWAP_MEALS);
+      appState.workouts = [cloneObj(DEMO_WORKOUT_PLAN)];
+
       try {
         const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('nutrifit_flow_state_v19') || localStorage.getItem('nutrifit_flow_state_v18');
         if (raw) {
@@ -1554,6 +2849,7 @@ Usa ESATTAMENTE questa struttura JSON:
       if (!Array.isArray(appState.weights)) appState.weights = [];
       if (!Array.isArray(appState.calories)) appState.calories = [];
 
+      syncDemoDataWithLanguage();
       ensureCollectionState('diet');
       ensureCollectionState('workout');
       normalizeActivePlanModes();
@@ -1578,7 +2874,7 @@ Usa ESATTAMENTE questa struttura JSON:
     }
 
     /* ==========================================================================
-       4. TEMA & COLORI
+       5. TEMA & COLORI
     ========================================================================== */
     function hexToRgbObj(hex) {
       const clean = (hex || '#10b981').replace('#', '').trim();
@@ -1639,7 +2935,7 @@ Usa ESATTAMENTE questa struttura JSON:
               <span class="theme-swatch-dot" style="background:${p.primary};"></span>
               <span class="theme-swatch-dot" style="background:${p.accent};"></span>
             </span>
-            <span>${p.name}</span>
+            <span>${t(p.nameKey)}</span>
           </button>
         `).join('');
       }
@@ -1652,7 +2948,7 @@ Usa ESATTAMENTE questa struttura JSON:
       document.getElementById('hexAccentLabel').textContent = (ts.accent || '#38bdf8').toUpperCase();
 
       const found = THEME_PRESETS.find(p => p.id === ts.presetId);
-      document.getElementById('activeThemeBadge').textContent = found ? found.name : 'Personalizzato';
+      document.getElementById('activeThemeBadge').innerHTML = found ? t(found.nameKey) : t('theme_custom');
     }
 
     function setColorMode(mode) { appState.themeSettings.colorMode = mode; applyThemeSettings(); saveState(true); }
@@ -1676,16 +2972,16 @@ Usa ESATTAMENTE questa struttura JSON:
       applyThemeSettings();
       renderStatsView();
       saveState(true);
-      showToast('Colori ripristinati');
+      showToast(t('toast_colors_reset'));
     }
 
     /* ==========================================================================
-       5. GESTIONE UNIFICATA DIETE / WORKOUT & CONFERMA CANCELLAZIONE
+       6. GESTIONE UNIFICATA DIETE / WORKOUT & CONFERMA CANCELLAZIONE
     ========================================================================== */
     function getCollectionMeta(type) {
       return type === 'diet'
-        ? { listKey: 'dietPlans', idKey: 'selectedDietPlanId', demo: DEMO_DIET_PLAN, singular: 'piano', plural: 'piani', label: '🥗 Piano Alimentare' }
-        : { listKey: 'workouts', idKey: 'selectedWorkoutId', demo: DEMO_WORKOUT_PLAN, singular: 'scheda', plural: 'schede', label: '💪 Scheda Workout' };
+        ? { listKey: 'dietPlans', idKey: 'selectedDietPlanId', demo: DEMO_DIET_PLAN, singularKey: 'count_plan_1', pluralKey: 'count_plan_n', labelKey: 'modal_del_type_diet' }
+        : { listKey: 'workouts', idKey: 'selectedWorkoutId', demo: DEMO_WORKOUT_PLAN, singularKey: 'count_wk_1', pluralKey: 'count_wk_n', labelKey: 'modal_del_type_wk' };
     }
 
     function ensureCollectionState(type) {
@@ -1719,7 +3015,7 @@ Usa ESATTAMENTE questa struttura JSON:
           ).join('');
         }
         if (badgeEl) {
-          badgeEl.textContent = list.length === 1 ? `1 ${meta.singular}` : `${list.length} ${meta.plural}`;
+          badgeEl.textContent = list.length === 1 ? t(meta.singularKey) : t(meta.pluralKey, { n: list.length });
         }
       });
     }
@@ -1741,7 +3037,7 @@ Usa ESATTAMENTE questa struttura JSON:
       } else {
         renderWorkoutView();
       }
-      showToast('Attivo: ' + found.name);
+      showToast(t('toast_active') + found.name);
     }
 
     function requestDeletePlanEntity(type) {
@@ -1750,21 +3046,19 @@ Usa ESATTAMENTE questa struttura JSON:
       const list = appState[meta.listKey];
 
       if (list.length <= 1 && active.id === meta.demo.id) {
-        showToast(type === 'diet' ? 'Deve restare almeno un piano attivo' : 'Deve restare almeno una scheda attiva');
+        showToast(type === 'diet' ? t('toast_keep_one_diet') : t('toast_keep_one_wk'));
         return;
       }
 
       pendingDeletionTarget = { type, id: active.id };
-      document.getElementById('confirmDeleteTypeLabel').textContent = meta.label;
+      document.getElementById('confirmDeleteTypeLabel').textContent = t(meta.labelKey);
       document.getElementById('confirmDeleteNameLabel').textContent = active.name;
 
       const descEl = document.getElementById('confirmDeleteDescLabel');
       if (list.length <= 1) {
-        descEl.innerHTML = type === 'diet'
-          ? 'Sei sicuro di voler eliminare questo piano? Essendo l\'unico salvato, verrà ricaricato il <strong>Piano Fac-Simile (Demo)</strong>.'
-          : 'Sei sicuro di voler eliminare questa scheda? Essendo l\'unica salvata, verrà ricaricata la <strong>Scheda Workout Fac-Simile (Demo)</strong>.';
+        descEl.innerHTML = type === 'diet' ? t('modal_del_desc_last_diet') : t('modal_del_desc_last_wk');
       } else {
-        descEl.textContent = 'Sei sicuro di voler eliminare definitivamente questo elemento? L\'operazione non può essere annullata.';
+        descEl.textContent = t('modal_del_desc_multi');
       }
 
       document.getElementById('confirmDeleteModal').classList.add('open');
@@ -1791,7 +3085,7 @@ Usa ESATTAMENTE questa struttura JSON:
           saveState(true);
           renderSettingsPlansUI();
           if (type === 'diet') { renderMenuView(); renderShoppingView(); } else { renderWorkoutView(); }
-          showToast('Eliminato • Caricato Fac-Simile');
+          showToast(t('toast_del_demo'));
         }
         return;
       }
@@ -1806,22 +3100,22 @@ Usa ESATTAMENTE questa struttura JSON:
       saveState(true);
       renderSettingsPlansUI();
       if (type === 'diet') { renderMenuView(); renderShoppingView(); } else { renderWorkoutView(); }
-      showToast(type === 'diet' ? 'Piano alimentare eliminato' : 'Scheda workout eliminata');
+      showToast(type === 'diet' ? t('toast_del_diet') : t('toast_del_wk'));
     }
 
     /* ==========================================================================
-       6. GUIDA AI JSON & IMPORT JSON
+       7. GUIDA AI JSON & IMPORT JSON
     ========================================================================== */
     function openAiJsonGuideModal() {
-      document.getElementById('promptFromScratchPreview').textContent = AI_PROMPT_FROM_SCRATCH;
-      document.getElementById('promptFromImagePreview').textContent = AI_PROMPT_FROM_IMAGE;
+      document.getElementById('promptFromScratchPreview').textContent = t('ai_prompt_scratch');
+      document.getElementById('promptFromImagePreview').textContent = t('ai_prompt_image');
       document.getElementById('aiJsonGuideModal').classList.add('open');
     }
 
     function copyAiPrompt(type) {
-      const text = type === 'image' ? AI_PROMPT_FROM_IMAGE : AI_PROMPT_FROM_SCRATCH;
+      const text = type === 'image' ? t('ai_prompt_image') : t('ai_prompt_scratch');
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(() => showToast('Prompt copiato!')).catch(() => fallbackCopyText(text));
+        navigator.clipboard.writeText(text).then(() => showToast(t('toast_prompt_copied'))).catch(() => fallbackCopyText(text));
       } else {
         fallbackCopyText(text);
       }
@@ -1834,7 +3128,7 @@ Usa ESATTAMENTE questa struttura JSON:
       ta.style.opacity = '0';
       document.body.appendChild(ta);
       ta.select();
-      try { document.execCommand('copy'); showToast('Prompt copiato!'); } catch (e) {}
+      try { document.execCommand('copy'); showToast(t('toast_prompt_copied')); } catch (e) {}
       document.body.removeChild(ta);
     }
 
@@ -1851,24 +3145,24 @@ Usa ESATTAMENTE questa struttura JSON:
         const text = await navigator.clipboard.readText();
         if (text) {
           document.getElementById('pasteJsonTextarea').value = text;
-          showToast('Incollato!');
+          showToast(t('toast_pasted'));
           return;
         }
       } catch (e) {}
-      errEl.textContent = 'Tieni premuto nel riquadro sopra e tocca "Incolla".';
+      errEl.textContent = t('toast_paste_hint');
       errEl.style.display = 'block';
     }
 
     function normalizeExerciseList(list) {
       return (Array.isArray(list) ? list : []).map(ex => ({
-        name: ex.name || 'Esercizio',
-        reps: ex.reps || '3 serie',
-        desc: ex.desc || 'Esecuzione controllata.'
+        name: ex.name || 'Exercise',
+        reps: ex.reps || '3 sets',
+        desc: ex.desc || ''
       }));
     }
 
     function applyIncomingJsonPayload(parsed) {
-      if (!parsed || typeof parsed !== 'object') throw new Error('JSON non valido.');
+      if (!parsed || typeof parsed !== 'object') throw new Error(t('err_json_invalid'));
       let ok = false;
 
       const upsertEntity = (type, item) => {
@@ -1886,7 +3180,7 @@ Usa ESATTAMENTE questa struttura JSON:
         if (!plan || (!plan.veg && !plan.omn)) return;
         const clean = cloneObj(plan);
         if (!clean.id) clean.id = 'diet_' + Date.now() + '_' + idx;
-        if (!clean.name) clean.name = '🥗 Piano Importato #' + (appState.dietPlans.length + 1);
+        if (!clean.name) clean.name = '🥗 Plan #' + (appState.dietPlans.length + 1);
         clean.isDemo = clean.id === DEMO_DIET_PLAN.id;
         upsertEntity('diet', clean);
       };
@@ -1895,8 +3189,8 @@ Usa ESATTAMENTE questa struttura JSON:
         if (!wk || (!Array.isArray(wk.exercises) && !(wk.days && typeof wk.days === 'object'))) return;
         const cleanWk = {
           id: wk.id || ('wk_' + Date.now() + '_' + idx),
-          name: wk.name || ('💪 Scheda Importata #' + (appState.workouts.length + 1)),
-          subtitle: wk.subtitle || 'Scheda importata',
+          name: wk.name || ('💪 Routine #' + (appState.workouts.length + 1)),
+          subtitle: wk.subtitle || '',
           isDemo: wk.id === DEMO_WORKOUT_PLAN.id,
           kcalByDay: (wk.kcalByDay && typeof wk.kcalByDay === 'object') ? wk.kcalByDay : {}
         };
@@ -1931,7 +3225,7 @@ Usa ESATTAMENTE questa struttura JSON:
         }
       }
 
-      if (!ok) throw new Error('Il JSON non contiene piani dieta o workout validi.');
+      if (!ok) throw new Error(t('err_json_no_data'));
 
       normalizeActivePlanModes();
       saveState(true);
@@ -1939,7 +3233,7 @@ Usa ESATTAMENTE questa struttura JSON:
       renderMenuView();
       renderShoppingView();
       renderWorkoutView();
-      showToast('JSON importato con successo!');
+      showToast(t('toast_json_ok'));
     }
 
     function applyPastedJSON() {
@@ -1947,7 +3241,7 @@ Usa ESATTAMENTE questa struttura JSON:
       errEl.style.display = 'none';
       let raw = (document.getElementById('pasteJsonTextarea').value || '').trim();
       if (!raw) {
-        errEl.textContent = 'Incolla prima un codice JSON.';
+        errEl.textContent = t('err_json_empty');
         errEl.style.display = 'block';
         return;
       }
@@ -1956,13 +3250,13 @@ Usa ESATTAMENTE questa struttura JSON:
         applyIncomingJsonPayload(JSON.parse(raw));
         closeModal('pasteJsonModal');
       } catch (err) {
-        errEl.textContent = 'Errore JSON: ' + err.message;
+        errEl.textContent = t('err_json_prefix') + err.message;
         errEl.style.display = 'block';
       }
     }
 
     /* ==========================================================================
-       7. NAVIGAZIONE & SWIPE TRA LE SCHEDE
+       8. NAVIGAZIONE & SWIPE TRA LE SCHEDE
     ========================================================================== */
     function switchTab(tabName) {
       if (!TABS_ORDER.includes(tabName)) return;
@@ -2014,7 +3308,7 @@ Usa ESATTAMENTE questa struttura JSON:
     }
 
     /* ==========================================================================
-       8. MENÙ SETTIMANALE & LOG CALORIE PASTO
+       9. MENÙ SETTIMANALE & LOG CALORIE PASTO
     ========================================================================== */
     function getAvailablePlanModes() {
       const plan = ensureCollectionState('diet');
@@ -2086,37 +3380,37 @@ Usa ESATTAMENTE questa struttura JSON:
       if (!meal) return;
 
       const kcalVal = Math.round(Number(meal.kcal) || 0);
-      if (kcalVal <= 0) { showToast('Nessuna caloria indicata per questo pasto'); return; }
+      if (kcalVal <= 0) { showToast(t('toast_no_meal_kcal')); return; }
 
       const mealKey = `${appState.selectedDietPlanId}_${appState.dietMode}_${appState.selectedDay}_${mealIdx}`;
       const delta = toggleTodayCalorieDelta('meal', mealKey, kcalVal);
       renderMenuView();
-      showToast(delta > 0 ? `✅ +${delta} kcal aggiunti a oggi!` : `↩️ Rimossi ${Math.abs(delta)} kcal da oggi`);
+      showToast(delta > 0 ? t('toast_meal_added', { kcal: delta }) : t('toast_meal_removed', { kcal: Math.abs(delta) }));
     }
 
     function renderMenuView() {
       normalizeActivePlanModes();
       const plan = ensureCollectionState('diet');
-      document.getElementById('menuCardTitle').textContent = plan.name || '📋 Piano Alimentare';
+      document.getElementById('menuCardTitle').textContent = plan.name || '📋 NutriFit';
 
       const warningBox = document.getElementById('menuDemoWarningBox');
       if (warningBox) {
         warningBox.innerHTML = isDemoEntity(plan, DEMO_DIET_PLAN.id) ? `
           <div class="demo-warning-banner">
-            <div class="demo-warning-title">⚠️ AVVISO: Piano Alimentare Fac-Simile (Non Sicuro)</div>
-            <div>Questo menù è solo un <strong>esempio dimostrativo</strong> per mostrare le funzioni dell'app. Non è bilanciato né sicuro come piano nutrizionale reale: importa il tuo piano personalizzato da <strong>Settings</strong>.</div>
+            <div class="demo-warning-title">${t('demo_diet_warn_title')}</div>
+            <div>${t('demo_diet_warn_body')}</div>
             <div class="demo-warning-actions">
-              <button type="button" class="btn btn-sm btn-primary" onclick="openPasteJsonModal()">📥 Importa il tuo Piano JSON</button>
+              <button type="button" class="btn btn-sm btn-primary" onclick="openPasteJsonModal()">${t('demo_diet_warn_btn')}</button>
             </div>
           </div>
         ` : '';
       }
 
       const avail = getAvailablePlanModes();
-      const shortName = (plan.name || 'Piano Alimentare').replace(/^[^\wÀ-ÿ]+\s*/, '');
+      const shortName = (plan.name || 'NutriFit').replace(/^[^\wÀ-ÿ]+\s*/, '');
       document.getElementById('headerSubtitle').textContent = avail.length === 2
-        ? `${shortName} • Veg & Onnivoro`
-        : `${shortName} • ${avail[0] === 'veg' ? 'Vegetariano' : 'Onnivoro'}`;
+        ? `${shortName} • ${t('header_veg_omn')}`
+        : `${shortName} • ${avail[0] === 'veg' ? t('header_veg') : t('header_omn')}`;
 
       const modeSwitch = document.getElementById('menuModeSwitch');
       if (avail.length === 2) {
@@ -2128,24 +3422,26 @@ Usa ESATTAMENTE questa struttura JSON:
       }
 
       document.getElementById('menuDayStrip').innerHTML = DAYS_ORDER.map((d, i) => `
-        <button type="button" class="day-pill ${d === appState.selectedDay ? 'active' : ''}" onclick="selectMenuDay('${d}')">${DAYS_SHORT[i]}</button>
+        <button type="button" class="day-pill ${d === appState.selectedDay ? 'active' : ''}" onclick="selectMenuDay('${d}')">${getDayShortLabel(i)}</button>
       `).join('');
 
       const meals = (plan[appState.dietMode] && plan[appState.dietMode][appState.selectedDay]) || [];
       const totalKcal = meals.reduce((acc, m) => acc + (Number(m.kcal) || 0), 0);
       const todayLoggedMap = (appState.loggedMealsByDate && appState.loggedMealsByDate[getTodayDateString()]) || {};
+      const swappableSlots = ['pranzo', 'cena', 'lunch', 'dinner', 'déjeuner', 'dîner', 'comida'];
 
       document.getElementById('mealsContainer').innerHTML = `
         <div class="summary-banner">
           <div style="font-size:13px;">
-            <strong>${appState.selectedDay}</strong> • <span style="color:var(--muted);">${appState.dietMode === 'veg' ? '🌿 Vegetariano' : '🥩 Onnivoro'}</span>
+            <strong>${getDayFullLabel(appState.selectedDay)}</strong> • <span style="color:var(--muted);">${appState.dietMode === 'veg' ? t('mode_veg_short') : t('mode_omn_short')}</span>
           </div>
-          <span class="badge info">Totale: ~${totalKcal} kcal</span>
+          <span class="badge info">${t('meal_total')}: ~${totalKcal} kcal</span>
         </div>
       ` + meals.map((meal, idx) => {
         const mealKey = `${appState.selectedDietPlanId}_${appState.dietMode}_${appState.selectedDay}_${idx}`;
         const isLoggedToday = (Number(todayLoggedMap[mealKey]) || 0) > 0;
         const kcalNum = Math.round(Number(meal.kcal) || 0);
+        const canSwap = swappableSlots.includes((meal.slot || '').toLowerCase().trim());
         return `
           <div class="meal-card">
             <div class="meal-top">
@@ -2155,12 +3451,12 @@ Usa ESATTAMENTE questa struttura JSON:
             <div class="meal-title">${meal.title}</div>
             <div class="meal-actions">
               <button type="button" class="btn btn-sm ${isLoggedToday ? 'btn-logged' : 'btn-primary'}" onclick="toggleLogMealCalories(${idx})">
-                ${isLoggedToday ? `✅ +${kcalNum} kcal (Registrato)` : `➕ +${kcalNum} kcal`}
+                ${isLoggedToday ? `✅ +${kcalNum} kcal (${t('meal_registered')})` : `➕ +${kcalNum} kcal`}
               </button>
-              <button type="button" class="btn btn-sm btn-ghost" onclick="toggleRecipe(${idx})">👨‍🍳 Procedimento</button>
-              ${(meal.slot === 'Pranzo' || meal.slot === 'Cena') ? `<button type="button" class="btn btn-sm btn-ghost" onclick="openSwapModal(${idx})">🔄 Sostituisci</button>` : ''}
+              <button type="button" class="btn btn-sm btn-ghost" onclick="toggleRecipe(${idx})">${t('meal_recipe')}</button>
+              ${canSwap ? `<button type="button" class="btn btn-sm btn-ghost" onclick="openSwapModal(${idx})">${t('meal_swap')}</button>` : ''}
             </div>
-            <div class="recipe-box" id="recipe-box-${idx}">${(meal.recipe || 'Preparazione semplice al naturale.').replace(/\n/g, '<br>')}</div>
+            <div class="recipe-box" id="recipe-box-${idx}">${(meal.recipe || t('meal_default_recipe')).replace(/\n/g, '<br>')}</div>
           </div>
         `;
       }).join('');
@@ -2175,11 +3471,11 @@ Usa ESATTAMENTE questa struttura JSON:
       document.getElementById('swapOptionsList').innerHTML = appState.customSwapMeals.map((opt, i) => `
         <div class="meal-card" style="margin-bottom:8px;">
           <div class="meal-top">
-            <span class="meal-slot">${opt.tag ? opt.tag + ' • ' : ''}Variante #${i + 1}</span>
+            <span class="meal-slot">${opt.tag ? opt.tag + ' • ' : ''}${t('swap_variant')} #${i + 1}</span>
             <span class="meal-kcal">~${opt.kcal} kcal</span>
           </div>
           <div class="meal-title" style="font-size:13px;">${opt.title}</div>
-          <button type="button" class="btn btn-sm btn-primary" onclick="applyMealSwap(${i})">Scegli questo piatto</button>
+          <button type="button" class="btn btn-sm btn-primary" onclick="applyMealSwap(${i})">${t('swap_choose')}</button>
         </div>
       `).join('');
       document.getElementById('swapModal').classList.add('open');
@@ -2201,11 +3497,11 @@ Usa ESATTAMENTE questa struttura JSON:
       saveState(true);
       renderMenuView();
       renderShoppingView();
-      showToast('Piatto sostituito!');
+      showToast(t('toast_swapped'));
     }
 
     /* ==========================================================================
-       9. LISTA DELLA SPESA, BANCO FRIGO RAGGRUPPATO, PREZZI MEDI GDO & CARRELLO
+       10. LISTA DELLA SPESA, BANCO FRIGO RAGGRUPPATO, PREZZI MEDI & CARRELLO
     ========================================================================== */
     function setShopPlanScope(scope) {
       const avail = getAvailablePlanModes();
@@ -2259,14 +3555,14 @@ Usa ESATTAMENTE questa struttura JSON:
       appState.customShopItems = [];
       saveState(true);
       renderShoppingView();
-      showToast('Carrello svuotato');
+      showToast(t('toast_cart_cleared'));
     }
 
     function mapToSupermarketAisle(item) {
       const n = (item.name || '').toLowerCase();
       const raw = item.cat || 'Dispensa';
-      if (raw === 'Ortofrutta') return /(banan|mel|per|kiwi|aranc)/.test(n) ? 'Frutta' : 'Verdura';
-      if (/(prosciutto|bresaola|fesa|speck|mortadella|salame|affettat|salum|pasta fresca|gnocchi|ravioli|tortellini|pasta sfoglia|sfoglia|brisee|ricotta|mozzarella|fiocchi di latte|stracchino|robiola|parmigiano|grana|pecorino|yogurt|skyr|kefir|latte|tofu|tempeh|hummus)/.test(n) && !n.includes('secc')) {
+      if (raw === 'Ortofrutta') return /(banan|mel|per|kiwi|aranc|apple|pomme|manzana)/.test(n) ? 'Frutta' : 'Verdura';
+      if (/(prosciutto|bresaola|fesa|speck|mortadella|salame|affettat|salum|jambon|jamón|pasta fresca|gnocchi|ravioli|tortellini|pasta sfoglia|sfoglia|brisee|ricotta|mozzarella|fiocchi di latte|stracchino|robiola|parmigiano|grana|pecorino|cheese|fromage|queso|yogurt|yaourt|yogur|skyr|kefir|latte|lait|leche|milk|tofu|tempeh|hummus)/.test(n) && !n.includes('secc')) {
         return 'Frigo';
       }
       return ['Verdura', 'Frutta', 'Proteine', 'Frigo', 'Forno', 'Dispensa'].includes(raw) ? raw : 'Dispensa';
@@ -2274,10 +3570,10 @@ Usa ESATTAMENTE questa struttura JSON:
 
     function getFrigoSubgroup(itemName) {
       const n = (itemName || '').toLowerCase();
-      if (/(prosciutto|bresaola|fesa|speck|mortadella|salame|pancetta|culatello|affettat|salum|arrosto di tacchino|arrosto di pollo)/.test(n)) return 'salumi';
-      if (/(pasta fresca|gnocchi|ravioli|tortellini|cappelletti|tagliatelle fresche|sfoglia|brisee|brisée|uov|tofu|tempeh|seitan|hummus|pesto fresco|sughi freschi|insalata russa)/.test(n)) return 'paste_pronti';
-      if (/(formaggi|ricotta|mozzarella|fiocchi di latte|stracchino|crescenza|robiola|philadelphia|spalmabil|parmigiano|grana|pecorino|scamorza|provola|provolone|feta|gorgonzola|asiago|fontina|emmental|caciotta|primo sale|quartirolo|burrata)/.test(n)) return 'formaggi';
-      if (/(latte|bevanda vegetale|soia|avena|mandorla|riso|yogurt|skyr|kefir|panna|burro|margarina|budin|dessert|crema)/.test(n)) return 'latte_yogurt';
+      if (/(prosciutto|bresaola|fesa|speck|mortadella|salame|pancetta|culatello|affettat|salum|ham|jambon|jamón|deli|charcut|embutid|fiambre)/.test(n)) return 'salumi';
+      if (/(pasta fresca|gnocchi|ravioli|tortellini|cappelletti|tagliatelle fresche|sfoglia|brisee|brisée|uov|egg|oeuf|œuf|huevo|tofu|tempeh|seitan|hummus|pesto fresco|sughi freschi)/.test(n)) return 'paste_pronti';
+      if (/(formaggi|ricotta|mozzarella|fiocchi di latte|stracchino|crescenza|robiola|philadelphia|spalmabil|parmigiano|grana|pecorino|scamorza|provola|provolone|feta|gorgonzola|asiago|fontina|emmental|caciotta|primo sale|quartirolo|burrata|cheese|fromage|queso)/.test(n)) return 'formaggi';
+      if (/(latte|bevanda vegetale|soia|avena|mandorla|riso|yogurt|yaourt|yogur|skyr|kefir|panna|burro|margarina|budin|dessert|crema|milk|lait|leche)/.test(n)) return 'latte_yogurt';
       return 'paste_pronti';
     }
 
@@ -2348,10 +3644,10 @@ Usa ESATTAMENTE questa struttura JSON:
       }
 
       document.getElementById('shopActiveModeBadge').textContent = appState.shopPlanScope === 'both'
-        ? 'Veg + Onnivoro' : (appState.shopPlanScope === 'veg' ? '🌿 Vegetariano' : '🥩 Onnivoro');
+        ? t('mode_both_badge') : (appState.shopPlanScope === 'veg' ? t('mode_veg_short') : t('mode_omn_short'));
 
       document.getElementById('shopDayGrid').innerHTML = DAYS_ORDER.map((d, i) => `
-        <button type="button" class="shop-day-chip ${appState.shopSelectedDays.includes(d) ? 'selected' : ''}" onclick="toggleShopDay('${d}')">${DAYS_SHORT[i]}</button>
+        <button type="button" class="shop-day-chip ${appState.shopSelectedDays.includes(d) ? 'selected' : ''}" onclick="toggleShopDay('${d}')">${getDayShortLabel(i)}</button>
       `).join('');
 
       const modes = appState.shopPlanScope === 'both' ? avail : [appState.shopPlanScope];
@@ -2380,6 +3676,15 @@ Usa ESATTAMENTE questa struttura JSON:
         });
       });
 
+      const catLabels = {
+        'Verdura': t('cat_verdura'),
+        'Frutta': t('cat_frutta'),
+        'Proteine': t('cat_proteine'),
+        'Frigo': t('cat_frigo'),
+        'Forno': t('cat_forno'),
+        'Dispensa': t('cat_dispensa')
+      };
+
       const allItems = Object.values(aggregated);
       const totalCount = allItems.length + appState.customShopItems.length;
       const inCartEntries = [];
@@ -2399,7 +3704,10 @@ Usa ESATTAMENTE questa struttura JSON:
         if (appState.shopChecked[key]) {
           cartTotalEuro += totalCost;
           const subGroupObj = it.cat === 'Frigo' ? FRIGO_SUBGROUPS.find(g => g.id === getFrigoSubgroup(it.name)) : null;
-          const catDetail = subGroupObj ? `Frigo (${subGroupObj.title.replace(/^[^\wÀ-ÿ]+\s*/, '')})` : it.cat;
+          const cleanCat = (catLabels[it.cat] || it.cat).replace(/^[^\wÀ-ÿ]+\s*/, '');
+          const catDetail = subGroupObj
+            ? `${cleanCat.split('(')[0].trim()} (${t(subGroupObj.titleKey).replace(/^[^\wÀ-ÿ]+\s*/, '')})`
+            : cleanCat;
           inCartEntries.push({
             key,
             name: it.name,
@@ -2418,40 +3726,32 @@ Usa ESATTAMENTE questa struttura JSON:
           inCartEntries.push({
             key: c.id,
             name: c.name,
-            qtyLabel: 'Extra',
+            qtyLabel: t('shop_extra_tag'),
             priceLabel: cPrice > 0 ? formatEuro(cPrice) : '',
-            subLabel: 'Aggiunto a mano'
+            subLabel: t('shop_manual_note')
           });
         }
       });
 
       const checkedCount = inCartEntries.length;
-      document.getElementById('shopCartTotalBadge').textContent = `💶 Carrello: ${formatEuro(cartTotalEuro)}`;
-      document.getElementById('shopProgressBadge').textContent = `${checkedCount}/${totalCount} pz`;
-      document.getElementById('shopFullEstimateText').textContent = `~${formatEuro(fullListTotalEuro)}`;
+      document.getElementById('shopCartTotalBadge').textContent = `${t('shop_cart')}: ${formatEuro(cartTotalEuro)}`;
+      document.getElementById('shopProgressBadge').textContent = `${checkedCount}/${totalCount} ${t('shop_pcs')}`;
+      document.getElementById('shopFullEstimateLabel').innerHTML = `${t('shop_est_total')}: <strong>~${formatEuro(fullListTotalEuro)}</strong>`;
       document.getElementById('shopProgressFill').style.width = (totalCount > 0 ? Math.round((checkedCount / totalCount) * 100) : 0) + '%';
 
       const container = document.getElementById('shoppingListContainer');
       if (!totalCount) {
-        container.innerHTML = `<p style="color:var(--muted); font-size:13px; margin-top:14px;">Seleziona almeno un giorno per generare la lista.</p>`;
+        container.innerHTML = `<p style="color:var(--muted); font-size:13px; margin-top:14px;">${t('shop_select_day_hint')}</p>`;
         return;
       }
 
       const cats = ['Verdura', 'Frutta', 'Proteine', 'Frigo', 'Forno', 'Dispensa'];
-      const labels = {
-        'Verdura': '🥬 Verdura Fresca',
-        'Frutta': '🍎 Frutta Fresca',
-        'Proteine': '🥩 Carne & Alternativa Veg',
-        'Frigo': '🧀 Banco Frigo (Latticini, Salumi & Freschi)',
-        'Forno': '🥖 Panetteria & Cereali',
-        'Dispensa': '🥫 Dispensa & Frutta Secca'
-      };
 
       let html = '';
       cats.forEach(cat => {
         const list = allItems
           .filter(x => x.cat === cat && !appState.shopChecked[x._key])
-          .sort((a, b) => a.name.localeCompare(b.name, 'it'));
+          .sort((a, b) => a.name.localeCompare(b.name, currentLang));
         if (!list.length) return;
 
         const toRow = (it) => renderShopRowHtml({
@@ -2459,7 +3759,7 @@ Usa ESATTAMENTE questa struttura JSON:
           name: it.name,
           qtyLabel: it._qtyLabel,
           priceLabel: `~${formatEuro(it._cost)}`,
-          subLabel: it._refLabel ? `Media GDO: ${it._refLabel}` : '',
+          subLabel: it._refLabel ? `${t('shop_avg_ref')}: ${it._refLabel}` : '',
           checked: false
         });
 
@@ -2470,27 +3770,27 @@ Usa ESATTAMENTE questa struttura JSON:
             return `
               <div class="shop-subcat-block">
                 <div class="shop-subcat-header">
-                  <span>${sub.title}</span>
+                  <span>${t(sub.titleKey)}</span>
                   <span class="shop-subcat-count">${subItems.length}</span>
                 </div>
                 ${subItems.map(toRow).join('')}
               </div>
             `;
           }).join('');
-          html += `<div class="shop-cat"><div class="shop-cat-title"><span>${labels[cat]}</span><span>${list.length}</span></div>${subHtml}</div>`;
+          html += `<div class="shop-cat"><div class="shop-cat-title"><span>${catLabels[cat]}</span><span>${list.length}</span></div>${subHtml}</div>`;
         } else {
-          html += `<div class="shop-cat"><div class="shop-cat-title"><span>${labels[cat]}</span><span>${list.length}</span></div>${list.map(toRow).join('')}</div>`;
+          html += `<div class="shop-cat"><div class="shop-cat-title"><span>${catLabels[cat]}</span><span>${list.length}</span></div>${list.map(toRow).join('')}</div>`;
         }
       });
 
       const uncheckedCustom = appState.customShopItems.filter(c => !appState.shopChecked[c.id]);
       if (uncheckedCustom.length) {
         html += `<div class="shop-cat">
-          <div class="shop-cat-title"><span>📝 Extra da Prendere</span><span>${uncheckedCustom.length}</span></div>
+          <div class="shop-cat-title"><span>${t('shop_extra_cat')}</span><span>${uncheckedCustom.length}</span></div>
           ${uncheckedCustom.map(c => renderShopRowHtml({
             key: c.id,
             name: c.name,
-            qtyLabel: 'Extra',
+            qtyLabel: t('shop_extra_tag'),
             priceLabel: (Number(c.price) || 0) > 0 ? formatEuro(c.price) : '',
             subLabel: '',
             checked: false
@@ -2501,8 +3801,8 @@ Usa ESATTAMENTE questa struttura JSON:
       if (inCartEntries.length) {
         html += `<div class="shop-cat in-cart-cat">
           <div class="shop-cat-title">
-            <span>🛒 Nel Carrello (${inCartEntries.length})</span>
-            <span>Totale: ${formatEuro(cartTotalEuro)}</span>
+            <span>${t('shop_in_cart')} (${inCartEntries.length})</span>
+            <span>${t('shop_total_lbl')}: ${formatEuro(cartTotalEuro)}</span>
           </div>
           ${inCartEntries.map(entry => renderShopRowHtml(Object.assign({}, entry, { checked: true }))).join('')}
         </div>`;
@@ -2512,7 +3812,7 @@ Usa ESATTAMENTE questa struttura JSON:
     }
 
     /* ==========================================================================
-       10. WORKOUT SETTIMANALE, TIMER HIIT & CALORIE BRUCIATE GIORNALIERE
+       11. WORKOUT SETTIMANALE, TIMER HIIT & CALORIE BRUCIATE GIORNALIERE
     ========================================================================== */
     let workoutTimerSeconds = 20, workoutTimerPreset = 20, workoutTimerInterval = null;
 
@@ -2526,7 +3826,7 @@ Usa ESATTAMENTE questa struttura JSON:
       workoutTimerInterval = null;
       workoutTimerPreset = sec;
       workoutTimerSeconds = sec;
-      document.getElementById('btnTimerToggle').textContent = '▶ Avvia';
+      document.getElementById('btnTimerToggle').textContent = t('timer_start');
       updateWorkoutTimerDisplay();
     }
 
@@ -2535,19 +3835,19 @@ Usa ESATTAMENTE questa struttura JSON:
       if (workoutTimerInterval) {
         clearInterval(workoutTimerInterval);
         workoutTimerInterval = null;
-        btn.textContent = '▶ Riprendi';
+        btn.textContent = t('timer_resume');
         return;
       }
       if (workoutTimerSeconds <= 0) workoutTimerSeconds = workoutTimerPreset;
-      btn.textContent = '⏸ Pausa';
+      btn.textContent = t('timer_pause');
       workoutTimerInterval = setInterval(() => {
         workoutTimerSeconds--;
         updateWorkoutTimerDisplay();
         if (workoutTimerSeconds <= 0) {
           clearInterval(workoutTimerInterval);
           workoutTimerInterval = null;
-          btn.textContent = '↻ Riavvia';
-          showToast('⏱️ Tempo scaduto!');
+          btn.textContent = t('timer_restart');
+          showToast(t('toast_timer_done'));
         }
       }, 1000);
     }
@@ -2572,11 +3872,11 @@ Usa ESATTAMENTE questa struttura JSON:
       const active = ensureCollectionState('workout');
       const day = appState.selectedWorkoutDay;
       const kcalVal = getEstimatedWorkoutDayKcal(active, day);
-      if (kcalVal <= 0) { showToast('Nessuna caloria da registrare per il giorno di riposo'); return; }
+      if (kcalVal <= 0) { showToast(t('toast_no_wk_kcal')); return; }
 
       const delta = toggleTodayCalorieDelta('workout', `${active.id}_${day}`, kcalVal);
       renderWorkoutView();
-      showToast(delta > 0 ? `🔥 +${delta} kcal bruciate registrate!` : `↩️ Rimosse ${Math.abs(delta)} kcal bruciate`);
+      showToast(delta > 0 ? t('toast_wk_added', { kcal: delta }) : t('toast_wk_removed', { kcal: Math.abs(delta) }));
     }
 
     function renderWorkoutView() {
@@ -2587,36 +3887,37 @@ Usa ESATTAMENTE questa struttura JSON:
       if (warningBox) {
         warningBox.innerHTML = isDemoEntity(active, DEMO_WORKOUT_PLAN.id) ? `
           <div class="demo-warning-banner">
-            <div class="demo-warning-title">⚠️ AVVISO: Scheda Workout Fac-Simile (Non Sicura)</div>
-            <div>Questa scheda contiene solo <strong>esercizi dimostrativi basic</strong> per mostrare le funzioni dell'app. Non è calibrata né sicura per le tue condizioni fisiche: carica la tua scheda personalizzata da <strong>Settings</strong>.</div>
+            <div class="demo-warning-title">${t('demo_wk_warn_title')}</div>
+            <div>${t('demo_wk_warn_body')}</div>
             <div class="demo-warning-actions">
-              <button type="button" class="btn btn-sm btn-primary" onclick="openPasteJsonModal()">📥 Importa la tua Scheda JSON</button>
+              <button type="button" class="btn btn-sm btn-primary" onclick="openPasteJsonModal()">${t('demo_wk_warn_btn')}</button>
             </div>
           </div>
         ` : '';
       }
 
       document.getElementById('workoutDayStrip').innerHTML = DAYS_ORDER.map((d, i) => `
-        <button type="button" class="day-pill ${d === appState.selectedWorkoutDay ? 'active-accent' : ''}" onclick="selectWorkoutDay('${d}')">${DAYS_SHORT[i]}</button>
+        <button type="button" class="day-pill ${d === appState.selectedWorkoutDay ? 'active-accent' : ''}" onclick="selectWorkoutDay('${d}')">${getDayShortLabel(i)}</button>
       `).join('');
 
       const dayExercises = getWorkoutExercisesForDay(active, appState.selectedWorkoutDay);
       const estKcalOut = getEstimatedWorkoutDayKcal(active, appState.selectedWorkoutDay);
       const todayMap = (appState.loggedWorkoutsByDate && appState.loggedWorkoutsByDate[getTodayDateString()]) || {};
       const isLoggedToday = (Number(todayMap[`${active.id}_${appState.selectedWorkoutDay}`]) || 0) > 0;
+      const dayLabel = getDayFullLabel(appState.selectedWorkoutDay);
 
       let bodyHtml = `
         <div class="workout-active-banner">
           <div class="workout-active-head">
             <div class="workout-active-name">${active.name}</div>
-            <span class="badge info">${appState.selectedWorkoutDay}</span>
+            <span class="badge info">${dayLabel}</span>
           </div>
           <div class="workout-active-sub">${active.subtitle || ''}</div>
           ${dayExercises.length ? `
             <div class="workout-day-actions">
-              <span style="font-size:12px; color:var(--text-soft);">Stima sessione: <strong>~${estKcalOut} kcal</strong></span>
+              <span style="font-size:12px; color:var(--text-soft);">${t('wk_est_session')}: <strong>~${estKcalOut} kcal</strong></span>
               <button type="button" class="btn btn-sm ${isLoggedToday ? 'btn-logged-accent' : 'btn-accent'}" onclick="toggleLogWorkoutCalories()">
-                ${isLoggedToday ? `✅ -${estKcalOut} kcal (Allenamento completato)` : `🔥 Registra -${estKcalOut} kcal bruciate`}
+                ${isLoggedToday ? `✅ -${estKcalOut} kcal (${t('wk_done_btn')})` : `🔥 ${t('wk_log_btn', { kcal: estKcalOut })}`}
               </button>
             </div>
           ` : ''}
@@ -2634,24 +3935,24 @@ Usa ESATTAMENTE questa struttura JSON:
             </div>
           `).join('')
         : `<div class="rest-day-box">
-            <strong>🧘 Giorno di Riposo / Recupero Attivo (${appState.selectedWorkoutDay})</strong>
-            <div style="margin-top:4px; font-size:12.5px;">Nessun esercizio programmato per questo giorno.</div>
+            <strong>${t('wk_rest_title')} (${dayLabel})</strong>
+            <div style="margin-top:4px; font-size:12.5px;">${t('wk_rest_desc')}</div>
           </div>`;
 
       document.getElementById('workoutDetailsContainer').innerHTML = bodyHtml;
     }
 
     /* ==========================================================================
-       11. STATISTICHE PESO & BILANCIO CALORICO
+       12. STATISTICHE PESO & BILANCIO CALORICO
     ========================================================================== */
     function logWeightEntry() {
       const val = parseFloat(document.getElementById('inputWeight').value);
-      if (isNaN(val) || val < 30 || val > 250) { showToast('Peso non valido'); return; }
+      if (isNaN(val) || val < 30 || val > 250) { showToast(t('toast_bad_weight')); return; }
       appState.weights.push({ date: getTodayDateString(), val: Number(val.toFixed(1)) });
       document.getElementById('inputWeight').value = '';
       saveState(true);
       renderStatsView();
-      showToast('Pesata salvata!');
+      showToast(t('toast_weight_saved'));
     }
 
     function deleteWeightEntry(idx) { appState.weights.splice(idx, 1); saveState(true); renderStatsView(); }
@@ -2662,7 +3963,7 @@ Usa ESATTAMENTE questa struttura JSON:
       document.getElementById('inputGoalWeight').value = '';
       saveState(true);
       renderStatsView();
-      showToast('Obiettivo aggiornato');
+      showToast(t('toast_goal_saved'));
     }
 
     function logCalorieEntry() {
@@ -2682,7 +3983,7 @@ Usa ESATTAMENTE questa struttura JSON:
       document.getElementById('inputKcalOut').value = '';
       saveState(true);
       renderStatsView();
-      showToast('Registrato nel bilancio!');
+      showToast(t('toast_cal_saved'));
     }
 
     function deleteCalorieEntry(idx) {
@@ -2706,9 +4007,9 @@ Usa ESATTAMENTE questa struttura JSON:
       const deltaEl = document.getElementById('weightDeltaBadge');
       if (latest !== null) {
         const diff = (latest - appState.goalWeight).toFixed(1);
-        deltaEl.textContent = diff > 0 ? `+${diff} kg all'obiettivo` : `${diff} kg all'obiettivo`;
+        deltaEl.textContent = diff > 0 ? `+${diff} kg ${t('stats_to_goal')}` : `${diff} kg ${t('stats_to_goal')}`;
       } else {
-        deltaEl.textContent = 'Nessuna pesata';
+        deltaEl.textContent = t('stats_no_weight');
       }
 
       const avg = appState.calories.length
@@ -2717,7 +4018,7 @@ Usa ESATTAMENTE questa struttura JSON:
       document.getElementById('kpiAvgKcal').textContent = avg || '--';
 
       const todayCal = appState.calories.find(c => c.date === getTodayDateString());
-      document.getElementById('todayKcalBadge').textContent = `Oggi: ${todayCal ? (Number(todayCal.kcalIn) || 0) : 0} in • ${todayCal ? (Number(todayCal.kcalOut) || 0) : 0} out`;
+      document.getElementById('todayKcalBadge').textContent = `${t('stats_today')}: ${todayCal ? (Number(todayCal.kcalIn) || 0) : 0} in • ${todayCal ? (Number(todayCal.kcalOut) || 0) : 0} out`;
 
       const primary = (appState.themeSettings && appState.themeSettings.primary) || '#10b981';
       const accent = (appState.themeSettings && appState.themeSettings.accent) || '#38bdf8';
@@ -2743,7 +4044,7 @@ Usa ESATTAMENTE questa struttura JSON:
           </svg>
         `;
       } else {
-        chartBox.innerHTML = `<div style="font-size:12px; color:var(--muted);">Registra almeno 2 pesate per il grafico.</div>`;
+        chartBox.innerHTML = `<div style="font-size:12px; color:var(--muted);">${t('stats_weight_chart_empty')}</div>`;
       }
 
       document.getElementById('weightHistoryList').innerHTML = appState.weights.map((item, idx) => ({ item, idx })).reverse().slice(0, 10).map(({ item, idx }) => `
@@ -2769,16 +4070,16 @@ Usa ESATTAMENTE questa struttura JSON:
           const outPct = Math.min(100, Math.round(((Number(single.kcalOut) || 0) / maxK) * 100));
           calChartBox.innerHTML = `
             <div class="chart-legend">
-              <span><span class="legend-dot" style="background:${primary};"></span>Assunte</span>
-              <span><span class="legend-dot" style="background:${accent};"></span>Bruciate</span>
+              <span><span class="legend-dot" style="background:${primary};"></span>${t('stats_cal_in_lbl')}</span>
+              <span><span class="legend-dot" style="background:${accent};"></span>${t('stats_cal_out_lbl')}</span>
             </div>
             <div style="font-size:12px; color:var(--muted); margin-bottom:6px;">${single.date}</div>
             <div style="margin-bottom:6px;">
-              <div style="font-size:11.5px; margin-bottom:3px;">Assunte: <strong>${single.kcalIn} kcal</strong></div>
+              <div style="font-size:11.5px; margin-bottom:3px;">${t('stats_cal_in_lbl')}: <strong>${single.kcalIn} kcal</strong></div>
               <div style="height:8px; background:var(--bg-soft); border-radius:999px; overflow:hidden;"><div style="width:${inPct}%; height:100%; background:${primary};"></div></div>
             </div>
             <div>
-              <div style="font-size:11.5px; margin-bottom:3px;">Bruciate: <strong>${single.kcalOut} kcal</strong></div>
+              <div style="font-size:11.5px; margin-bottom:3px;">${t('stats_cal_out_lbl')}: <strong>${single.kcalOut} kcal</strong></div>
               <div style="height:8px; background:var(--bg-soft); border-radius:999px; overflow:hidden;"><div style="width:${outPct}%; height:100%; background:${accent};"></div></div>
             </div>
           `;
@@ -2792,8 +4093,8 @@ Usa ESATTAMENTE questa struttura JSON:
 
           calChartBox.innerHTML = `
             <div class="chart-legend">
-              <span><span class="legend-dot" style="background:${primary};"></span>Kcal Assunte</span>
-              <span><span class="legend-dot" style="background:${accent};"></span>Kcal Bruciate</span>
+              <span><span class="legend-dot" style="background:${primary};"></span>${t('stats_cal_in_full')}</span>
+              <span><span class="legend-dot" style="background:${accent};"></span>${t('stats_cal_out_full')}</span>
             </div>
             <svg viewBox="0 0 ${W} ${H}" style="width:100%; height:120px; display:block;">
               <polyline fill="none" stroke="${accent}" stroke-dasharray="4 3" stroke-width="2.2" stroke-linecap="round" points="${outObjs.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ')}" />
@@ -2804,7 +4105,7 @@ Usa ESATTAMENTE questa struttura JSON:
           `;
         }
       } else {
-        calChartBox.innerHTML = `<div style="font-size:12px; color:var(--muted);">Aggiungi i pasti dal Menù o gli allenamenti dal Workout per vedere il grafico calorico.</div>`;
+        calChartBox.innerHTML = `<div style="font-size:12px; color:var(--muted);">${t('stats_cal_chart_empty')}</div>`;
       }
 
       document.getElementById('calorieHistoryList').innerHTML = appState.calories.slice(0, 10).map((c, idx) => `
@@ -2819,7 +4120,7 @@ Usa ESATTAMENTE questa struttura JSON:
     }
 
     /* ==========================================================================
-       12. CLOUD SYNC & SPAZIO CONDIVISO
+       13. CLOUD SYNC & SPAZIO CONDIVISO
     ========================================================================== */
     function updateAuthUI() {
       const dot = document.getElementById('syncDot');
@@ -2827,15 +4128,15 @@ Usa ESATTAMENTE questa struttura JSON:
       if (currentUser) {
         document.getElementById('authSignedOutBox').style.display = 'none';
         document.getElementById('authSignedInBox').style.display = 'block';
-        document.getElementById('userDisplayName').textContent = currentUser.displayName || 'Utente Google';
+        document.getElementById('userDisplayName').textContent = currentUser.displayName || t('cloud_user_fallback');
         document.getElementById('userEmailLabel').textContent = currentUser.email || '';
         dot.className = appState.sharedSpaceCode ? 'sync-dot shared' : 'sync-dot online';
-        lbl.textContent = appState.sharedSpaceCode || 'Cloud OK';
+        lbl.textContent = appState.sharedSpaceCode || t('sync_cloud_ok');
       } else {
         document.getElementById('authSignedOutBox').style.display = 'block';
         document.getElementById('authSignedInBox').style.display = 'none';
         dot.className = 'sync-dot';
-        lbl.textContent = 'Locale';
+        lbl.textContent = t('sync_local');
       }
 
       const sharedBadge = document.getElementById('sharedBadge');
@@ -2843,12 +4144,12 @@ Usa ESATTAMENTE questa struttura JSON:
         document.getElementById('sharedInactiveBox').style.display = 'none';
         document.getElementById('sharedActiveBox').style.display = 'block';
         document.getElementById('activeSpaceCodeText').textContent = appState.sharedSpaceCode;
-        sharedBadge.textContent = 'Connesso';
+        sharedBadge.textContent = t('shared_connected');
         sharedBadge.className = 'badge info';
       } else {
         document.getElementById('sharedInactiveBox').style.display = 'block';
         document.getElementById('sharedActiveBox').style.display = 'none';
-        sharedBadge.textContent = 'Non collegato';
+        sharedBadge.textContent = t('shared_disconnected');
         sharedBadge.className = 'badge';
       }
     }
@@ -2864,7 +4165,7 @@ Usa ESATTAMENTE questa struttura JSON:
       if (!currentUser || !fbDb) return;
       try {
         await fbDb.collection('users').doc(currentUser.uid).set({ appState: JSON.stringify(appState) }, { merge: true });
-        if (!silent) showToast('Salvato sul Cloud!');
+        if (!silent) showToast(t('toast_cloud_saved'));
       } catch (e) {}
     }
 
@@ -2876,6 +4177,7 @@ Usa ESATTAMENTE questa struttura JSON:
           const remote = JSON.parse(snap.data().appState);
           if ((remote.updatedAt || 0) > (appState.updatedAt || 0)) {
             appState = Object.assign({}, appState, remote);
+            syncDemoDataWithLanguage();
             ensureCollectionState('diet');
             ensureCollectionState('workout');
             normalizeActivePlanModes();
@@ -2917,7 +4219,7 @@ Usa ESATTAMENTE questa struttura JSON:
         updatedAt: Date.now()
       });
       subscribeToSharedSpace(newCode);
-      showToast('Spazio ' + newCode + ' creato!');
+      showToast(t('toast_space_created', { code: newCode }));
     }
 
     async function joinExistingSharedSpace() {
@@ -2926,13 +4228,13 @@ Usa ESATTAMENTE questa struttura JSON:
       if (code.length < 5) return;
       const docRef = fbDb.collection('shared_spaces').doc(code);
       const snap = await docRef.get();
-      if (!snap.exists) { showToast('Codice non trovato'); return; }
+      if (!snap.exists) { showToast(t('toast_code_404')); return; }
       await docRef.update({ members: firebase.firestore.FieldValue.arrayUnion(currentUser.uid) });
       appState.sharedSpaceCode = code;
       saveState(false);
       updateAuthUI();
       subscribeToSharedSpace(code);
-      showToast('Collegato a ' + code);
+      showToast(t('toast_space_joined', { code }));
     }
 
     function subscribeToSharedSpace(code) {
@@ -2947,6 +4249,7 @@ Usa ESATTAMENTE questa struttura JSON:
           if (data.shopChecked) appState.shopChecked = JSON.parse(data.shopChecked);
           if (data.customShopItems) appState.customShopItems = JSON.parse(data.customShopItems);
           appState.updatedAt = data.updatedAt;
+          syncDemoDataWithLanguage();
           ensureCollectionState('diet');
           normalizeActivePlanModes();
           saveState(false);
@@ -2977,15 +4280,16 @@ Usa ESATTAMENTE questa struttura JSON:
       appState.sharedSpaceCode = '';
       saveState(true);
       updateAuthUI();
-      showToast('Spazio scollegato');
+      showToast(t('toast_space_left'));
     }
 
     function copyInviteCode() {
-      if (appState.sharedSpaceCode) navigator.clipboard.writeText(appState.sharedSpaceCode).then(() => showToast('Codice copiato!'));
+      if (appState.sharedSpaceCode) navigator.clipboard.writeText(appState.sharedSpaceCode).then(() => showToast(t('toast_code_copied')));
     }
 
     window.addEventListener('DOMContentLoaded', () => {
       safeLoadState();
+      applyStaticTranslations();
       applyThemeSettings();
       renderSettingsPlansUI();
       renderMenuView();
