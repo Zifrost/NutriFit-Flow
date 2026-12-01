@@ -7,7 +7,7 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="description" content="NutriFit Flow — Piano Alimentare, Lista della Spesa intelligente con stima prezzi, Allenamento HIIT e Sincronizzazione Cloud." />
+  <meta name="description" content="NutriFit Flow — Piano Alimentare, Lista della Spesa intelligente con prezzi medi GDO, Allenamento HIIT e Sincronizzazione Cloud." />
   <title>NutriFit Flow</title>
 
   <link rel="manifest" href="./manifest.json" />
@@ -993,7 +993,7 @@
     <section id="view-shop" class="view">
       <div class="card">
         <div class="card-header">
-          <h2 class="card-title">🛒 Spesa al Supermercato</h2>
+          <h2 class="card-title">🛒 Spesa al Supermercato (GDO)</h2>
           <div class="header-actions">
             <span class="badge cart-total" id="shopCartTotalBadge">💶 Carrello: € 0,00</span>
             <span class="badge" id="shopProgressBadge">0/0 pz</span>
@@ -1001,7 +1001,7 @@
         </div>
 
         <div class="shop-budget-bar">
-          <span>Totale stimato lista: <strong id="shopFullEstimateText">€ 0,00</strong></span>
+          <span>Totale stimato GDO: <strong id="shopFullEstimateText">€ 0,00</strong></span>
           <span class="badge info" id="shopActiveModeBadge">Veg + Onnivoro</span>
         </div>
 
@@ -1262,7 +1262,7 @@
       </div>
 
       <p style="font-size:12.5px; color:var(--muted); margin-top:0;">
-        Usa Gemini, ChatGPT o Claude per generare una <strong>Dieta</strong> (con stima prezzi medi al supermercato per ogni prodotto) o una <strong>Scheda Workout settimanale</strong> (con stima kcal bruciate giornaliere) pronta da incollare in <em>📥 Importa JSON</em>.
+        Usa Gemini, ChatGPT o Claude per generare una <strong>Dieta</strong> (con stima prezzi medi al dettaglio nella GDO italiana per ogni prodotto) o una <strong>Scheda Workout settimanale</strong> (con stima kcal bruciate giornaliere) pronta da incollare in <em>📥 Importa JSON</em>.
       </p>
 
       <!-- 1. Da 0 con AI -->
@@ -1309,7 +1309,7 @@
         <button type="button" class="btn btn-sm" onclick="closePasteJsonModal()">✕</button>
       </div>
       <p style="font-size:12.5px; color:var(--muted); margin-top:0;">
-        Incolla qui il codice JSON di una <strong>Dieta</strong> (con <code>"price"</code> stimato per gli ingredienti) o di una <strong>Scheda Workout</strong>: riconoscimento automatico.
+        Incolla qui il codice JSON di una <strong>Dieta</strong> (con <code>"price"</code> stimato dai listini GDO per gli ingredienti) o di una <strong>Scheda Workout</strong>: riconoscimento automatico.
       </p>
       <div style="margin-bottom:10px;">
         <textarea id="pasteJsonTextarea" class="code-input" rows="7" placeholder="Incolla qui il testo JSON..."></textarea>
@@ -1391,59 +1391,59 @@
     }
 
     /* ==========================================================================
-       2. COSTANTI, PREZZI MEDI INDICATIVI, PROMPT AI & DATI DEMO
+       2. COSTANTI, PREZZI MEDI GDO ITALIA, PROMPT AI & DATI DEMO
     ========================================================================== */
     const DAYS_ORDER = ['Lunedì', 'Martedì', 'Mercoledì', 'Giovedì', 'Venerdì', 'Sabato', 'Domenica'];
     const DAYS_SHORT = ['Lun', 'Mar', 'Mer', 'Gio', 'Ven', 'Sab', 'Dom'];
     const TABS_ORDER = ['menu', 'shop', 'workout', 'stats', 'settings'];
-    const STORAGE_KEY = 'nutrifit_flow_state_v16';
+    const STORAGE_KEY = 'nutrifit_flow_state_v17';
 
-    // Prezzi medi indicativi nei supermercati italiani (EUR per kg, L o pz)
-    const AVG_ITALY_UNIT_PRICES = [
-      { keywords: ['pollo', 'petto di pollo'], unitPrice: 11.20, per: 'kg' },
-      { keywords: ['tacchino'], unitPrice: 11.80, per: 'kg' },
-      { keywords: ['merluzzo', 'nasello'], unitPrice: 14.90, per: 'kg' },
-      { keywords: ['salmone'], unitPrice: 21.50, per: 'kg' },
-      { keywords: ['tonno'], unitPrice: 13.50, per: 'kg' },
-      { keywords: ['manzo', 'vitello'], unitPrice: 16.50, per: 'kg' },
-      { keywords: ['uov'], unitPrice: 0.35, per: 'pz' },
-      { keywords: ['latte', 'bevanda vegetale'], unitPrice: 1.55, per: 'L' },
-      { keywords: ['yogurt', 'skyr'], unitPrice: 4.80, per: 'kg' },
-      { keywords: ['ricotta'], unitPrice: 5.90, per: 'kg' },
-      { keywords: ['mozzarella', 'fiocchi di latte'], unitPrice: 8.50, per: 'kg' },
-      { keywords: ['parmigiano', 'grana'], unitPrice: 16.90, per: 'kg' },
-      { keywords: ['tofu', 'tempeh'], unitPrice: 8.90, per: 'kg' },
-      { keywords: ['avena', 'fiocchi'], unitPrice: 3.40, per: 'kg' },
-      { keywords: ['riso'], unitPrice: 2.90, per: 'kg' },
-      { keywords: ['pasta'], unitPrice: 2.10, per: 'kg' },
-      { keywords: ['pane'], unitPrice: 4.20, per: 'kg' },
-      { keywords: ['gallette', 'fette biscottate'], unitPrice: 5.50, per: 'kg' },
-      { keywords: ['ceci'], unitPrice: 3.10, per: 'kg' },
-      { keywords: ['lenticchie', 'fagioli', 'cannellini', 'piselli', 'legumi'], unitPrice: 3.30, per: 'kg' },
-      { keywords: ['mela', 'mele'], unitPrice: 2.20, per: 'kg' },
-      { keywords: ['banana', 'banane'], unitPrice: 1.95, per: 'kg' },
-      { keywords: ['aranc', 'pera', 'pere', 'kiwi'], unitPrice: 2.50, per: 'kg' },
-      { keywords: ['insalata', 'lattuga', 'valeriana', 'rucola'], unitPrice: 6.50, per: 'kg' },
-      { keywords: ['zucchin', 'carot', 'pomodor', 'broccol', 'spinac', 'verdur'], unitPrice: 2.80, per: 'kg' },
-      { keywords: ['patat'], unitPrice: 1.75, per: 'kg' },
-      { keywords: ['olio'], unitPrice: 9.80, per: 'L' },
-      { keywords: ['mandorl', 'noci', 'nocciole', 'frutta secca'], unitPrice: 14.50, per: 'kg' }
+    // Prezzi medi al dettaglio rilevati esclusivamente nella GDO italiana (Supermercati & Ipermercati, EUR per kg/L/pz)
+    const AVG_GDO_UNIT_PRICES = [
+      { keywords: ['pollo', 'petto di pollo'], unitPrice: 12.40, per: 'kg' },
+      { keywords: ['tacchino'], unitPrice: 12.90, per: 'kg' },
+      { keywords: ['merluzzo', 'nasello'], unitPrice: 16.50, per: 'kg' },
+      { keywords: ['salmone'], unitPrice: 23.90, per: 'kg' },
+      { keywords: ['tonno'], unitPrice: 14.80, per: 'kg' },
+      { keywords: ['manzo', 'vitello'], unitPrice: 18.20, per: 'kg' },
+      { keywords: ['uov'], unitPrice: 0.39, per: 'pz' },
+      { keywords: ['latte', 'bevanda vegetale'], unitPrice: 1.75, per: 'L' },
+      { keywords: ['yogurt', 'skyr'], unitPrice: 5.40, per: 'kg' },
+      { keywords: ['ricotta'], unitPrice: 6.80, per: 'kg' },
+      { keywords: ['mozzarella', 'fiocchi di latte'], unitPrice: 9.60, per: 'kg' },
+      { keywords: ['parmigiano', 'grana'], unitPrice: 18.50, per: 'kg' },
+      { keywords: ['tofu', 'tempeh'], unitPrice: 9.80, per: 'kg' },
+      { keywords: ['avena', 'fiocchi'], unitPrice: 3.90, per: 'kg' },
+      { keywords: ['riso'], unitPrice: 3.25, per: 'kg' },
+      { keywords: ['pasta'], unitPrice: 2.35, per: 'kg' },
+      { keywords: ['pane'], unitPrice: 4.60, per: 'kg' },
+      { keywords: ['gallette', 'fette biscottate'], unitPrice: 6.20, per: 'kg' },
+      { keywords: ['ceci'], unitPrice: 3.50, per: 'kg' },
+      { keywords: ['lenticchie', 'fagioli', 'cannellini', 'piselli', 'legumi'], unitPrice: 3.65, per: 'kg' },
+      { keywords: ['mela', 'mele'], unitPrice: 2.55, per: 'kg' },
+      { keywords: ['banana', 'banane'], unitPrice: 2.15, per: 'kg' },
+      { keywords: ['aranc', 'pera', 'pere', 'kiwi'], unitPrice: 2.90, per: 'kg' },
+      { keywords: ['insalata', 'lattuga', 'valeriana', 'rucola'], unitPrice: 7.90, per: 'kg' },
+      { keywords: ['zucchin', 'carot', 'pomodor', 'broccol', 'spinac', 'verdur'], unitPrice: 3.40, per: 'kg' },
+      { keywords: ['patat'], unitPrice: 1.95, per: 'kg' },
+      { keywords: ['olio'], unitPrice: 10.90, per: 'L' },
+      { keywords: ['mandorl', 'noci', 'nocciole', 'frutta secca'], unitPrice: 15.90, per: 'kg' }
     ];
 
-    const CATEGORY_FALLBACK_UNIT_PRICE = {
-      'Verdura': 2.90,
-      'Frutta': 2.40,
-      'Proteine': 12.50,
-      'Frigo': 6.50,
-      'Forno': 3.20,
-      'Dispensa': 4.00
+    const CATEGORY_GDO_FALLBACK_PRICE = {
+      'Verdura': 3.50,
+      'Frutta': 2.75,
+      'Proteine': 13.80,
+      'Frigo': 7.40,
+      'Forno': 3.60,
+      'Dispensa': 4.40
     };
 
     const AI_PROMPT_FROM_SCRATCH = `Genera SOLO un codice JSON valido (senza testo prima o dopo) per l'app NutriFit Flow.
 [Scrivi qui la tua richiesta: es. Dieta settimanale 1700 kcal vegetariana e onnivora OPPURE scheda workout settimanale 4 giorni + 3 giorni riposo].
 
 Usa ESATTAMENTE questa struttura JSON:
-- Per una DIETA (includi sempre "price" in euro con il costo medio stimato nei supermercati italiani per la quantità indicata di ciascun ingrediente):
+- Per una DIETA (includi sempre "price" in euro basato esclusivamente sui prezzi medi al dettaglio della GDO italiana - supermercati e ipermercati, senza mercati rionali - per la quantità indicata di ciascun ingrediente):
 {
   "name": "🥗 Nome Piano",
   "veg": {
@@ -1454,7 +1454,7 @@ Usa ESATTAMENTE questa struttura JSON:
         "title": "Descrizione pasto",
         "recipe": "1. Passaggio preparazione...",
         "items": [
-          { "name": "Ingrediente", "qty": 200, "unit": "g", "cat": "Verdura|Frutta|Proteine|Frigo|Forno|Dispensa", "price": 0.85 }
+          { "name": "Ingrediente", "qty": 200, "unit": "g", "cat": "Verdura|Frutta|Proteine|Frigo|Forno|Dispensa", "price": 0.95 }
         ]
       }
     ]
@@ -1489,7 +1489,7 @@ Usa ESATTAMENTE questa struttura JSON:
 
     const AI_PROMPT_FROM_IMAGE = `Analizza questa immagine (foto/screenshot di una dieta o scheda allenamento) e convertila SOLO in un codice JSON valido per l'app NutriFit Flow (senza testo aggiuntivo).
 
-1. Se è una DIETA, stima anche il costo medio indicativo al supermercato in euro ("price") per la quantità di ogni ingrediente e restituisci:
+1. Se è una DIETA, stima anche il prezzo medio al dettaglio nella sola GDO italiana (supermercati/ipermercati, esclusi mercati rionali) in euro ("price") per la quantità di ogni ingrediente e restituisci:
 {
   "name": "🥗 Piano da Foto",
   "veg": {
@@ -1500,7 +1500,7 @@ Usa ESATTAMENTE questa struttura JSON:
         "title": "Pasto letto nell'immagine",
         "recipe": "1. Procedimento breve",
         "items": [
-          { "name": "Ingrediente", "qty": 100, "unit": "g|ml|pz", "cat": "Verdura|Frutta|Proteine|Frigo|Forno|Dispensa", "price": 1.20 }
+          { "name": "Ingrediente", "qty": 100, "unit": "g|ml|pz", "cat": "Verdura|Frutta|Proteine|Frigo|Forno|Dispensa", "price": 1.35 }
         ]
       }
     ]
@@ -1538,9 +1538,9 @@ Usa ESATTAMENTE questa struttura JSON:
           title: '200 ml di Latte + 40 g di Fiocchi d\'avena + 1 Mela (Esempio)',
           recipe: '1. Versa il latte e aggiungi i fiocchi d\'avena.\n2. Accompagna con 1 mela.',
           items: [
-            { name: 'Latte / bevanda vegetale', qty: 200, unit: 'ml', cat: 'Frigo', price: 0.31 },
-            { name: 'Fiocchi d\'avena', qty: 40, unit: 'g', cat: 'Forno', price: 0.14 },
-            { name: 'Mele', qty: 1, unit: 'pz', cat: 'Frutta', price: 0.40 }
+            { name: 'Latte / bevanda vegetale', qty: 200, unit: 'ml', cat: 'Frigo', price: 0.35 },
+            { name: 'Fiocchi d\'avena', qty: 40, unit: 'g', cat: 'Forno', price: 0.16 },
+            { name: 'Mele', qty: 1, unit: 'pz', cat: 'Frutta', price: 0.46 }
           ]
         },
         {
@@ -1551,11 +1551,11 @@ Usa ESATTAMENTE questa struttura JSON:
             : '70 g di Riso + 120 g di Ceci + 150 g di Verdure miste (Esempio)',
           recipe: '1. Cuoci il riso e accompagna con la fonte proteica e le verdure.',
           items: [
-            { name: 'Riso basmati / integrale', qty: 70, unit: 'g', cat: 'Forno', price: 0.20 },
+            { name: 'Riso basmati / integrale', qty: 70, unit: 'g', cat: 'Forno', price: 0.23 },
             isOmn
-              ? { name: 'Petto di pollo (fresco)', qty: 120, unit: 'g', cat: 'Proteine', price: 1.35 }
-              : { name: 'Ceci (scolati)', qty: 120, unit: 'g', cat: 'Dispensa', price: 0.37 },
-            { name: 'Verdure miste di stagione', qty: 150, unit: 'g', cat: 'Verdura', price: 0.42 }
+              ? { name: 'Petto di pollo (fresco)', qty: 120, unit: 'g', cat: 'Proteine', price: 1.49 }
+              : { name: 'Ceci (scolati)', qty: 120, unit: 'g', cat: 'Dispensa', price: 0.42 },
+            { name: 'Verdure miste di stagione', qty: 150, unit: 'g', cat: 'Verdura', price: 0.51 }
           ]
         },
         {
@@ -1567,10 +1567,10 @@ Usa ESATTAMENTE questa struttura JSON:
           recipe: '1. Prepara una cena leggera di esempio con contorno.',
           items: [
             isOmn
-              ? { name: 'Filetto di merluzzo', qty: 120, unit: 'g', cat: 'Proteine', price: 1.79 }
-              : { name: 'Ricotta fresca', qty: 100, unit: 'g', cat: 'Frigo', price: 0.59 },
-            { name: 'Pane integrale', qty: 50, unit: 'g', cat: 'Forno', price: 0.21 },
-            { name: 'Insalata verde', qty: 150, unit: 'g', cat: 'Verdura', price: 0.98 }
+              ? { name: 'Filetto di merluzzo', qty: 120, unit: 'g', cat: 'Proteine', price: 1.98 }
+              : { name: 'Ricotta fresca', qty: 100, unit: 'g', cat: 'Frigo', price: 0.68 },
+            { name: 'Pane integrale', qty: 50, unit: 'g', cat: 'Forno', price: 0.23 },
+            { name: 'Insalata verde', qty: 150, unit: 'g', cat: 'Verdura', price: 1.19 }
           ]
         }
       ];
@@ -1591,9 +1591,9 @@ Usa ESATTAMENTE questa struttura JSON:
         kcal: 440,
         recipe: '1. Piatto dimostrativo per testare la funzione di sostituzione.',
         items: [
-          { name: 'Pasta integrale', qty: 70, unit: 'g', cat: 'Forno', price: 0.15 },
-          { name: 'Legumi misti', qty: 100, unit: 'g', cat: 'Dispensa', price: 0.33 },
-          { name: 'Verdure miste di stagione', qty: 150, unit: 'g', cat: 'Verdura', price: 0.42 }
+          { name: 'Pasta integrale', qty: 70, unit: 'g', cat: 'Forno', price: 0.16 },
+          { name: 'Legumi misti', qty: 100, unit: 'g', cat: 'Dispensa', price: 0.37 },
+          { name: 'Verdure miste di stagione', qty: 150, unit: 'g', cat: 'Verdura', price: 0.51 }
         ]
       }
     ];
@@ -1680,7 +1680,7 @@ Usa ESATTAMENTE questa struttura JSON:
 
     function safeLoadState() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('nutrifit_flow_state_v15');
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('nutrifit_flow_state_v16');
         if (raw) {
           const parsed = JSON.parse(raw);
           if (parsed && typeof parsed === 'object') {
@@ -2347,7 +2347,7 @@ Usa ESATTAMENTE questa struttura JSON:
     }
 
     /* ==========================================================================
-       8. LISTA DELLA SPESA, PREZZI MEDI & TOTALE PROGRESSIVO NEL CARRELLO
+       8. LISTA DELLA SPESA, PREZZI MEDI GDO & TOTALE PROGRESSIVO NEL CARRELLO
     ========================================================================== */
     function setShopPlanScope(scope) {
       const avail = getAvailablePlanModes();
@@ -2375,7 +2375,6 @@ Usa ESATTAMENTE questa struttura JSON:
 
       let price = parseFloat(priceInp.value);
       if (isNaN(price) || price < 0) {
-        // Permette anche sintassi rapida tipo "Caffè 250g 3.50"
         const trailingPrice = val.match(/\s+€?\s*(\d+[.,]\d{1,2})\s*$/);
         if (trailingPrice) {
           price = parseFloat(trailingPrice[1].replace(',', '.'));
@@ -2422,7 +2421,6 @@ Usa ESATTAMENTE questa struttura JSON:
       const unit = (item.unit || 'g').toLowerCase();
       const aisle = mapToSupermarketAisle(item);
 
-      // Se l'item ha già un prezzo sommato dal JSON, usalo direttamente
       if (item.hasExplicitPrice && Number(item.explicitPriceTotal) > 0) {
         const tot = Number(item.explicitPriceTotal);
         let refLabel = '';
@@ -2434,8 +2432,8 @@ Usa ESATTAMENTE questa struttura JSON:
       }
 
       const lower = (item.name || '').toLowerCase();
-      const matched = AVG_ITALY_UNIT_PRICES.find(entry => entry.keywords.some(k => lower.includes(k)));
-      const baseRate = matched ? matched.unitPrice : (CATEGORY_FALLBACK_UNIT_PRICE[aisle] || 4.00);
+      const matched = AVG_GDO_UNIT_PRICES.find(entry => entry.keywords.some(k => lower.includes(k)));
+      const baseRate = matched ? matched.unitPrice : (CATEGORY_GDO_FALLBACK_PRICE[aisle] || 4.40);
 
       let totalCost = 0;
       let refLabel = '';
@@ -2446,7 +2444,6 @@ Usa ESATTAMENTE questa struttura JSON:
         totalCost = qty * baseRate;
         refLabel = `${formatEuro(baseRate)}/${unit === 'l' ? 'L' : 'kg'}`;
       } else {
-        // Pezzi / confezioni (es. 1 mela ~ 180g, 1 uovo ~ 0.35€)
         const perPiecePrice = (matched && matched.per === 'pz') ? baseRate : (baseRate * 0.20);
         totalCost = Math.max(1, qty) * perPiecePrice;
         refLabel = `${formatEuro(perPiecePrice)}/pz`;
@@ -2591,7 +2588,7 @@ Usa ESATTAMENTE questa struttura JSON:
                   <span class="shop-check"></span>
                   <div class="shop-name-wrap">
                     <span class="shop-name">${item.name}</span>
-                    ${item._refLabel ? `<span class="shop-sub-cat">Media: ${item._refLabel}</span>` : ''}
+                    ${item._refLabel ? `<span class="shop-sub-cat">Media GDO: ${item._refLabel}</span>` : ''}
                   </div>
                 </div>
                 <div class="shop-qty-wrap">
